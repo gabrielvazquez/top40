@@ -962,6 +962,52 @@ mark.empty{font-style:italic;font-weight:400}
 .sw-wk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 -4px}
 .sw-wk .sw-wl{font-size:12px;font-weight:600;color:var(--ink2);margin-right:4px}
 .sw-wk .chip{font-size:12px}
+
+/* ===== v19.2 · Programação em duplas: enquadramento, PDA e situação da OS ===== */
+.pduos{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}
+.du-main{min-width:0;padding:16px}
+.du-side{top:14px;max-height:calc(100vh - 28px);overscroll-behavior:contain;padding:2px 6px 2px 2px}
+.du-map{height:clamp(170px,30vh,300px)}
+.du-tblw{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.du-tbl .tt{max-width:none;min-width:170px}
+.du-tbl .tt div,.du-tbl .tt small{max-width:46ch}
+.du-tbl td.gcc{text-align:center;width:74px}
+@media (max-width:1400px){.du-tbl .hc{display:none}}
+@media (max-width:1000px){.pduos{grid-template-columns:minmax(0,1fr)}.du-side{position:static;max-height:none;flex-direction:row;overflow-x:auto;padding:2px 2px 8px}.du-card{min-width:250px;flex:0 0 auto}.du-main{padding:12px}.du-kpis{grid-template-columns:repeat(3,1fr)}}
+.gcs{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);background:#fff;display:inline-grid;place-items:center;font-weight:800;font-size:14px;color:#fff;cursor:pointer;transition:transform .1s,box-shadow .12s;padding:0}
+.gcs.none{color:transparent}.gcs.none:hover{border-color:var(--ink3);box-shadow:0 0 0 4px var(--soft)}
+.gcs.ok{background:var(--green);border-color:var(--green)}
+.gcs.nl{background:#F5B301;border-color:#F5B301;color:#4A3400}
+.gcs.fe{background:var(--red);border-color:var(--red)}
+.gcs:active{transform:scale(.92)}
+.gcs-t{display:block;font-size:8.5px;font-weight:800;letter-spacing:.03em;margin-top:2px;white-space:nowrap}
+.gcs-t.ok{color:var(--green)}.gcs-t.nl{color:#A26300}.gcs-t.fe{color:var(--red)}
+.du-tbl tr.nl td{background:#FFFAEB}.du-tbl tr.fe td{background:#FEF3F3}
+.gcn.nl{color:#A26300}.gcn.fe{color:var(--red)}
+.gck{display:block;font-size:10.5px;font-weight:500;color:var(--ink2);margin-top:1px}
+.gcpop{min-width:230px;z-index:300}
+.gcpop button.gcopt{align-items:center;justify-content:flex-start;gap:10px;font-weight:700;letter-spacing:.02em;margin:3px 0;padding:10px 12px}
+.gcpop button.gcopt i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;flex-shrink:0}
+.gcpop button.gcopt.ok{background:#E7F7F0;color:#0B7A55}.gcpop button.gcopt.ok i{background:var(--green)}
+.gcpop button.gcopt.nl{background:#FFF6D6;color:#8A5A00}.gcpop button.gcopt.nl i{background:#F5B301;color:#4A3400}
+.gcpop button.gcopt.fe{background:#FDECEC;color:#B42318}.gcpop button.gcopt.fe i{background:var(--red)}
+.gcpop button.gcopt.on{box-shadow:inset 0 0 0 2px currentColor}
+.gcpop button.gcopt.clr{background:none;color:var(--ink3);font-weight:500;justify-content:center}
+.gcseg{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.gcsb{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.gcsb.ok.on{background:var(--green);border-color:var(--green);color:#fff}
+.gcsb.nl.on{background:#F5B301;border-color:#F5B301;color:#4A3400}
+.gcsb.fe.on{background:var(--red);border-color:var(--red);color:#fff}
+.pdabar{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pdabar.miss{background:#FFF4E0}
+.pb-h{display:flex;align-items:center;gap:8px;font-size:13px}
+.pb-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pchip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink2);min-height:34px}
+.pchip:hover{border-color:var(--ink3)}
+.pchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pchip.add{border-style:dashed;color:var(--blue);font-weight:500}
+.pb-w{font-size:12px;color:#A26300;font-weight:500}.pb-i{font-size:12px;color:var(--blue)}
+.pdac.soft{background:var(--soft);color:var(--ink2);font-weight:600}
 </style>
 </head>
 <body>
@@ -997,7 +1043,7 @@ mark.empty{font-style:italic;font-weight:400}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/11/2026 · v19.1</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 16/11/2026 · v19.2</span></div>
     </div>
   </aside>
 
@@ -2918,7 +2964,7 @@ function ocHtml(r, inCol, n, sug){
     <span class="o"><span class="d" style="background:${s.c}" title="${s.l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span>${r.reprog && !r.reprog.done ? '<span class="rpm" title="Liberada para ir à rua de novo">↻</span>' : ''}<button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button>${flag}${r.flag && !r.flag.done && typeof flagMini === 'function' ? flagMini(r) : ''}</span>
     <span class="dv">${brlK(r.debTotal)}${inCol?` <button class="x" title="Tirar da programação">✕</button>`:''}</span>
     <span class="m" title="${esc(r.titular)}${a?.end?' — '+esc(addrLine(a)):''}">${esc(r.titular||'—')} · ${a?.end ? esc(addrShort(a)) : esc(titleCase(r.municipio))}${r._tipo==='supressao'?' · Supressão':''}</span>
-    ${inCol && r.prog ? (() => { const own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '', eff = own || pdaOf(r.prog.data, r.prog.alvo); return `<span class="lc"><button type="button" class="pdac ${own?'own':''} ${eff?'':'miss'}" data-pdapick="${r.os}" title="Clique para trocar o PDA desta OS (${own?'PDA próprio':'PDA da equipe'})">PDA · ${eff ? esc(pdasArr().find(x=>x.id===eff)?.nome||'') : 'definir'} ▾</button>${loc}</span>`; })() : ''}
+    ${inCol && r.prog ? (() => { const own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '', eff = own || pdaOf(r.prog.data, r.prog.alvo); return `<span class="lc"><button type="button" class="pdac ${own?'own':eff?'soft':'miss'}" data-pdapick="${r.os}" title="Toque para trocar o PDA desta OS (${own?'PDA próprio':'PDA da equipe'})">${own ? 'PDA · ' + esc(pdasArr().find(x=>x.id===own)?.nome||'') : eff ? 'da equipe' : 'definir PDA'} ▾</button>${loc}</span>`; })() : ''}
     ${!inCol && (loc || sug) ? `<span class="lc">${loc}${sug ? `<button class="sugb" data-sug="${sug.key}" title="Sugestão: ${esc(sug.why)} · ${sug.load} OS no dia">→ ${esc(sug.nome)}</button>` : ''}</span>` : ''}</div>`;
 }
 const PGROUP = {mun:{k:r=>titleCase(r.municipio)||'—'}, uni:{k:r=>locOf(r)?.unidade ? uniAbbr(locOf(r).unidade)+' · '+uniName(locOf(r).unidade) : 'Sem localização'}, setor:{k:r=>locOf(r)?.setor ? `${uniAbbr(locOf(r).unidade)} · Setor ${locOf(r).setor}` : 'Sem setor'}, area:{k:r=>areaOf(r)?.area || 'Sem área'}};
@@ -3135,12 +3181,12 @@ function exportProg(ds, tabs = ['painel','pos','ppda','equipes','sistema']){
   const gcOk = all.filter(isGc).length, semPda = all.filter(r => !pdaOfOS(r)).length;
   const teamStats = teams.map(k => { const l = all.filter(r=>r.prog.alvo===k), a = alvoInfo(k); return {k, a, l, n:l.length, deb:sumDeb(l), km:kmTeam(k), gc:l.filter(isGc).length, pdas:[...new Set(l.map(r=>pdaOfOS(r)).filter(Boolean))]}; });
   const pdaStats = pdaIds.map(id => { const l = all.filter(r => (pdaOfOS(r)||'') === id); return {id, l, n:l.length, deb:sumDeb(l), teams:[...new Set(l.map(r=>alvoNome(r.prog.alvo)))], own:l.filter(r=>r.prog.pda && pdaById(r.prog.pda)).length, gc:l.filter(isGc).length}; });
-  const GC_ST = r => isGc(r) ? B.style({font:{b:1, sz:10, color:'0E7A55'}, fill:'E3F6EE', align:{h:'center'}, border:{bottom:['thin', XC.white]}}) : B.style({font:{b:1, sz:10, color:'A26300'}, fill:'FFF4E0', align:{h:'center'}, border:{bottom:['thin', XC.white]}});
+  const GC_ST = r => { const c = {ok:['0E7A55','E3F6EE'], nl:['A26300','FFF4E0'], fe:['B42318','FDECEC']}[gcState(r)] || ['6B6B76','F2F2F5']; return B.style({font:{b:1, sz:10, color:c[0]}, fill:c[1], align:{h:'center'}, border:{bottom:['thin', XC.white]}}); };
   const PDA_ST = r => { const id = pdaOfOS(r), c = pdaCol(id); return B.style({font:{b:1, sz:10, color:c}, fill:tint(c, .88), border:{bottom:['thin', XC.white], left:['thick', c]}, align:{indent:1}}); };
   const TEAM_ST = (r, z) => B.style({font:{b:1, sz:10}, fill:z, border:{bottom:['thin', XC.line], left:['thick', tCol(r.prog.alvo)]}, align:{indent:1}});
   C.pda = {h:'PDA (conta)', w:24, v:r=>r.prog ? pdaLbl(pdaOfOS(r)) : '', st:PDA_ST};
   C.pdaSrc = {h:'Origem do PDA', w:14, v:r=>pdaSrc(r), c:1, st:(r,z)=>B.style({font:{sz:9.5, color: pdaSrc(r)==='Próprio da OS' ? XC.blue : XC.gray, b: pdaSrc(r)==='Próprio da OS'?1:0}, fill:z, border:{bottom:['thin', XC.line]}, align:{h:'center'}})};
-  C.gc = {h:'GeoCall', w:12, v:r=>isGc(r)?'✓ Lançada':'Pendente', st:GC_ST};
+  C.gc = {h:'GeoCall', w:12, v:r=>({ok:'✓ Programada', nl:'Não lista', fe:'Fechada'})[gcState(r)] || 'Pendente', st:GC_ST};
   C.equipe = {h:'Equipe', w:22, v:r=>r.prog ? alvoNome(r.prog.alvo) : '', st:TEAM_ST};
 
   // 1) PAINEL — indicadores + gráficos nativos
@@ -3296,7 +3342,7 @@ function progDrawerHtml(r){
       <div class="pg-it"><span class="k">Data</span><b>${DOW[new Date(p.data+'T12:00').getDay()]} ${fmtD(p.data)}</b>${late?'<span class="pg-tag red">atrasada</span>':''}</div>
       <div class="pg-it"><span class="k">Equipe</span><b><span class="avs">${a.membros.map(avHtml).join('')}</span>${esc(a.nome)}</b>${p.ordem?`<span class="pg-tag">${p.ordem}ª da rota</span>`:''}</div>
       <div class="pg-it"><span class="k">PDA (conta)</span>${eff ? `<b><span class="pda-ic">PDA</span>${esc(pdaName(eff))}</b><span class="pg-tag ${own?'blue':''}">${own ? 'só desta OS' : 'da equipe'}</span>` : `<b style="color:#A26300">não definido</b>`}</div>
-      <div class="pg-it"><span class="k">GeoCall</span><div style="display:flex;align-items:center;gap:8px"><button class="gcchk sm ${isGc(r)?'on':''}" data-gcos="${r.os}" title="Marcar/desmarcar como lançada no GeoCall">✓</button>${isGc(r) ? `<b style="color:var(--green)">lançada ${fmtDT(r.prog.gc || sent)}</b>` : '<b style="color:var(--ink3)">ainda não lançada</b>'}</div></div>
+      <div class="pg-it" style="grid-column:1/-1"><span class="k">GeoCall · o que houve com a OS</span><div class="gcseg">${['ok','nl','fe'].map(x => `<button type="button" class="gcsb ${x} ${gcState(r) === x ? 'on' : ''}" data-gcset="${x}" data-os="${r.os}">${GCS[x].i} ${GCS[x].l}</button>`).join('')}</div>${isGc(r) ? `<small style="color:var(--green)">programada ${fmtDT(r.prog.gc || sent)}</small>` : ''}</div>
     </div>
     <div class="pg-edit">
       <label>Data<input type="date" id="dpDate" value="${p.data}"></label>
@@ -4316,7 +4362,22 @@ function teamColor(k){ const ks = alvos(true).map(a => a.key); const i = ks.inde
 
 /* ---------- GeoCall ---------- */
 const isGc = r => !!(r?.prog && (r.prog.gc || (S.sent?.[r.prog.data+'|'+r.prog.alvo] && (r.prog.at||0) <= S.sent[r.prog.data+'|'+r.prog.alvo])));
-const gcStat = list => ({n:list.length, ok:list.filter(isGc).length});
+const GCS = {ok:{l:'PROGRAMADA', i:'✓'}, nl:{l:'NÃO LISTA', i:'!'}, fe:{l:'FECHADA', i:'✕'}};
+const gcState = r => !r?.prog ? '' : isGc(r) ? 'ok' : (r.prog.gcs === 'nl' || r.prog.gcs === 'fe') ? r.prog.gcs : '';
+const gcStat = list => { const s = list.map(gcState), c = k => s.filter(x => x === k).length; return {n:list.length, ok:c('ok'), nl:c('nl'), fe:c('fe'), pend:c('')}; };
+const gcBtn = r => { const s = gcState(r), t = s === 'ok' ? 'Programada no GeoCall ' + fmtDT(r.prog.gc || (S.sent||{})[r.prog.data+'|'+r.prog.alvo]) : s ? GCS[s].l : 'Toque para dizer o que houve com a OS';
+  return `<button type="button" class="gcs ${s || 'none'}" data-gcopen="${r.os}" title="${esc(t)}">${s ? GCS[s].i : ''}</button>${s ? `<span class="gcs-t ${s}">${GCS[s].l}</span>` : ''}`; };
+const gcChips = g => (g.nl ? ` · <b class="gcn nl">${g.nl} não lista</b>` : '') + (g.fe ? ` · <b class="gcn fe">${g.fe} fechada${g.fe > 1 ? 's' : ''}</b>` : '');
+const gcKpiSub = g => (g.nl || g.fe) ? `<small class="gck">${[g.nl ? g.nl + ' não lista' : '', g.fe ? g.fe + ' fechada' + (g.fe > 1 ? 's' : '') : ''].filter(Boolean).join(' · ')}</small>` : '';
+function pdaBar(k, d){
+  const cur = pdaOf(d, k), conf = (pdaConflicts(d)[cur] || []).filter(x => x !== k);
+  const own = colRows(k, d).filter(r => r.prog.pda && pdaById(r.prog.pda) && r.prog.pda !== cur).length;
+  return `<div class="pdabar ${cur ? '' : 'miss'}"><div class="pb-h"><span class="pda-ic">PDA</span><b>${cur ? 'Conta desta dupla' : 'Qual conta vai lançar?'}</b></div>
+    <div class="pb-chips">${pdasArr().map(p => `<button type="button" class="pchip ${p.id === cur ? 'on' : ''}" data-dupdaset="${p.id}" title="${esc(p.login || '')}">${esc(p.nome)}</button>`).join('')}<button type="button" class="pchip add" data-dupdaset="__new">+ Novo</button></div>
+    ${!cur ? '<div class="pb-w">Toque numa conta para definir. Sem PDA não dá para marcar como programada.</div>' : ''}
+    ${conf.length ? `<div class="pb-w">Também usada hoje por ${conf.map(x => esc(alvoNome(x))).join(', ')}</div>` : ''}
+    ${own ? `<div class="pb-i">${own} OS com PDA próprio (toque em “PDA” na linha da OS)</div>` : ''}</div>`;
+}
 function gcSync(k, d){
   const list = colRows(k, d), sk = d+'|'+k;
   list.forEach(r => { if(isGc(r) && !r.prog.gc) r.prog.gc = S.sent[sk]; });
@@ -4331,14 +4392,14 @@ function gcToggleTeam(k, d){
     toast(`${nome}: desmarcada do GeoCall`);
   } else {
     if(gcNeedPda(list)){ toast(`Escolha o PDA de ${nome} antes de marcar no GeoCall`); return false; }
-    const now = Date.now(); list.forEach(r => { if(!isGc(r)){ r.prog.gc = now; hist(r, `Programada no GeoCall (${nome})`); } });
+    const now = Date.now(); list.forEach(r => { if(!isGc(r) && r.prog.gcs !== 'fe' && r.prog.gcs !== 'nl'){ r.prog.gc = now; hist(r, `Programada no GeoCall (${nome})`); } });
     gcSync(k, d); toast(`✓ ${nome} programada no GeoCall (${list.length} OS)`);
   }
   save(); renderProg(); return true;
 }
 function gcToggleOS(os){
   const r = S.rows[os]; if(!r?.prog) return;
-  const k = r.prog.alvo, d = r.prog.data; gcSync(k, d);
+  const k = r.prog.alvo, d = r.prog.data; gcSync(k, d); delete S.sent[d+'|'+k];
   if(isGc(r)){ delete r.prog.gc; hist(r, 'Desmarcada no GeoCall'); toast(`OS ${osD(os)} desmarcada do GeoCall`); }
   else { if(!pdaOfOS(r)){ toast('Defina o PDA (equipe ou desta OS) antes de marcar no GeoCall'); return; } r.prog.gc = Date.now(); hist(r, `Programada no GeoCall (${alvoNome(k)})`); toast(`✓ OS ${osD(os)} no GeoCall`); }
   gcSync(k, d); save(); renderProg(); if(DR === os) renderDrawer();
@@ -4401,7 +4462,9 @@ const PM = {};
 function pmEnsure(id){
   if(!window.L) return null;
   if(!PM[id]){
-    const map = L.map(id, {attributionControl:false, preferCanvas:false, scrollWheelZoom:true}).setView([-23.58,-46.6], 11);
+    const big = id === 'pmMap';
+    const map = L.map(id, {attributionControl:false, preferCanvas:false, scrollWheelZoom:big, dragging:big || !L.Browser.mobile, tap:false}).setView([-23.58,-46.6], 11);
+    if(!big){ map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable()); }
     addBaseLayer(map);
     PM[id] = {map, layer:L.layerGroup().addTo(map), key:''};
     map.on('click', e => { if(UI.pmPick){ S.pmBase = {lat:e.latlng.lat, lon:e.latlng.lng}; UI.pmPick = false; save(); toast('Ponto de partida definido'); renderProg(); } });
@@ -4454,7 +4517,7 @@ function renderDuos(){
       <button class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}" data-gcteam="${k}" title="${full ? 'Programada no GeoCall — clique para desmarcar' : 'Marcar como programada no GeoCall'}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</button>
       <div class="meta"><span><b>${list.length}</b> OS</span><span><b>${brlK(st.deb)}</b></span><span>${rt.withC > 1 || rt.base ? `<b>${kmFmt(rt.km)}</b> rota` : 'rota —'}</span>${st.res ? `<span style="color:var(--blue)">${st.res} resolvidas</span>` : ''}</div>
       <div class="pda ${pda ? '' : 'miss'}"><span class="pda-ic">PDA</span>${pda ? esc(pdaName(pda)) : 'PDA não definido'}</div>
-      <div class="gcbar"><div class="bar"><i style="width:${pct(g.ok, g.n)}%"></i></div><span>${full ? '<b style="color:var(--green)">No GeoCall</b>' : `${g.ok}/${g.n} no GeoCall`}</span></div>
+      <div class="gcbar"><div class="bar"><i style="width:${pct(g.ok, g.n)}%"></i></div><span>${full ? '<b style="color:var(--green)">No GeoCall</b>' : `${g.ok}/${g.n} no GeoCall`}${gcChips(g)}</span></div>
     </div>`;
   }).join('') + (without.length ? `<div class="du-empty">Sem OS em ${fmtDs(d)}:<br>${without.map(k => `<button data-duo="${k}">${esc(alvoNome(k))}</button>`).join('')}</div>` : '') +
     (!withOs.length ? `<div class="du-empty" style="padding:12px 4px">Nada programado neste dia. Use o <a href="#" data-pm="quadro">Quadro</a> para distribuir as OS.</div>` : '');
@@ -4465,21 +4528,20 @@ function renderDuoDetail(k, d){
   const undo = UI.pmUndo && UI.pmUndo.k === k && UI.pmUndo.d === d;
   $('duHead').innerHTML = `
     <div class="du-h"><div class="avs">${a.membros.map(avHtml).join('')}</div><div><h2><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${c};margin-right:8px;vertical-align:2px"></span>${esc(a.nome)}</h2><div class="who">${esc(a.membros.map(m => m.nome).join(' + ') || '')} · ${DOW[new Date(d+'T12:00').getDay()]} ${fmtD(d)}</div>${baseLineHtml(k, true)}</div>${areaChip(alvoArea(a))}<div class="spacer"></div>
-      ${list.length ? `<button class="gcbig ${full ? 'on' : ''}" data-gcteam="${k}"><span class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</span>${full ? `Programada no GeoCall` : g.ok ? `Marcar as ${g.n - g.ok} restantes no GeoCall` : 'Marcar tudo como programado no GeoCall'}</button>` : ''}</div>
+      ${list.length ? `<button class="gcbig ${full ? 'on' : ''}" data-gcteam="${k}"><span class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</span>${full ? `Programada no GeoCall` : g.pend === 0 ? 'Todas com situação definida' : (g.ok || g.nl || g.fe) ? `Marcar as ${g.pend} restantes como programadas` : 'Marcar tudo como programado no GeoCall'}</button>` : ''}</div>
     ${list.length ? `<div class="du-kpis">
       <div><span>OS</span><b>${list.length}</b></div>
       <div><span>Débito</span><b>${brlK(st.deb)}</b></div>
       <div><span>Rota (linha reta)</span><b>${rt.withC > 1 || rt.base ? kmFmt(rt.km) : '—'}</b></div>
-      <div class="${full ? 'ok' : ''}"><span>No GeoCall</span><b>${g.ok}/${g.n}</b></div>
+      <div class="${full ? 'ok' : ''}"><span>No GeoCall</span><b>${g.ok}/${g.n}</b>${gcKpiSub(g)}</div>
       <div><span>Sem endereço</span><b style="${rt.noC ? 'color:#A26300' : ''}">${rt.noC}</b></div></div>
-    <div class="du-acts">
-      <span class="pda-ic">PDA</span><select data-dupda="${k}"><option value="">Escolher PDA…</option>${pdasArr().map(p => `<option value="${p.id}" ${p.id === pda ? 'selected' : ''}>${esc(p.nome)}${p.login ? ' · ' + esc(p.login) : ''}</option>`).join('')}<option value="__new">+ Cadastrar novo PDA…</option></select>
+    ${pdaBar(k, d)}<div class="du-acts">
       <button class="btn sm dark" data-duact="os">⧉ Copiar OS</button><button class="btn sm ghost" data-duact="txt">Copiar texto</button>
       <button class="btn sm ghost" data-duact="opt" title="Reordena as paradas para a menor distância (linha reta)">↯ Otimizar ordem</button>${undo ? `<button class="btn sm soft" data-duact="undo">Desfazer ordem</button>` : ''}
-      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="mapa">Ver no mapa geral</button><button class="btn sm ghost" data-duact="board">Editar no quadro</button>
+      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button><button class="btn sm ghost" data-duact="mapa">Ver no mapa geral</button><button class="btn sm ghost" data-duact="board">Editar no quadro</button>
     </div>` : `<div class="du-none">Nenhuma OS programada para ${esc(a.nome)} em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pm="quadro">Programar no quadro</button></div>`}`;
-  const box = $('duMap').parentElement; box.style.display = list.length ? '' : 'none';
-  if(list.length){
+  const box = $('duMap').parentElement; box.style.display = list.length && !UI.duNoMap ? '' : 'none';
+  if(list.length && !UI.duNoMap){
     if(!window.L) $('duMapMsg').textContent = 'Mapa indisponível sem internet.';
     else {
       const M = pmEnsure('duMap'); M.layer.clearLayers(); M.mk = {};
@@ -4489,17 +4551,17 @@ function renderDuoDetail(k, d){
       pmFit(M, pts, 'du|' + k + '|' + d + '|' + pts.length);
     }
   }
-  $('duList').innerHTML = list.length ? `<table class="du-tbl"><thead><tr><th>#</th><th title="Programada no GeoCall">GeoCall</th><th>OS</th><th>Titular · endereço</th><th>Unidade</th><th>Distância</th><th>PDA</th><th style="text-align:right">Débito</th></tr></thead><tbody>
+  $('duList').innerHTML = list.length ? `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>#</th><th title="Situação da OS no GeoCall">GeoCall</th><th>OS</th><th>Titular · endereço</th><th class="hc">Unidade</th><th class="hc">Distância</th><th>PDA</th><th style="text-align:right">Débito</th></tr></thead><tbody>
     ${list.map((r, i) => { const L0 = locOf(r), ad = addrOf(r.os), own = r.prog.pda && pdaById(r.prog.pda), eff = pdaOfOS(r), leg = rt.legs[r.os], gc = isGc(r);
-      return `<tr class="row ${gc ? 'gc' : ''}" data-os="${r.os}"><td class="n">${r.prog.ordem || i + 1}</td>
-        <td><button class="gcchk sm ${gc ? 'on' : ''}" data-gcos="${r.os}" title="${gc ? 'Lançada no GeoCall ' + fmtDT(r.prog.gc || S.sent[d+'|'+k]) : 'Marcar como lançada no GeoCall'}">✓</button></td>
+      return `<tr class="row ${gc ? 'gc' : ''} ${gcState(r) === 'nl' ? 'nl' : gcState(r) === 'fe' ? 'fe' : ''}" data-os="${r.os}"><td class="n">${r.prog.ordem || i + 1}</td>
+        <td class="gcc">${gcBtn(r)}</td>
         <td class="os"><span class="d" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[r._st].c};margin-right:6px;vertical-align:1px" title="${ST[r._st].l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span> <button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button></td>
         <td class="tt"><div>${esc(r.titular || '—')}</div><small>${ad?.end ? esc(addrLine(ad)) : esc(titleCase(r.municipio)) + ' · <span style="color:#A26300">sem endereço</span>'}</small></td>
-        <td>${L0?.unidade ? `<span class="ub" title="${esc(L0.unidade)}">${esc(uniAbbr(L0.unidade))}</span>${L0.setor ? ' <small style="color:var(--ink3)">Setor ' + esc(L0.setor) + '</small>' : ''}` : '<small style="color:var(--ink3)">—</small>'}</td>
-        <td class="leg ${leg > FAR_KM ? 'far' : ''}">${leg != null ? (i === 0 && rt.base ? 'da base ' : '+') + kmFmt(leg) : (ptOf(r) ? 'início' : '—')}</td>
-        <td><button type="button" class="pdac ${own ? 'own' : ''} ${eff ? '' : 'miss'}" data-pdapick="${r.os}">PDA · ${eff ? esc(pdaById(eff)?.nome || '') : 'definir'} ▾</button></td>
-        <td class="deb">${brlK(r.debTotal)}</td></tr>`; }).join('')}</tbody></table>
-    <div class="sub2" style="margin-top:4px">Clique na linha para abrir a OS · ✓ marca a OS como lançada no GeoCall · distâncias em linha reta${baseFor(k) ? ` a partir de ${esc(baseFor(k).nome || 'ponto de partida')}` : ''}.</div>` : '';
+        <td class="hc">${L0?.unidade ? `<span class="ub" title="${esc(L0.unidade)}">${esc(uniAbbr(L0.unidade))}</span>${L0.setor ? ' <small style="color:var(--ink3)">Setor ' + esc(L0.setor) + '</small>' : ''}` : '<small style="color:var(--ink3)">—</small>'}</td>
+        <td class="hc leg ${leg > FAR_KM ? 'far' : ''}">${leg != null ? (i === 0 && rt.base ? 'da base ' : '+') + kmFmt(leg) : (ptOf(r) ? 'início' : '—')}</td>
+        <td><button type="button" class="pdac ${own ? 'own' : eff ? 'soft' : 'miss'}" data-pdapick="${r.os}">${own ? 'PDA · ' + esc(pdaById(own.id || r.prog.pda)?.nome || '') : eff ? 'da equipe' : 'definir PDA'} ▾</button></td>
+        <td class="deb">${brlK(r.debTotal)}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="sub2" style="margin-top:4px">Toque no círculo para dizer o que houve com a OS (programada, não lista ou fechada) · toque na linha para abrir a OS · distâncias em linha reta${baseFor(k) ? ` a partir de ${esc(baseFor(k).nome || 'ponto de partida')}` : ''}.</div>` : '';
 }
 
 /* ---------- modo MAPA ---------- */
@@ -6201,6 +6263,55 @@ function sheetResumo(B, list, sub){
   const ws = weeksSorted(); UI.week = ws.length ? ws[ws.length-1] : '';
   renderAll();
   if(typeof cloudBoot === 'function') cloudBoot();
+})();
+</script>
+<script>
+/* v19.2 · situação da OS no GeoCall (programada / não lista / fechada) e PDA da dupla */
+(function(){
+  const pop = document.createElement('div'); pop.className = 'popover gcpop'; pop.id = 'gcPop'; document.body.appendChild(pop);
+  let cur = null; const close = () => { pop.classList.remove('show'); cur = null; };
+  function gcSet(os, st){
+    const r = S.rows[os]; if(!r?.prog) return; const k = r.prog.alvo, d = r.prog.data;
+    if(st === 'ok' && !pdaOfOS(r)){ toast('Defina o PDA da dupla antes de marcar como programada'); return; }
+    gcSync(k, d); delete S.sent[d+'|'+k];
+    delete r.prog.gc; delete r.prog.gcs;
+    if(st === 'ok'){ r.prog.gc = Date.now(); hist(r, `Programada no GeoCall (${alvoNome(k)})`); }
+    else if(st){ r.prog.gcs = st; hist(r, st === 'nl' ? 'Não lista no GeoCall' : 'OS fechada no GeoCall'); }
+    else hist(r, 'Situação no GeoCall limpa');
+    gcSync(k, d); save(); renderProg(); if(DR === os) renderDrawer();
+    toast(st === 'ok' ? `✓ OS ${osD(os)} programada` : st === 'nl' ? `OS ${osD(os)}: não lista` : st === 'fe' ? `OS ${osD(os)}: fechada` : `OS ${osD(os)}: situação limpa`);
+  }
+  window.gcSet = gcSet;
+  function setTeamPda(k, v){
+    const d = UI.pdate; if(!k) return;
+    if(v === '__new'){ const nome = prompt('Nome do PDA / dono da conta (ex.: Gabriel):'); if(!nome) return; const login = prompt('Login ou código da conta (opcional):') || ''; const p = addPda(nome, login, ''); if(!p) return; v = p.id; }
+    else if(v === pdaOf(d, k)) v = '';
+    (S.progPda ||= {})[d + '|' + k] = v; if(!v) delete S.progPda[d + '|' + k];
+    colRows(k, d).forEach(r => hist(r, v ? `PDA da programação: ${pdaName(v)}` : 'PDA removido da programação'));
+    save(); renderProg(); toast(v ? `${alvoNome(k)}: PDA ${pdaName(v)}` : `${alvoNome(k)}: sem PDA`);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-gcopen]');
+    if(b){
+      e.preventDefault(); e.stopPropagation();
+      const os = b.dataset.gcopen, r = S.rows[os]; if(!r?.prog) return;
+      if(cur === os && pop.classList.contains('show')){ close(); return; }
+      cur = os; const s = gcState(r);
+      pop.innerHTML = `<div class="pp-h">OS ${osD(os)} · o que houve?</div>` + ['ok','nl','fe'].map(x => `<button type="button" data-gv="${x}" class="gcopt ${x} ${s === x ? 'on' : ''}"><i>${GCS[x].i}</i>${GCS[x].l}</button>`).join('') + (s ? `<button type="button" data-gv="" class="gcopt clr">Limpar situação</button>` : '');
+      const rc = b.getBoundingClientRect(); pop.style.position = 'fixed'; pop.classList.add('show');
+      const w = pop.offsetWidth, h = pop.offsetHeight;
+      pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + 'px';
+      pop.style.top = (rc.bottom + h + 8 > innerHeight ? Math.max(8, rc.top - h - 6) : rc.bottom + 6) + 'px';
+      return;
+    }
+    const o = e.target.closest('#gcPop [data-gv]'); if(o){ e.stopPropagation(); const os = cur; close(); gcSet(os, o.dataset.gv); return; }
+    const gs = e.target.closest('[data-gcset]'); if(gs){ e.stopPropagation(); const os = gs.dataset.os, st = gs.dataset.gcset; gcSet(os, gcState(S.rows[os]) === st ? '' : st); return; }
+    const dp = e.target.closest('[data-dupdaset]'); if(dp){ e.stopPropagation(); setTeamPda(UI.pduo, dp.dataset.dupdaset); return; }
+    const mp = e.target.closest('[data-duact="map"]'); if(mp){ e.stopPropagation(); UI.duNoMap = !UI.duNoMap; renderDuos(); return; }
+    if(!e.target.closest('#gcPop')) close();
+  }, true);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('show')){ close(); e.stopPropagation(); } }, true);
+  addEventListener('scroll', e => { if(!pop.contains(e.target)) close(); }, true); addEventListener('resize', close);
 })();
 </script>
 </body>
