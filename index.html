@@ -1008,6 +1008,8 @@ mark.empty{font-style:italic;font-weight:400}
 .pchip.add{border-style:dashed;color:var(--blue);font-weight:500}
 .pb-w{font-size:12px;color:#A26300;font-weight:500}.pb-i{font-size:12px;color:var(--blue)}
 .pdac.soft{background:var(--soft);color:var(--ink2);font-weight:600}
+
+.pdapop,.gcpop{max-height:min(420px,calc(100vh - 16px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -4337,7 +4339,7 @@ $('pdaList').addEventListener('click', e => {
       pop.style.position = 'fixed'; pop.classList.add('show');
       const w = pop.offsetWidth, h = pop.offsetHeight;
       pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + 'px';
-      pop.style.top = (rc.bottom + h + 8 > innerHeight ? Math.max(8, rc.top - h - 6) : rc.bottom + 6) + 'px';
+      pop.style.top = Math.max(8, Math.min(rc.bottom + h + 8 > innerHeight ? rc.top - h - 6 : rc.bottom + 6, innerHeight - h - 8)) + 'px';
       return;
     }
     const o = e.target.closest('#pdaPop [data-pv]');
@@ -4347,7 +4349,7 @@ $('pdaList').addEventListener('click', e => {
     if(!e.target.closest('#pdaPop')) close();
   }, true);
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('show')){ close(); e.stopPropagation(); } }, true);
-  addEventListener('scroll', close, true); addEventListener('resize', close);
+  addEventListener('scroll', e => { if(!pop.contains(e.target)) close(); }, true); (() => { let W = innerWidth; addEventListener('resize', () => { if(innerWidth !== W){ W = innerWidth; close(); } }); })();
 })();
 </script>
 <script>
@@ -5336,7 +5338,7 @@ function doSwaps(news, result, opt = {}){
     const weeks = opt.week ? [opt.week] : (result.week && old.semanas.includes(result.week)) ? [result.week] : old.semanas.slice();
     if(!nr){ nr = S.rows[n.os] = newRow(n, weeks[0]); nr.hist = []; }
     weeks.forEach(w => { if(!nr.semanas.includes(w)) nr.semanas.push(w); });
-    if(old.prog && result.prog[n.os] !== false && !nr.prog){ nr.prog = {...old.prog, at:now}; delete nr.prog.gc; }
+    if(old.prog && result.prog[n.os] !== false && !nr.prog){ nr.prog = {...old.prog, at:now}; delete nr.prog.gc; delete nr.prog.gcs; }
     hist(nr, `Entrou no lugar da OS ${osD(old.os)} (${weeks.join(', ')})${fileName ? ' · ' + fileName : ''}`);
     old.semanas = old.semanas.filter(w => !weeks.includes(w));
     S.swapLog.push({at:now, file:fileName, weeks, nova:{os:nr.os, titular:nr.titular}, antiga:{os:old.os, titular:old.titular, st:old._st, deb:old.debTotal}});
@@ -6301,7 +6303,7 @@ function sheetResumo(B, list, sub){
       const rc = b.getBoundingClientRect(); pop.style.position = 'fixed'; pop.classList.add('show');
       const w = pop.offsetWidth, h = pop.offsetHeight;
       pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + 'px';
-      pop.style.top = (rc.bottom + h + 8 > innerHeight ? Math.max(8, rc.top - h - 6) : rc.bottom + 6) + 'px';
+      pop.style.top = Math.max(8, Math.min(rc.bottom + h + 8 > innerHeight ? rc.top - h - 6 : rc.bottom + 6, innerHeight - h - 8)) + 'px';
       return;
     }
     const o = e.target.closest('#gcPop [data-gv]'); if(o){ e.stopPropagation(); const os = cur; close(); gcSet(os, o.dataset.gv); return; }
@@ -6311,7 +6313,7 @@ function sheetResumo(B, list, sub){
     if(!e.target.closest('#gcPop')) close();
   }, true);
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('show')){ close(); e.stopPropagation(); } }, true);
-  addEventListener('scroll', e => { if(!pop.contains(e.target)) close(); }, true); addEventListener('resize', close);
+  addEventListener('scroll', e => { if(!pop.contains(e.target)) close(); }, true); (() => { let W = innerWidth; addEventListener('resize', () => { if(innerWidth !== W){ W = innerWidth; close(); } }); })();
 })();
 </script>
 </body>
