@@ -1010,6 +1010,82 @@ mark.empty{font-style:italic;font-weight:400}
 .pdac.soft{background:var(--soft);color:var(--ink2);font-weight:600}
 
 .pdapop,.gcpop{max-height:min(420px,calc(100vh - 16px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+
+/* ===== v20 · Programação em uma tela · Sinalizadas + Reprogramar · cores em Ordens ===== */
+.pg2{display:grid;grid-template-columns:minmax(280px,330px) minmax(0,1fr);gap:16px;align-items:start}
+.pg2-side{display:flex;flex-direction:column;gap:10px;position:sticky;top:14px;max-height:calc(100vh - 28px);min-height:0}
+.pg2-side>.seg{display:flex;flex-shrink:0}
+.pg2-side>.seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}
+.pg2-side>.seg .n{font-size:11.5px;color:var(--ink3);font-weight:600}
+.pg2-side>.seg .rpm{margin-left:0}
+.pg2-eq{overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 6px 2px 2px;min-height:0;overscroll-behavior:contain}
+.pg2-fila{background:var(--card);border-radius:var(--r-xl);padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0;flex:1 1 auto;overflow:hidden}
+.pg2-fila input.ps{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;outline:none;width:100%;font-size:13px;flex-shrink:0}
+.pg2-fila input.ps:focus{border-color:var(--ink)}
+.pf-sel{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex-shrink:0}
+.pg2-fila .mini-sel{width:100%;flex-shrink:0}
+.pg2-fila .chips{flex-shrink:0;gap:5px}
+.pg2-fila .chip{padding:5px 10px;font-size:12px;background:var(--soft)}
+.pg2-fila .chip.on{background:var(--ink);color:#fff}
+.pg2-fila .chip.rp:not(.on){background:var(--blue-50);color:var(--blue)}
+.pg2-fila .pool-list{overflow:auto;flex:1 1 auto;min-height:140px;overscroll-behavior:contain}
+.pg2-fila .pool-act{flex-shrink:0}
+.pool-act .btn{flex:1 1 auto;justify-content:center}
+.pool-act select{flex:1 1 100%}
+.du-card.all .t b{font-weight:600}
+.oc.rep{border-left:3px solid var(--blue);background:#F6F9FF}
+.oc.fl{border-left:3px solid var(--fc,#F5B301);background:#FFFBEB}
+.oc.rep.fl{background:linear-gradient(90deg,#FFFBEB,#F6F9FF)}
+.oc.pi.sel{border-color:var(--blue);background:var(--blue-50)}
+.oc .nt{grid-column:2/4;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px;padding:2px 7px}
+.oc .nt.rep{background:var(--blue-50);color:var(--blue)}
+.oc .nt.fl{background:#FFF1C2;color:#7A5200}
+.grp-h.rep{color:var(--blue)}
+.du-tbl tr.fl td{background:#FFFBEB}
+.du-tbl tr.fl td:first-child{box-shadow:inset 4px 0 0 var(--fc,#F5B301)}
+.du-tbl small.flt{color:#8A5A00;font-weight:500;white-space:normal}
+.du-tbl .mvw{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.du-tbl .mvw button{border:none;background:none;font-size:8px;color:var(--ink3);padding:1px 5px;opacity:0;cursor:pointer}
+.du-tbl tr:hover .mvw button{opacity:1}
+.du-tbl .mvw button:hover{color:var(--ink)}
+@media (hover:none){.du-tbl .mvw button{opacity:.6}}
+.du-tbl td.rowact{white-space:nowrap;text-align:right}
+.du-tbl td.rowact button{border:none;background:var(--soft);border-radius:8px;padding:4px 8px;margin-left:3px;color:var(--ink2);font-size:12px;cursor:pointer}
+.du-tbl td.rowact button:hover{background:var(--ink);color:#fff}
+.du-map.pick #duMap{cursor:crosshair}
+.du-acts .pm-opt{padding:0 6px}
+@media (max-width:1000px){.pg2{grid-template-columns:minmax(0,1fr)}.pg2-side{position:static;max-height:none}.pg2-eq{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px}.pg2-eq .du-card{min-width:250px;flex:0 0 auto}.pg2-eq .du-empty{min-width:200px}.pg2-fila .pool-list{max-height:55vh}}
+/* sinalizadas + reprogramar */
+.pd-list{display:flex;flex-direction:column;gap:10px}
+.pd-row{background:var(--card);border-radius:18px;padding:12px 16px;border-left:5px solid var(--c);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.pd-row.done{opacity:.72}
+.pd-os{flex:1 1 260px;display:flex;align-items:center;gap:6px;min-width:0}
+.pd-os b{font-size:16px;font-weight:600}
+.pd-tit{color:var(--ink2);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-chips{flex:2 1 320px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pd-chips .age{margin-left:auto;font-size:12px;color:var(--ink3)}
+.pd-chips .age.old{color:var(--red);font-weight:600}
+.pd-txt{flex:1 1 100%;font-size:13.5px;line-height:1.45;background:var(--soft);border-radius:12px;padding:8px 12px;white-space:pre-wrap}
+.pd-meta{flex:1 1 100%;display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.pd-meta b{color:var(--ink);font-weight:600}
+.pd-row .resolved{flex:1 1 100%;font-size:12px;font-weight:600;color:#0E7A55;background:#E3F6EE;border-radius:10px;padding:6px 10px}
+.pd-acts{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
+/* ordens: sinalizadas e liberadas p/ reprogramar com outra cor */
+table.grid-t.ord tr.flagged td{background:#FFF8E1}
+table.grid-t.ord tr.flagged td:first-child{box-shadow:inset 4px 0 0 var(--fc,#F5B301)}
+table.grid-t.ord tr.repr td{background:#F3F7FF}
+table.grid-t.ord tr.repr td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+table.grid-t.ord tr.flagged.repr td{background:linear-gradient(90deg,#FFF8E1,#F3F7FF)}
+table.grid-t.ord tr.flagged:hover td{background:#FFF1C2}
+table.grid-t.ord tr.repr:hover td{background:#E6EEFF}
+table.grid-t.ord tr.sel td{background:var(--blue-50)}
+table.grid-t.ord tr.cur td{background:#EEF3FF !important}
+.mk-leg{display:inline-flex;gap:10px;align-items:center;font-size:12px;color:var(--ink2)}
+.mk-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+.mk-leg .f{background:#FFE9A8;box-shadow:inset 3px 0 0 #F5B301}
+.mk-leg .r{background:#DCE8FF;box-shadow:inset 3px 0 0 var(--blue)}
+@media (max-width:1760px){.du-tbl .hu{display:none}}
+.du-tbl .tt{min-width:150px}
 </style>
 </head>
 <body>
@@ -1031,7 +1107,6 @@ mark.empty{font-style:italic;font-weight:400}
       <button class="nav-item" data-view="localizacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Localização<span class="cnt" id="navLoc"></span></button>
       <button class="nav-item" data-view="ordens" data-status=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Ordens<span class="cnt" id="navAll"></span></button>
       <div class="nav-sub" id="navSub"></div>
-      <button class="nav-item" data-view="reprogramar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Reprogramar<span class="cnt rpc" id="navRep"></span></button>
       <button class="nav-item" data-view="sinalizadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Sinalizadas<span class="cnt flagc" id="navFlag"></span></button>
       <button class="nav-item" data-view="programacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 17h6"/></svg>Programação<span class="cnt" id="navProg"></span></button>
       <button class="nav-item" data-view="controle" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 13 2 2 4-4"/></svg>Controle diário<span class="cnt" id="navCtrl"></span></button>
@@ -1045,7 +1120,7 @@ mark.empty{font-style:italic;font-weight:400}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 16/11/2026 · v19.2</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 08/12/2026 · v20.0</span></div>
     </div>
   </aside>
 
@@ -1172,38 +1247,28 @@ mark.empty{font-style:italic;font-weight:400}
       </div>
     </section>
 
-    <!-- ===== REPROGRAMAR ===== -->
-    <section class="view" data-view="reprogramar">
-      <div class="prog-top">
-        <div class="seg" id="rTab"><button data-rt="abertas" class="on">Para ir à rua<span class="n" id="rNOpen"></span></button><button data-rt="feitas">Já reprogramadas<span class="n" id="rNDone"></span></button></div>
-        <span class="sub2" id="rSummary"></span>
-        <div class="spacer"></div>
-        <button class="btn ghost sm" id="rCopy">⧉ Copiar OS</button>
-        <button class="btn blue sm" id="rGoProg">Abrir na Programação</button>
-      </div>
-      <div class="fl-tools">
-        <input id="rQ" placeholder="Filtrar por OS, titular, endereço, observação…" autocomplete="off">
-        <select id="rSort"><option value="old">Liberadas há mais tempo</option><option value="new">Mais recentes</option><option value="deb">Maior débito</option></select>
-      </div>
-      <div class="fl-grid" id="rList"></div>
-    </section>
-
-    <!-- ===== SINALIZADAS ===== -->
+    <!-- ===== SINALIZADAS + REPROGRAMAR ===== -->
     <section class="view" data-view="sinalizadas">
       <div class="prog-top">
-        <div class="seg" id="fTab"><button data-ft="abertas" class="on">Abertas<span class="n" id="fNOpen"></span></button><button data-ft="concluidas">Concluídas<span class="n" id="fNDone"></span></button></div>
+        <div class="seg" id="fTab">
+          <button data-ft="abertas" class="on">Em aberto<span class="n" id="fNAll"></span></button>
+          <button data-ft="sinal">⚑ Sinalizadas<span class="n" id="fNFlag"></span></button>
+          <button data-ft="rep">↻ Reprogramar<span class="n" id="fNRep"></span></button>
+          <button data-ft="feitas">Concluídas<span class="n" id="fNDone"></span></button>
+        </div>
         <span class="sub2" id="fSummary"></span>
         <div class="spacer"></div>
-        <button class="btn blue sm" id="fExport">Exportar sinalizadas</button>
+        <button class="btn ghost sm" id="fCopy">⧉ Copiar OS</button>
+        <button class="btn blue sm" id="fGoProg">↻ Programar liberadas</button>
+        <button class="btn ghost sm" id="fExport">Exportar</button>
       </div>
-      <div class="fl-cats" id="fCats"></div>
       <div class="fl-tools">
         <input id="fQ" placeholder="Filtrar por OS, titular, motivo, endereço…" autocomplete="off">
-        <select id="fWeek" title="Semana das sinalizadas"></select>
-        <select id="fTeam"></select>
+        <select id="fCat" title="Motivo da sinalização"></select>
+        <select id="fWeek" title="Semana"></select>
         <select id="fSort"><option value="old">Mais antigas primeiro</option><option value="new">Mais recentes primeiro</option><option value="deb">Maior débito</option></select>
       </div>
-      <div class="fl-grid" id="fList"></div>
+      <div class="pd-list" id="fList"></div>
     </section>
 
     <!-- ===== LOCALIZAÇÃO ===== -->
@@ -1268,6 +1333,7 @@ mark.empty{font-style:italic;font-weight:400}
         <select class="pill" id="fGroup"><option value="">Sem agrupar</option><option value="regional">Agrupar por regional</option><option value="municipio">Agrupar por município</option><option value="unidade">Agrupar por unidade</option><option value="area">Agrupar por área</option><option value="status">Agrupar por status</option></select>
         <button class="btn sm soft" id="fClear">Limpar filtros</button>
         <div class="spacer"></div>
+        <span class="mk-leg"><span><i class="f"></i>Sinalizada</span><span><i class="r"></i>Reprogramar</span></span>
         <span class="sub2" id="oSum"></span>
         <button class="btn sm ghost" id="oCopyAll" title="Copia os números das OS filtradas, um por linha">Copiar OS da lista</button>
       </div>
@@ -1330,7 +1396,6 @@ mark.empty{font-style:italic;font-weight:400}
     <!-- ===== PROGRAMAÇÃO ===== -->
     <section class="view" data-view="programacao">
       <div class="prog-top">
-        <div class="seg pmode" id="pMode"><button data-m="quadro" class="on">▦ Quadro</button><button data-m="duplas">👥 Duplas</button><button data-m="mapa">🗺 Mapa</button></div>
         <div class="datenav">
           <button id="pdPrev" title="Dia anterior"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button>
           <input type="date" id="pDate">
@@ -1339,38 +1404,34 @@ mark.empty{font-style:italic;font-weight:400}
         </div>
         <span class="sub2" id="pSummary"></span>
         <div class="spacer"></div>
-        <button class="btn ghost sm" id="pAuto" title="Programa a seleção (ou a fila visível) com a equipe sugerida de cada OS">Distribuir por área</button>
         <button class="btn dark sm" id="pCopyOs" title="Copia os números de todas as OS programadas no dia, um por linha">⧉ Copiar OS do dia</button>
         <button class="btn ghost sm" id="pCopyAll" title="Texto completo por equipe (WhatsApp/e-mail)">Copiar texto do dia</button>
         <button class="btn blue sm" id="pExport">Exportar programação</button>
       </div>
-      <div class="prog" id="pBoardV">
-        <div class="pool" id="pool">
-          <div class="pool-h"><h3>A programar</h3><button class="btn sm ghost" id="poolCopy" style="margin-left:auto;padding:5px 10px" title="Copia as OS marcadas (ou toda a fila visível), uma por linha">⧉ Copiar OS</button><span class="badge dark" id="poolN">0</span></div>
-          <input class="ps" id="poolQ" placeholder="Filtrar por OS, titular, endereço…">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><select class="mini-sel" id="poolUni"></select><select class="mini-sel" id="poolArea"></select></div>
-          <div class="seg" id="poolGroup" style="background:var(--soft);width:100%"><button data-g="mun" style="flex:1">Município</button><button data-g="uni" style="flex:1">Unidade</button><button data-g="setor" style="flex:1">Setor</button><button data-g="area" style="flex:1">Área</button></div>
-          <div class="chips" id="poolChips"></div>
-          <div class="pool-list" id="poolList"></div>
-          <div class="pool-act">
-            <select id="poolTo" style="flex-basis:100%"></select>
-            <button class="btn sm soft" id="poolAll" style="flex:1;justify-content:center">Selecionar todas</button>
-            <button class="btn sm dark" id="poolGo" style="flex:1;justify-content:center">Programar</button>
+      <div class="pg2">
+        <aside class="pg2-side">
+          <div class="seg" id="pTabs"><button data-pt="equipes">Equipes<span class="n" id="pTabEq"></span></button><button data-pt="fila">A programar<span class="n" id="pTabFila"></span></button></div>
+          <div class="pg2-eq" id="duSide"></div>
+          <div class="pg2-fila" id="pFila">
+            <input class="ps" id="poolQ" placeholder="Filtrar por OS, titular, endereço…" autocomplete="off">
+            <div class="pf-sel"><select class="mini-sel" id="poolUni"></select><select class="mini-sel" id="poolArea"></select></div>
+            <select class="mini-sel" id="poolGroup"><option value="mun">Agrupar por município</option><option value="uni">Agrupar por unidade</option><option value="setor">Agrupar por setor</option><option value="area">Agrupar por área</option></select>
+            <div class="chips" id="poolChips"></div>
+            <div class="pool-list" id="poolList"></div>
+            <div class="pool-act">
+              <select id="poolTo"></select>
+              <button class="btn sm dark" id="poolGo">Programar</button>
+              <button class="btn sm soft" id="poolAll">Selecionar todas</button>
+              <button class="btn sm ghost" id="pAuto" title="Programa a seleção (ou toda a fila filtrada) com a equipe sugerida de cada OS">Por área</button>
+              <button class="btn sm ghost" id="poolCopy" title="Copia as OS marcadas (ou toda a fila visível), uma por linha">⧉</button>
+            </div>
           </div>
-        </div>
-        <div class="board" id="board"></div>
-      </div>
-      <div class="pduos" id="pDuos">
-        <div class="du-side" id="duSide"></div>
+        </aside>
         <div class="du-main">
           <div id="duHead"></div>
-          <div class="du-map"><div id="duMap"></div><div class="msg" id="duMapMsg"></div></div>
+          <div class="du-map"><div id="duMap"></div><div class="pm-legend" id="duLegend"></div><div class="msg" id="duMapMsg"></div></div>
           <div id="duList"></div>
         </div>
-      </div>
-      <div class="pmapv" id="pMapV">
-        <div class="pm-side" id="pmSide"></div>
-        <div class="pm-box"><div id="pmMap"></div><div class="pm-legend" id="pmLegend"></div><div class="msg" id="pmMsg"></div></div>
       </div>
     </section>
 
@@ -2500,7 +2561,7 @@ function prazoInfo(r){
 function rowHtml(r){
   const a = addrOf(r.os), L = a?.ext, pz = prazoInfo(r), ar = typeof areaOf === 'function' ? areaOf(r) : null;
   const progTxt = r.prog ? `<b class="pg">${fmtDs(r.prog.data)}</b> ${esc(alvoNome(r.prog.alvo))}` : '<span class="sub2">—</span>';
-  return `<tr data-os="${r.os}" class="${UI.sel.has(r.os)?'sel':''} ${DR===r.os?'cur':''} ${r.flag && !r.flag.done ? 'flagged' : ''}">
+  return `<tr data-os="${r.os}" class="${UI.sel.has(r.os)?'sel':''} ${DR===r.os?'cur':''} ${r.flag && !r.flag.done ? 'flagged' : ''} ${isRep(r) ? 'repr' : ''}"${r.flag && !r.flag.done ? ` style="--fc:${flagCat(r.flag.cat).c}"` : ''}>
     <td class="ck"><input type="checkbox" data-f="sel" ${UI.sel.has(r.os)?'checked':''}></td>
     <td>${stPill(r)}${ctrlBadge(r.os) ? `<div style="margin-top:4px">${ctrlBadge(r.os)}</div>` : ''}</td>
     <td><span class="osn ${r.osAnt?.length ? 'osman' : ''}" ${r.osAnt?.length ? `title="Número alterado à mão · antes: ${r.osAnt.map(osD).join(', ')}"` : ''}>${osD(r.os)}</span><button class="copy" data-copy="${osD(r.os)}" title="Copiar OS">⧉</button>${typeof flagBtn === 'function' ? flagBtn(r) : ''}<div class="sub2">Forn. <span style="user-select:all">${esc(r.forn)}</span><button class="copy" data-copy="${esc(r.forn)}" title="Copiar fornecimento">⧉</button></div></td>
@@ -2952,150 +3013,14 @@ function assign(oses, key, date, beforeOs){
   save();
 }
 function unassign(oses){ oses.forEach(os => { const r = S.rows[os]; if(r?.prog){ hist(r, `Programação de ${fmtD(r.prog.data)} removida`); r.prog = null; } }); save(); }
-function poolRows(){
+function poolRows(){ // fila "A programar": pendentes + liberadas p/ reprogramar, fora do dia aberto
   const d = UI.pdate;
-  return scopeRows().filter(r => canProg(r) && !(r.prog && r.prog.data === d));
+  return scopeRows().filter(r => (canProg(r) || isRep(r)) && !(r.prog && r.prog.data === d));
 }
-function ocHtml(r, inCol, n, sug){
-  const s = ST[r._st], L = locOf(r), a = addrOf(r.os), ar = areaOf(r);
-  const late = r.prog && r.prog.data < UI.pdate;
-  const flag = !inCol && r.prog ? `<span class="flag ${late?'late':''}" title="${late?'Programada antes e ainda não resolvida':'Já programada'}">${late?'Reprogramar · ':''}${fmtDs(r.prog.data)}</span>` : '';
-  const loc = [L?.unidade ? `<span class="ub" title="${esc(L.unidade)}">${esc(uniAbbr(L.unidade))}</span>` : '', L?.setor ? `Setor ${esc(L.setor)}` : '', ar ? areaChip(ar.area) : ''].filter(Boolean).join(' ');
-  return `<div class="oc ${!inCol && UI.psel.has(r.os)?'sel':''}" draggable="true" data-os="${r.os}">
-    ${inCol ? `<span class="n">${n}</span>` : `<input type="checkbox" ${UI.psel.has(r.os)?'checked':''}>`}
-    <span class="o"><span class="d" style="background:${s.c}" title="${s.l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span>${r.reprog && !r.reprog.done ? '<span class="rpm" title="Liberada para ir à rua de novo">↻</span>' : ''}<button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button>${flag}${r.flag && !r.flag.done && typeof flagMini === 'function' ? flagMini(r) : ''}</span>
-    <span class="dv">${brlK(r.debTotal)}${inCol?` <button class="x" title="Tirar da programação">✕</button>`:''}</span>
-    <span class="m" title="${esc(r.titular)}${a?.end?' — '+esc(addrLine(a)):''}">${esc(r.titular||'—')} · ${a?.end ? esc(addrShort(a)) : esc(titleCase(r.municipio))}${r._tipo==='supressao'?' · Supressão':''}</span>
-    ${inCol && r.prog ? (() => { const own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '', eff = own || pdaOf(r.prog.data, r.prog.alvo); return `<span class="lc"><button type="button" class="pdac ${own?'own':eff?'soft':'miss'}" data-pdapick="${r.os}" title="Toque para trocar o PDA desta OS (${own?'PDA próprio':'PDA da equipe'})">${own ? 'PDA · ' + esc(pdasArr().find(x=>x.id===own)?.nome||'') : eff ? 'da equipe' : 'definir PDA'} ▾</button>${loc}</span>`; })() : ''}
-    ${!inCol && (loc || sug) ? `<span class="lc">${loc}${sug ? `<button class="sugb" data-sug="${sug.key}" title="Sugestão: ${esc(sug.why)} · ${sug.load} OS no dia">→ ${esc(sug.nome)}</button>` : ''}</span>` : ''}</div>`;
-}
-const PGROUP = {mun:{k:r=>titleCase(r.municipio)||'—'}, uni:{k:r=>locOf(r)?.unidade ? uniAbbr(locOf(r).unidade)+' · '+uniName(locOf(r).unidade) : 'Sem localização'}, setor:{k:r=>locOf(r)?.setor ? `${uniAbbr(locOf(r).unidade)} · Setor ${locOf(r).setor}` : 'Sem setor'}, area:{k:r=>areaOf(r)?.area || 'Sem área'}};
-UI.pgroup = 'mun'; UI.puni = ''; UI.parea = '';
-const pgKey = r => PGROUP[UI.pgroup].k(r);
-function renderProg(){
-  ensureS();
-  const d = UI.pdate;
-  $('pDate').value = d;
-  document.querySelectorAll('.datenav .q[data-q]').forEach(b => b.classList.toggle('on', addDays(todayISO(), +b.dataset.q) === d));
-  // pool
-  let pool = poolRows();
-  const unisP = [...new Set(pool.map(r=>locOf(r)?.unidade).filter(Boolean).concat(UI.puni && UI.puni!=='__none' ? [UI.puni] : []))].sort();
-  $('poolUni').innerHTML = `<option value="">Unidade: todas</option>` + unisP.map(u=>`<option value="${esc(u)}" ${UI.puni===u?'selected':''}>${esc(uniAbbr(u))} · ${esc(uniName(u))} (${pool.filter(r=>locOf(r)?.unidade===u).length})</option>`).join('') + `<option value="__none" ${UI.puni==='__none'?'selected':''}>Sem localização (${pool.filter(r=>!locOf(r)?.unidade).length})</option>`;
-  $('poolArea').innerHTML = `<option value="">Área: todas</option>` + AREAS.map(a=>`<option ${UI.parea===a?'selected':''}>${a}</option>`).join('') + `<option value="__none" ${UI.parea==='__none'?'selected':''}>Sem área</option>`;
-  document.querySelectorAll('#poolGroup button').forEach(b => b.classList.toggle('on', b.dataset.g === UI.pgroup));
-  if(UI.puni) pool = pool.filter(r => UI.puni === '__none' ? !locOf(r)?.unidade : locOf(r)?.unidade === UI.puni);
-  if(UI.parea) pool = pool.filter(r => UI.parea === '__none' ? !areaOf(r) : areaOf(r)?.area === UI.parea);
-  const cnt = {todas:pool.length, novas:pool.filter(r=>!r.prog).length, reprog:pool.filter(r=>r.prog && r.prog.data < d).length, liber:pool.filter(r=>r.reprog && !r.reprog.done).length, nexec:pool.filter(r=>r._st==='nao_executada').length};
-  $('poolChips').innerHTML = [['todas','Todas'],['liber','↻ Liberadas p/ rua'],['novas','Nunca programadas'],['reprog','Atrasadas'],['nexec','Não executadas']].map(([k,l]) => `<button class="chip ${UI.pchip===k?'on':''}" data-pc="${k}">${l}<span class="n">${cnt[k]}</span></button>`).join('');
-  if(UI.pchip==='novas') pool = pool.filter(r=>!r.prog); if(UI.pchip==='reprog') pool = pool.filter(r=>r.prog && r.prog.data < d); if(UI.pchip==='nexec') pool = pool.filter(r=>r._st==='nao_executada'); if(UI.pchip==='liber') pool = pool.filter(r=>r.reprog && !r.reprog.done);
-  if(UI.pq) pool = pool.filter(r => matchQ(r, UI.pq));
-  if(UI.q) pool = pool.filter(r => matchQ(r, UI.q));
-  [...UI.psel].forEach(os => { if(!pool.some(r=>r.os===os)) UI.psel.delete(os); });
-  $('poolN').textContent = pool.length;
-  const groups = {}; pool.forEach(r => (groups[pgKey(r)] ||= []).push(r));
-  const sctx = {as:alvos(), load:dayLoad(d)};
-  const gs = Object.entries(groups).sort((a,b)=>b[1].length-a[1].length || a[0].localeCompare(b[0]));
-  let shown = 0;
-  $('poolList').innerHTML = gs.length ? gs.map(([m, l]) => {
-    l.sort((a,b)=>(b.debTotal||0)-(a.debTotal||0));
-    const col = UI.pcollapse.has(m), allSel = l.every(r=>UI.psel.has(r.os));
-    const cards = col || shown > 350 ? '' : l.map(r => { shown++; return ocHtml(r, false, 0, sctx.as.length ? suggestFor(r, d, sctx) : null); }).join('');
-    return `<div class="grp-h" data-g="${esc(m)}"><span>${col?'▸':'▾'} ${esc(m)} · ${l.length}</span><span data-gsel="${esc(m)}" style="color:var(--blue)">${allSel?'desmarcar':'selecionar'}</span></div>${cards}`;
-  }).join('') : `<div class="empty">${rowsArr().length ? 'Tudo programado para este dia 👌'.replace(' 👌','') : 'Suba a lista da semana primeiro.'}</div>`;
-  const as = alvos();
-  $('poolTo').innerHTML = `<option value="">${UI.psel.size ? `Programar ${UI.psel.size} OS para…` : 'Selecione OS e escolha a equipe…'}</option>` + as.map(a=>`<option value="${a.key}">${esc(a.nome)}</option>`).join('');
-  $('poolGo').disabled = !UI.psel.size;
-  $('poolAll').textContent = pool.length && pool.every(r=>UI.psel.has(r.os)) ? 'Desmarcar todas' : 'Selecionar todas';
-  // board
-  const used = [...new Set(rowsArr().filter(r=>r.prog?.data===d).map(r=>r.prog.alvo))];
-  const keys = [...as.map(a=>a.key), ...used.filter(k => !as.some(a=>a.key===k))];
-  const total = rowsArr().filter(r=>r.prog?.data===d);
-  $('pSummary').innerHTML = `${DOW[new Date(d+'T12:00').getDay()]}, ${fmtD(d)} · <b>${total.length}</b> OS em <b>${new Set(total.map(r=>r.prog.alvo)).size}</b> equipes · ${brlK(total.reduce((s,r)=>s+(r.debTotal||0),0))}`;
-  if(!as.length && !used.length){
-    $('board').innerHTML = `<div class="board-empty"><h3 style="margin:0 0 6px;font-weight:500;font-size:20px">Cadastre sua equipe</h3><p style="margin:0 0 16px">Adicione os colaboradores e forme as duplas. Depois é só arrastar as OS para cada equipe.</p><button class="btn dark" onclick="setView('colaboradores')">Ir para Colaboradores</button></div>`;
-    return;
-  }
-  $('board').innerHTML = keys.map(k => {
-    const a = alvoInfo(k), list = colRows(k, d), sk = d+'|'+k, sent = S.sent[sk];
-    const changed = sent && list.some(r => (r.prog.at||0) > sent);
-    const st = statOf(list), muns = new Set(list.map(r=>r.municipio)).size;
-    return `<div class="pcol" data-alvo="${k}">
-      <div class="pcol-h"><div class="t"><div class="avs">${a.membros.map(avHtml).join('') || '<span class="av" style="background:#A1A1AA">?</span>'}</div><b title="${esc(a.membros.map(m=>m.nome).join(' + '))}">${esc(a.nome)}</b>${areaChip(alvoArea(a))}</div>
-        <div class="meta"><span><b>${list.length}</b> OS</span><span><b>${brlK(st.deb)}</b></span><span>${muns} munic.</span>${st.res||st.nao_executada?`<span style="color:var(--blue)"><b style="color:var(--blue)">${st.res}</b> resolvidas</span>${st.nao_executada?`<span style="color:var(--red)">${st.nao_executada} não exec.</span>`:''}`:''}</div></div>
-      <div class="pcol-b">${list.length ? list.map((r,i)=>ocHtml(r, true, i+1)).join('') : '<div class="hint">Arraste OS para cá</div>'}</div>
-      ${list.length ? `<div class="pcol-f"><button class="btn sm ghost" data-cp="os" title="Copia só os números, um por linha — para colar no sistema">Copiar OS</button><button class="btn sm ghost" data-cp="txt" title="Lista com titular, município e débito — para WhatsApp/e-mail">Copiar texto</button>
-        ${(() => { const g = gcStat(list), full = g.ok === g.n; return `<button class="sent ${full ? 'on' : g.ok ? 'warn' : ''}" data-sent title="Clique para marcar/desmarcar todas as OS desta equipe como lançadas no GeoCall">${full ? `✓ Programada no GeoCall` : g.ok ? `${g.ok}/${g.n} no GeoCall — marcar o resto` : 'Marcar como programada no GeoCall'}</button>`; })()}</div>` : ''}
-    </div>`;
-  }).join('');
-}
-// eventos da programação
-$('pDate').addEventListener('change', e => { if(e.target.value){ UI.pdate = e.target.value; UI.psel.clear(); renderProg(); renderShell(); } });
-$('pdPrev').onclick = () => { UI.pdate = addDays(UI.pdate, -1); UI.psel.clear(); renderProg(); };
-$('pdNext').onclick = () => { UI.pdate = addDays(UI.pdate, 1); UI.psel.clear(); renderProg(); };
-document.querySelectorAll('.datenav .q[data-q]').forEach(b => b.onclick = () => { UI.pdate = addDays(todayISO(), +b.dataset.q); UI.psel.clear(); renderProg(); });
-$('poolQ').addEventListener('input', e => { UI.pq = e.target.value; renderProg(); });
-$('poolChips').addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if(b){ UI.pchip = b.dataset.pc; renderProg(); } });
-$('poolList').addEventListener('click', e => {
-  const gs = e.target.closest('[data-gsel]');
-  if(gs){ const l = [...$('poolList').querySelectorAll('.oc')].map(c=>S.rows[c.dataset.os]).filter(r => pgKey(r) === gs.dataset.gsel); const all = l.every(r=>UI.psel.has(r.os)); l.forEach(r => all ? UI.psel.delete(r.os) : UI.psel.add(r.os)); renderProg(); return; }
-  const gh = e.target.closest('.grp-h'); if(gh){ const g = gh.dataset.g; UI.pcollapse.has(g) ? UI.pcollapse.delete(g) : UI.pcollapse.add(g); renderProg(); return; }
-  const sb = e.target.closest('[data-sug]'); if(sb){ const os = sb.closest('.oc').dataset.os; assign([os], sb.dataset.sug, UI.pdate); toast(`OS ${osD(os)} → ${alvoNome(sb.dataset.sug)}`); renderAll(); return; }
-  const c = e.target.closest('.oc'); if(!c) return;
-  if(e.target.matches('input[type=checkbox]') || e.ctrlKey || e.metaKey || e.shiftKey){ UI.psel.has(c.dataset.os) ? UI.psel.delete(c.dataset.os) : UI.psel.add(c.dataset.os); renderProg(); return; }
-  openDrawer(c.dataset.os, poolRows().map(r=>r.os));
-});
-$('poolAll').onclick = () => { const vis = [...$('poolList').querySelectorAll('.oc')].map(c=>c.dataset.os); const all = vis.length && vis.every(os=>UI.psel.has(os)); vis.forEach(os => all ? UI.psel.delete(os) : UI.psel.add(os)); renderProg(); };
-$('poolTo').addEventListener('change', () => { if($('poolTo').value && UI.psel.size) $('poolGo').click(); });
-$('poolGo').onclick = () => { const k = $('poolTo').value; if(!k){ $('poolTo').focus(); toast('Escolha a equipe'); return; } const n = UI.psel.size; assign([...UI.psel], k, UI.pdate); UI.psel.clear(); renderAll(); toast(`${n} OS programadas para ${alvoNome(k)}`); };
-$('board').addEventListener('click', e => {
-  if(e.target.closest('[data-pdapick]')) return;
-  const col = e.target.closest('.pcol'); if(!col) return; const k = col.dataset.alvo, d = UI.pdate, list = colRows(k, d), nome = alvoNome(k);
-  if(e.target.closest('.x')){ unassign([e.target.closest('.oc').dataset.os]); renderAll(); return; }
-  const cp = e.target.closest('[data-cp]');
-  if(cp){ const txt = cp.dataset.cp === 'os' ? list.map(r=>osD(r.os)).join('\n') : progText(k, d, list); copy(cp.dataset.cp === 'os' ? `${list.length} OS de ${nome}` : `Programação de ${nome}`, null, txt); return; }
-  if(e.target.closest('[data-sent]')){ gcToggleTeam(k, d); return; }
-  const c = e.target.closest('.oc'); if(c) openDrawer(c.dataset.os, list.map(r=>r.os));
-});
 function progText(k, d, list){
   return `*Programação ${DOW[new Date(d+'T12:00').getDay()]} ${fmtD(d)} — ${alvoNome(k)}*${pdaOf(d,k)?`\nPDA: ${pdaName(pdaOf(d,k))}`:''}\n${list.length} OS · ${brl(list.reduce((s,r)=>s+(r.debTotal||0),0))}\n\n` +
     list.map((r,i)=>`${i+1}. OS ${osD(r.os)} — ${r.titular} — ${titleCase(r.municipio)} — ${brl(r.debTotal)}${r._tipo==='supressao'?' — SUPRESSÃO':''}${r.prog?.pda && r.prog.pda !== pdaOf(d,k) && pdaById(r.prog.pda) ? `\n   PDA desta OS: ${pdaName(r.prog.pda)}` : ''}${locOf(r)?.unidade?`\n   ${uniAbbr(locOf(r).unidade)}${locOf(r).setor?' · Setor '+locOf(r).setor:''}${locOf(r).rota?' · Rota '+locOf(r).rota:''}`:''}${addrOf(r.os)?.end?`\n   ${addrLine(addrOf(r.os))}`:''}${addrOf(r.os)?.lat!=null?`\n   https://maps.google.com/?q=${addrOf(r.os).lat},${addrOf(r.os).lon}`:''}${r.obs?`\n   Obs.: ${r.obs}`:''}`).join('\n');
 }
-$('pCopyAll').onclick = () => { const d = UI.pdate; const keys = [...new Set(rowsArr().filter(r=>r.prog?.data===d).map(r=>r.prog.alvo))]; if(!keys.length){ toast('Nada programado neste dia'); return; } copy('Programação do dia', null, keys.map(k=>progText(k, d, colRows(k, d))).join('\n\n')); };
-// arrastar e soltar
-let dragOs = [];
-document.addEventListener('dragstart', e => {
-  const c = e.target.closest?.('.oc'); if(!c) return;
-  const inPool = !!c.closest('#poolList');
-  dragOs = inPool && UI.psel.has(c.dataset.os) ? [...UI.psel] : [c.dataset.os];
-  e.dataTransfer.setData('text/plain', dragOs.join(',')); e.dataTransfer.effectAllowed = 'move';
-  setTimeout(()=>c.classList.add('dragging'), 0);
-});
-document.addEventListener('dragend', () => { document.querySelectorAll('.dragging,.over,.drop-before').forEach(x=>x.classList.remove('dragging','over','drop-before')); });
-$('board').addEventListener('dragover', e => {
-  const col = e.target.closest('.pcol'); if(!col || !dragOs.length) return; e.preventDefault();
-  document.querySelectorAll('.pcol.over').forEach(x=>x!==col&&x.classList.remove('over')); col.classList.add('over');
-  document.querySelectorAll('.drop-before').forEach(x=>x.classList.remove('drop-before'));
-  const card = e.target.closest('.oc'); if(card && !dragOs.includes(card.dataset.os)) card.classList.add('drop-before');
-});
-$('board').addEventListener('dragleave', e => { const col = e.target.closest('.pcol'); if(col && !col.contains(e.relatedTarget)) col.classList.remove('over'); });
-$('board').addEventListener('drop', e => {
-  const col = e.target.closest('.pcol'); if(!col || !dragOs.length) return; e.preventDefault();
-  const card = e.target.closest('.oc'); const before = card && !dragOs.includes(card.dataset.os) ? card.dataset.os : null;
-  const n = dragOs.length; assign(dragOs, col.dataset.alvo, UI.pdate, before);
-  dragOs.forEach(os=>UI.psel.delete(os)); dragOs = []; renderAll(); if(n > 1) toast(`${n} OS programadas para ${alvoNome(col.dataset.alvo)}`);
-});
-$('pool').addEventListener('dragover', e => { if(dragOs.length && dragOs.some(os => S.rows[os]?.prog?.data === UI.pdate)){ e.preventDefault(); $('pool').classList.add('over'); } });
-$('pool').addEventListener('dragleave', e => { if(!$('pool').contains(e.relatedTarget)) $('pool').classList.remove('over'); });
-$('pool').addEventListener('drop', e => { e.preventDefault(); $('pool').classList.remove('over'); const l = dragOs.filter(os => S.rows[os]?.prog?.data === UI.pdate); unassign(l); dragOs = []; renderAll(); toast(`${l.length} OS voltaram para "A programar"`); });
-// distribuir automático
-$('pAuto').onclick = () => {
-  if(!alvos().length){ toast('Cadastre colaboradores primeiro'); return; }
-  const list = UI.psel.size ? [...UI.psel] : [...$('poolList').querySelectorAll('.oc')].map(c=>c.dataset.os);
-  if(!list.length){ toast('Nada para distribuir'); return; }
-  if(!confirm(`Programar ${list.length} OS para ${fmtD(UI.pdate)} usando a equipe sugerida de cada uma (mesma área, carga equilibrada, OS do mesmo setor/bairro juntas)?`)) return;
-  const n = programSuggested(list, UI.pdate); UI.psel.clear(); renderAll(); toast(`${n} OS distribuídas por área`);
-};
-$('pExport').onclick = () => openProgExport();
 function openProgExport(){
   const d = UI.pdate;
   const days = n => Array.from({length:n}, (_,i)=>addDays(d, i));
@@ -3360,7 +3285,7 @@ $('dBody').addEventListener('change', e => {
 });
 $('dBody').addEventListener('click', e => {
   if(e.target.id === 'dpRemove'){ e.preventDefault(); unassign([DR]); renderDrawer(); if(UI.view === 'programacao') renderProg(); toast('OS tirada da programação'); }
-  if(e.target.id === 'dpGo'){ const p = S.rows[DR]?.prog; if(!p) return; const os = DR; UI.pdate = p.data; closeDrawer(); setView('programacao'); setTimeout(() => { const c = document.querySelector(`#board .oc[data-os="${os}"]`); if(c){ c.scrollIntoView({block:'center', inline:'center', behavior:'smooth'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'), 1600); } }, 150); }
+  if(e.target.id === 'dpGo'){ const p = S.rows[DR]?.prog; if(!p) return; UI.pdate = p.data; UI.pduo = p.alvo; UI.ptab = 'equipes'; closeDrawer(); setView('programacao'); }
 });
 $('dBody').addEventListener('change', e => {
   if(e.target.id !== 'dpPda') return;
@@ -3372,20 +3297,11 @@ $('dBody').addEventListener('change', e => {
 });
 </script>
 <script>
-$('poolUni').addEventListener('change', e => { UI.puni = e.target.value; renderProg(); });
-$('poolArea').addEventListener('change', e => { UI.parea = e.target.value; renderProg(); });
-$('poolGroup').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ UI.pgroup = b.dataset.g; UI.pcollapse.clear(); renderProg(); } });
-</script>
-<script>
 /* ---- copiar OS na programação ---- */
 function copyOsList(list, label){ if(!list.length){ toast('Nenhuma OS para copiar'); return; } copy(`${list.length} OS${label?' '+label:''}`, null, list.map(osD).join('\n')); }
 $('pCopyOs').onclick = () => {
   const d = UI.pdate, all = rowsArr().filter(r => r.prog?.data === d).sort((a,b) => alvoNome(a.prog.alvo).localeCompare(alvoNome(b.prog.alvo)) || (a.prog.ordem||0)-(b.prog.ordem||0));
   copyOsList(all.map(r=>r.os), `de ${fmtDs(d)}`);
-};
-$('poolCopy').onclick = () => {
-  const l = UI.psel.size ? [...UI.psel] : [...$('poolList').querySelectorAll('.oc')].map(c=>c.dataset.os);
-  copyOsList(l, UI.psel.size ? 'marcadas' : 'da fila');
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ocopy]'); if(!b) return;
@@ -4013,10 +3929,23 @@ function alvoArea(a){
   if(a.dupla){ const t = S.teams[a.key.split(':')[1]]; if(t?.area) return t.area; const ars = [...new Set(a.membros.map(m=>m.area).filter(Boolean))]; return ars[0] || ''; }
   return a.membros[0]?.area || '';
 }
-function dayLoad(d){ const o = {}; rowsArr().forEach(r => { if(r.prog?.data === d) o[r.prog.alvo] = (o[r.prog.alvo]||0) + 1; }); return o; }
+function dayLoad(d){ const o = {}; for(const r of rowsArr()) if(r.prog?.data === d) o[r.prog.alvo] = (o[r.prog.alvo] || 0) + 1; return o; }
+/* contexto do dia indexado (um passo só): carga por equipe e contagem de OS por setor/bairro de cada equipe */
+function sugCtx(d){
+  const ctx = {as:alvos(), load:{}, S1:{}, B1:{}, SB:{}};
+  for(const x of rowsArr()){
+    const p = x.prog; if(!p || p.data !== d) continue;
+    const k = p.alvo; ctx.load[k] = (ctx.load[k] || 0) + 1;
+    const s = locOf(x)?.setor, b = norm(addrOf(x.os)?.bairro || '');
+    if(s){ (ctx.S1[k] ||= new Map()).set(s, ((ctx.S1[k].get(s)) || 0) + 1); }
+    if(b){ (ctx.B1[k] ||= new Map()).set(b, ((ctx.B1[k].get(b)) || 0) + 1); }
+    if(s && b){ const m = (ctx.SB[k] ||= new Map()), kk = String(s) + '\u0001' + b; m.set(kk, (m.get(kk) || 0) + 1); }
+  }
+  return ctx;
+}
 /* escolhe a melhor equipe: mesma área > menor carga no dia > já tem OS do mesmo setor/bairro */
 function suggestFor(r, d, ctx){
-  ctx ||= {as:alvos(), load:dayLoad(d)};
+  ctx ||= sugCtx(d);
   const as = ctx.as; if(!as.length) return null;
   const ar = areaOf(r)?.area || '';
   let cands = ar ? as.filter(a => alvoArea(a) === ar) : [];
@@ -4025,21 +3954,23 @@ function suggestFor(r, d, ctx){
   const L = locOf(r), bairro = norm(addrOf(r.os)?.bairro || ''), setor = L?.setor || '';
   let best = null, bs = 1e9;
   for(const a of cands){
-    let sc = (ctx.load[a.key] || 0);
-    const same = rowsArr().filter(x => x.prog?.data === d && x.prog.alvo === a.key && ((setor && locOf(x)?.setor === setor) || (bairro && norm(addrOf(x.os)?.bairro||'') === bairro))).length;
-    sc -= Math.min(3, same) * 0.6;
+    let sc = ctx.load[a.key] || 0;
+    const ns = setor ? (ctx.S1[a.key]?.get(setor) || 0) : 0, nb = bairro ? (ctx.B1[a.key]?.get(bairro) || 0) : 0;
+    const nsb = setor && bairro ? (ctx.SB[a.key]?.get(String(setor) + '\u0001' + bairro) || 0) : 0;
+    sc -= Math.min(3, ns + nb - nsb) * 0.6;
     if(sc < bs){ bs = sc; best = a; }
   }
-  return best ? {key:best.key, nome:best.nome, area:ar, why, load:ctx.load[best.key]||0} : null;
+  return best ? {key:best.key, nome:best.nome, area:ar, why, load:ctx.load[best.key] || 0} : null;
 }
 function programSuggested(oses, d){
-  const ctx = {as:alvos(), load:dayLoad(d)}; if(!ctx.as.length){ toast('Cadastre colaboradores e duplas primeiro'); return 0; }
+  const ctx = sugCtx(d); if(!ctx.as.length){ toast('Cadastre colaboradores e duplas primeiro'); return 0; }
   const list = oses.map(os => S.rows[os]).filter(Boolean).sort((a,b) => (areaOf(a)?.area||'').localeCompare(areaOf(b)?.area||'') || String(locOf(a)?.setor||'').localeCompare(String(locOf(b)?.setor||'')) || norm(addrOf(a.os)?.bairro||'').localeCompare(norm(addrOf(b.os)?.bairro||'')));
   const plan = {};
   for(const r of list){ const s = suggestFor(r, d, ctx); if(!s) continue; (plan[s.key] ||= []).push(r.os); ctx.load[s.key] = (ctx.load[s.key]||0) + 1; }
   Object.entries(plan).forEach(([k, l]) => assign(l, k, d));
   return Object.values(plan).reduce((s,l)=>s+l.length, 0);
 }
+
 function sugDrawerHtml(r){
   if(!canProg(r)) return '';
   const d = r.prog?.data || UI.pdate || todayISO(), s = suggestFor(r, d);
@@ -4253,44 +4184,6 @@ function pdaConflicts(d){
   const m = {}; Object.entries(S.progPda||{}).forEach(([key, id]) => { const [dd, k] = key.split('|'); if(dd === d && id && rowsArr().some(r => r.prog?.data === d && r.prog.alvo === k)) (m[id] ||= []).push(k); });
   return m;
 }
-/* coluna da programação: seletor de PDA acima dos botões */
-const _rProgPda = renderProg;
-renderProg = function(){
-  _rProgPda();
-  const d = UI.pdate, conf = pdaConflicts(d); let auto = false;
-  document.querySelectorAll('#board .pcol').forEach(col => {
-    const k = col.dataset.alvo, f = col.querySelector('.pcol-f'); if(!f) return;
-    let cur = pdaOf(d, k);
-    if(!cur){ const last = lastPdaFor(k, d); if(last){ S.progPda[d + '|' + k] = cur = last; auto = true; } }
-    const others = cur && conf[cur] ? conf[cur].filter(x => x !== k) : [];
-    f.insertAdjacentHTML('afterbegin', `<div class="pda-row ${cur ? '' : 'miss'}"><span class="pda-ic" title="Conta (PDA) que vai lançar esta programação">PDA</span>
-      <select data-pda>${`<option value="">Escolher PDA…</option>` + pdasArr().map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>${esc(p.nome)}${p.login?' · '+esc(p.login):''}</option>`).join('') + `<option value="__new">+ Cadastrar novo PDA…</option>`}</select>
-      ${(() => { const n = rowsArr().filter(r => r.prog?.data === d && r.prog.alvo === k && r.prog.pda && pdaById(r.prog.pda) && r.prog.pda !== cur).length; return n ? `<div class="pda-warn" style="color:var(--blue)">${n} OS com PDA próprio (clique na OS para ver)</div>` : ''; })()}
-      ${others.length ? `<div class="pda-warn">Também usado hoje por ${others.map(x => esc(alvoNome(x))).join(', ')}</div>` : ''}</div>`);
-  });
-  if(auto) save();
-  const tot = document.querySelectorAll('#board .pcol .pcol-f').length, ok = document.querySelectorAll('#board .pda-row:not(.miss)').length;
-  if(tot) $('pSummary').insertAdjacentHTML('beforeend', ` · PDA definido em <b>${ok}/${tot}</b> equipes`);
-};
-$('board').addEventListener('change', e => {
-  const s = e.target.closest('[data-pda]'); if(!s) return;
-  const k = s.closest('.pcol').dataset.alvo, d = UI.pdate; let v = s.value;
-  if(v === '__new'){
-    const nome = prompt('Nome do PDA / dono da conta (ex.: Gabriel):'); if(!nome){ renderProg(); return; }
-    const login = prompt('Login ou código da conta (opcional):') || '';
-    const p = addPda(nome, login, ''); if(!p){ renderProg(); return; } v = p.id;
-  }
-  (S.progPda ||= {})[d + '|' + k] = v; if(!v) delete S.progPda[d + '|' + k];
-  const nome = alvoNome(k); rowsArr().filter(r => r.prog?.data === d && r.prog.alvo === k).forEach(r => hist(r, v ? `PDA da programação: ${pdaName(v)}` : 'PDA removido da programação'));
-  save(); renderProg(); toast(v ? `${nome}: PDA ${pdaName(v)}` : `${nome}: sem PDA`);
-});
-/* não deixa marcar como enviada sem PDA */
-$('board').addEventListener('click', e => {
-  const b = e.target.closest('[data-sent]'); if(!b) return;
-  const k = b.closest('.pcol').dataset.alvo;
-  if(false){ e.stopImmediatePropagation(); e.preventDefault(); toast('Escolha o PDA (conta) antes de marcar como enviada'); b.closest('.pcol').querySelector('[data-pda]')?.focus(); }
-}, true);
-
 /* cadastro de PDAs (tela Colaboradores) */
 function renderPdas(){
   const used = {}; Object.values(S.progPda||{}).forEach(id => used[id] = (used[id]||0) + 1);
@@ -4309,56 +4202,11 @@ $('pdaList').addEventListener('click', e => {
 });
 </script>
 <script>
-/* ---- trocar PDA direto no card da OS (quadro da Programação) ---- */
-(function(){
-  const pop = document.createElement('div'); pop.className = 'popover pdapop'; pop.id = 'pdaPop'; document.body.appendChild(pop);
-  let cur = null;
-  const close = () => { pop.classList.remove('show'); cur = null; };
-  function setOsPda(os, v){
-    const r = S.rows[os]; if(!r?.prog) return;
-    if(v === '__new'){ const nome = prompt('Nome do PDA / dono da conta (ex.: Gabriel):'); if(!nome) return; const login = prompt('Login ou código (opcional):') || ''; const np = addPda(nome, login, ''); if(!np) return; v = np.id; }
-    if(v) r.prog.pda = v; else delete r.prog.pda;
-    hist(r, v ? `PDA desta OS: ${pdaName(v)}` : 'PDA desta OS volta a ser o da equipe');
-    save(); renderProg(); if(DR === os) renderDrawer();
-    toast(v ? `OS ${osD(os)} · PDA ${pdaName(v)}` : `OS ${osD(os)} usa o PDA da equipe`);
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-pdapick]');
-    if(b){
-      e.preventDefault(); e.stopPropagation();
-      const os = b.dataset.pdapick, r = S.rows[os]; if(!r?.prog) return;
-      if(cur === os && pop.classList.contains('show')){ close(); return; }
-      cur = os;
-      const teamPda = pdaOf(r.prog.data, r.prog.alvo), own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '';
-      pop.innerHTML = `<div class="pp-h">PDA da OS ${osD(os)}</div>
-        <button data-pv="" class="${own?'':'on'}">${teamPda ? 'Mesmo da equipe' : 'Mesmo da equipe'}<span>${teamPda ? esc(pdaName(teamPda)) : 'não definido'}</span></button>
-        ${pdasArr().map(x => `<button data-pv="${x.id}" class="${own===x.id?'on':''}">${esc(x.nome)}<span>${esc(x.login||'')}${own===x.id?' ✓':''}</span></button>`).join('')}
-        <button data-pv="__new" style="color:var(--blue)">+ Cadastrar novo PDA…</button>
-        <button data-pv="__open" style="color:var(--ink3)">Abrir painel da OS</button>`;
-      const rc = b.getBoundingClientRect();
-      pop.style.position = 'fixed'; pop.classList.add('show');
-      const w = pop.offsetWidth, h = pop.offsetHeight;
-      pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + 'px';
-      pop.style.top = Math.max(8, Math.min(rc.bottom + h + 8 > innerHeight ? rc.top - h - 6 : rc.bottom + 6, innerHeight - h - 8)) + 'px';
-      return;
-    }
-    const o = e.target.closest('#pdaPop [data-pv]');
-    if(o){ e.stopPropagation(); const os = cur, v = o.dataset.pv; close();
-      if(v === '__open'){ const col = document.querySelector(`#board .oc[data-os="${os}"]`)?.closest('.pcol'); openDrawer(os, col ? [...col.querySelectorAll('.oc')].map(c=>c.dataset.os) : [os]); return; }
-      setOsPda(os, v); return; }
-    if(!e.target.closest('#pdaPop')) close();
-  }, true);
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('show')){ close(); e.stopPropagation(); } }, true);
-  addEventListener('scroll', e => { if(!pop.contains(e.target)) close(); }, true); (() => { let W = innerWidth; addEventListener('resize', () => { if(innerWidth !== W){ W = innerWidth; close(); } }); })();
-})();
-</script>
-<script>
 /* =====================================================================
    PROGRAMAÇÃO · modos "Duplas" (painel por equipe + check GeoCall) e "Mapa"
    r.prog.gc = momento em que a OS foi lançada no GeoCall
    S.pmBase  = {lat, lon} ponto de partida opcional das rotas
    ===================================================================== */
-UI.pmode = 'quadro'; UI.pduo = ''; UI.pmFocus = ''; UI.pmHide = new Set(); UI.pmPool = false; UI.pmPick = false; UI.pmUndo = null;
 const TEAM_PAL = ['#2F6BFF','#E5484D','#12A372','#F59E0B','#8B5CF6','#0EA5E9','#D6549E','#14B8A6','#0B0B0F','#A16207','#4F46E5','#65A30D'];
 function teamColor(k){ const ks = alvos(true).map(a => a.key); const i = ks.indexOf(k); return TEAM_PAL[(i < 0 ? ks.length + Math.abs([...String(k)].reduce((s,c)=>s+c.charCodeAt(0),0)) : i) % TEAM_PAL.length]; }
 
@@ -4368,7 +4216,7 @@ const GCS = {ok:{l:'PROGRAMADA', i:'✓'}, nl:{l:'NÃO LISTA', i:'!'}, fe:{l:'FE
 const gcState = r => !r?.prog ? '' : isGc(r) ? 'ok' : (r.prog.gcs === 'nl' || r.prog.gcs === 'fe') ? r.prog.gcs : '';
 const gcStat = list => { const s = list.map(gcState), c = k => s.filter(x => x === k).length; return {n:list.length, ok:c('ok'), nl:c('nl'), fe:c('fe'), pend:c('')}; };
 const gcBtn = r => { const s = gcState(r), t = s === 'ok' ? 'Programada no GeoCall ' + fmtDT(r.prog.gc || (S.sent||{})[r.prog.data+'|'+r.prog.alvo]) : s ? GCS[s].l : 'Toque para dizer o que houve com a OS';
-  return `<button type="button" class="gcs ${s || 'none'}" data-gcopen="${r.os}" title="${esc(t)}">${s ? GCS[s].i : ''}</button>${s ? `<span class="gcs-t ${s}">${GCS[s].l}</span>` : ''}`; };
+  return `<button type="button" class="gcs ${s || 'none'}" data-pop="gc" data-os="${r.os}" title="${esc(t)}">${s ? GCS[s].i : ''}</button>${s ? `<span class="gcs-t ${s}">${GCS[s].l}</span>` : ''}`; };
 const gcChips = g => (g.nl ? ` · <b class="gcn nl">${g.nl} não lista</b>` : '') + (g.fe ? ` · <b class="gcn fe">${g.fe} fechada${g.fe > 1 ? 's' : ''}</b>` : '');
 const gcKpiSub = g => (g.nl || g.fe) ? `<small class="gck">${[g.nl ? g.nl + ' não lista' : '', g.fe ? g.fe + ' fechada' + (g.fe > 1 ? 's' : '') : ''].filter(Boolean).join(' · ')}</small>` : '';
 function pdaBar(k, d){
@@ -4457,8 +4305,6 @@ function gmapsRoute(list){
   if(pts.length > 10) toast('O Google Maps aceita até 10 pontos — abrindo os 10 primeiros');
   window.open('https://www.google.com/maps/dir/' + pts.slice(0, 10).map(p => `${p.lat},${p.lon}`).join('/'), '_blank');
 }
-const dayKeys = d => { const as = alvos(); const used = [...new Set(rowsArr().filter(r => r.prog?.data === d).map(r => r.prog.alvo))]; return [...as.map(a => a.key), ...used.filter(k => !as.some(a => a.key === k))]; };
-
 /* ---------- Leaflet helpers ---------- */
 const PM = {};
 function pmEnsure(id){
@@ -4489,6 +4335,7 @@ function osPopup(r){
     ${p ? `<div class="r">Equipe<b>${esc(alvoNome(p.alvo))} · ${p.ordem||'—'}ª</b></div><div class="r">PDA<b>${esc(pdaName(pdaOfOS(r)) || 'não definido')}</b></div><div class="r">GeoCall<b>${isGc(r) ? '<span class="gcl">✓ lançada</span>' : 'pendente'}</b></div>` : `<div class="r">Situação<b>na fila</b></div>`}
     <div class="r">Débito<b>${brl(r.debTotal)}</b></div>${moveSel}
     ${p ? `<button data-pmgc="${r.os}" style="background:${isGc(r)?'#fff':'var(--green)'};color:${isGc(r)?'#0B0B0F':'#fff'};${isGc(r)?'border:1px solid #E2E2E7':''}">${isGc(r) ? 'Desmarcar do GeoCall' : '✓ Marcar no GeoCall'}</button>` : ''}
+    ${!p && UI.pduo ? `<button data-pmadd="${r.os}" style="background:var(--blue);color:#fff">Programar para ${esc(alvoNome(UI.pduo))}</button>` : ''}
     <button data-pmopen="${r.os}" style="background:#fff;color:#0B0B0F;border:1px solid #E2E2E7">Abrir OS</button></div>`;
 }
 function drawTeam(M, k, list, opt = {}){
@@ -4506,166 +4353,387 @@ function drawTeam(M, k, list, opt = {}){
 }
 function pmFit(M, pts, key){ if(!pts.length) return; if(M.key === key) return; M.key = key; if(pts.length === 1) M.map.setView(pts[0], 15); else M.map.fitBounds(L.latLngBounds(pts).pad(0.15), {maxZoom:16}); }
 
-/* ---------- modo DUPLAS ---------- */
-function renderDuos(){
-  const d = UI.pdate, keys = dayKeys(d), withOs = keys.filter(k => colRows(k, d).length), without = keys.filter(k => !colRows(k, d).length);
-  if(!keys.length){ $('duSide').innerHTML = ''; $('duHead').innerHTML = `<div class="du-none"><h3 style="margin:0 0 6px;font-weight:500;color:var(--ink)">Cadastre sua equipe</h3>Adicione colaboradores e forme as duplas no menu <a href="#" onclick="setView('colaboradores');return false">Colaboradores</a>.</div>`; $('duList').innerHTML = ''; $('duMap').parentElement.style.display = 'none'; return; }
-  if(!UI.pduo || !keys.includes(UI.pduo)) UI.pduo = withOs[0] || keys[0];
-  $('duSide').innerHTML = withOs.map(k => {
-    const a = alvoInfo(k), list = colRows(k, d), g = gcStat(list), rt = routeOf(list), pda = pdaOf(d, k), st = statOf(list);
-    const full = g.ok === g.n;
-    return `<div class="du-card ${UI.pduo === k ? 'on' : ''}" data-duo="${k}" style="--c:${teamColor(k)}">
-      <div class="t"><span class="sw"></span><div class="avs">${a.membros.map(avHtml).join('')}</div><b title="${esc(a.membros.map(m => m.nome).join(' + '))}">${esc(a.nome)}</b>${areaChip(alvoArea(a))}</div>
-      <button class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}" data-gcteam="${k}" title="${full ? 'Programada no GeoCall — clique para desmarcar' : 'Marcar como programada no GeoCall'}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</button>
-      <div class="meta"><span><b>${list.length}</b> OS</span><span><b>${brlK(st.deb)}</b></span><span>${rt.withC > 1 || rt.base ? `<b>${kmFmt(rt.km)}</b> rota` : 'rota —'}</span>${st.res ? `<span style="color:var(--blue)">${st.res} resolvidas</span>` : ''}</div>
-      <div class="pda ${pda ? '' : 'miss'}"><span class="pda-ic">PDA</span>${pda ? esc(pdaName(pda)) : 'PDA não definido'}</div>
-      <div class="gcbar"><div class="bar"><i style="width:${pct(g.ok, g.n)}%"></i></div><span>${full ? '<b style="color:var(--green)">No GeoCall</b>' : `${g.ok}/${g.n} no GeoCall`}${gcChips(g)}</span></div>
-    </div>`;
-  }).join('') + (without.length ? `<div class="du-empty">Sem OS em ${fmtDs(d)}:<br>${without.map(k => `<button data-duo="${k}">${esc(alvoNome(k))}</button>`).join('')}</div>` : '') +
-    (!withOs.length ? `<div class="du-empty" style="padding:12px 4px">Nada programado neste dia. Use o <a href="#" data-pm="quadro">Quadro</a> para distribuir as OS.</div>` : '');
-  renderDuoDetail(UI.pduo, d);
+</script>
+<script>
+/* =====================================================================
+   PROGRAMAÇÃO (v20) — uma tela só: equipes + mapa + fila "A programar"
+   • esquerda: Equipes (cards) ou A programar (fila; as OS liberadas p/ reprogramar ficam no topo)
+   • direita: painel da equipe escolhida (PDA, GeoCall por OS, mapa e lista) ou visão de todas
+   ===================================================================== */
+UI.ptab = ''; UI.pduo = null; UI.pmPool = true; UI.duNoMap = false; UI.pshow = 150; UI.pmUndo = null; UI.pmPick = false;
+UI.pchip = 'todas'; UI.pgroup = 'mun'; UI.puni = ''; UI.parea = ''; UI.pq = '';
+const PGROUP = {
+  mun:{k:r => titleCase(r.municipio) || '—'},
+  uni:{k:r => locOf(r)?.unidade ? uniAbbr(locOf(r).unidade) + ' · ' + uniName(locOf(r).unidade) : 'Sem localização'},
+  setor:{k:r => locOf(r)?.setor ? `${uniAbbr(locOf(r).unidade)} · Setor ${locOf(r).setor}` : 'Sem setor'},
+  area:{k:r => areaOf(r)?.area || 'Sem área'}
+};
+
+/* área da OS: guarda o resultado só durante um desenho da tela (as regras são pesadas) */
+let AREA_MEMO = null;
+const _areaRaw = areaOf;
+areaOf = r => { if(!AREA_MEMO) return _areaRaw(r); let v = AREA_MEMO.get(r.os); if(v === undefined){ v = _areaRaw(r); AREA_MEMO.set(r.os, v); } return v; };
+
+/* ---------- dados do dia (um único passo pelas OS) ---------- */
+let DAY = {d:'', by:{}};
+function dayIdx(d){
+  const by = {};
+  for(const r of rowsArr()){ const p = r.prog; if(p && p.data === d) (by[p.alvo] ||= []).push(r); }
+  for(const k in by) by[k].sort((a, b) => (a.prog.ordem || 0) - (b.prog.ordem || 0));
+  return by;
 }
-function renderDuoDetail(k, d){
-  const a = alvoInfo(k), list = colRows(k, d), g = gcStat(list), rt = routeOf(list), pda = pdaOf(d, k), st = statOf(list), full = g.n && g.ok === g.n, c = teamColor(k);
-  const undo = UI.pmUndo && UI.pmUndo.k === k && UI.pmUndo.d === d;
-  $('duHead').innerHTML = `
-    <div class="du-h"><div class="avs">${a.membros.map(avHtml).join('')}</div><div><h2><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${c};margin-right:8px;vertical-align:2px"></span>${esc(a.nome)}</h2><div class="who">${esc(a.membros.map(m => m.nome).join(' + ') || '')} · ${DOW[new Date(d+'T12:00').getDay()]} ${fmtD(d)}</div>${baseLineHtml(k, true)}</div>${areaChip(alvoArea(a))}<div class="spacer"></div>
-      ${list.length ? `<button class="gcbig ${full ? 'on' : ''}" data-gcteam="${k}"><span class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</span>${full ? `Programada no GeoCall` : g.pend === 0 ? 'Todas com situação definida' : (g.ok || g.nl || g.fe) ? `Marcar as ${g.pend} restantes como programadas` : 'Marcar tudo como programado no GeoCall'}</button>` : ''}</div>
-    ${list.length ? `<div class="du-kpis">
-      <div><span>OS</span><b>${list.length}</b></div>
-      <div><span>Débito</span><b>${brlK(st.deb)}</b></div>
-      <div><span>Rota (linha reta)</span><b>${rt.withC > 1 || rt.base ? kmFmt(rt.km) : '—'}</b></div>
-      <div class="${full ? 'ok' : ''}"><span>No GeoCall</span><b>${g.ok}/${g.n}</b>${gcKpiSub(g)}</div>
+function teamKeys(by){ const as = alvos(); return [...as.map(a => a.key), ...Object.keys(by).filter(k => !as.some(a => a.key === k))]; }
+function autoPda(by, d){ // equipe sem PDA herda o último PDA que usou
+  let ch = false;
+  for(const k in by){ if(!by[k].length || pdaOf(d, k)) continue; const last = lastPdaFor(k, d); if(last){ (S.progPda ||= {})[d + '|' + k] = last; ch = true; } }
+  if(ch) save();
+}
+
+/* ---------- popover único (situação no GeoCall, PDA da OS, mover de equipe) ---------- */
+const POP = (() => {
+  const el = document.createElement('div'); el.className = 'popover pgpop gcpop pdapop'; document.body.appendChild(el);
+  let cur = null, pick = null;
+  const close = () => { el.classList.remove('show'); cur = null; pick = null; };
+  function open(btn, html, fn){
+    el.innerHTML = html; cur = btn; pick = fn;
+    const rc = btn.getBoundingClientRect(); el.style.position = 'fixed'; el.classList.add('show');
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + 'px';
+    el.style.top = Math.max(8, Math.min(rc.bottom + h + 8 > innerHeight ? rc.top - h - 6 : rc.bottom + 6, innerHeight - h - 8)) + 'px';
+  }
+  el.addEventListener('click', e => { const b = e.target.closest('[data-pv]'); if(!b || !pick) return; e.stopPropagation(); const f = pick, v = b.dataset.pv; close(); f(v); });
+  document.addEventListener('click', e => { if(el.classList.contains('show') && !el.contains(e.target) && !e.target.closest('[data-pop]')) close(); }, true);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && el.classList.contains('show')){ close(); e.stopPropagation(); } }, true);
+  addEventListener('scroll', e => { if(!el.contains(e.target)) close(); }, true);
+  { let W = innerWidth; addEventListener('resize', () => { if(innerWidth !== W){ W = innerWidth; close(); } }); }
+  return {open, close, isOpen: b => el.classList.contains('show') && (!b || cur === b)};
+})();
+
+/* ---------- ações ---------- */
+function gcSet(os, st){
+  const r = S.rows[os]; if(!r?.prog) return; const k = r.prog.alvo, d = r.prog.data;
+  if(st === 'ok' && !pdaOfOS(r)){ toast('Defina o PDA da dupla antes de marcar como programada'); return; }
+  gcSync(k, d); delete S.sent[d + '|' + k];
+  delete r.prog.gc; delete r.prog.gcs;
+  if(st === 'ok'){ r.prog.gc = Date.now(); hist(r, `Programada no GeoCall (${alvoNome(k)})`); }
+  else if(st){ r.prog.gcs = st; hist(r, st === 'nl' ? 'Não lista no GeoCall' : 'OS fechada no GeoCall'); }
+  else hist(r, 'Situação no GeoCall limpa');
+  gcSync(k, d); save(); renderProg(); if(DR === os) renderDrawer();
+  toast(st === 'ok' ? `✓ OS ${osD(os)} programada` : st === 'nl' ? `OS ${osD(os)}: não lista` : st === 'fe' ? `OS ${osD(os)}: fechada` : `OS ${osD(os)}: situação limpa`);
+}
+function newPdaPrompt(){
+  const nome = prompt('Nome do PDA / dono da conta (ex.: Gabriel):'); if(!nome) return null;
+  const login = prompt('Login ou código da conta (opcional):') || '';
+  return addPda(nome, login, '');
+}
+function setTeamPda(k, v){
+  const d = UI.pdate; if(!k) return;
+  if(v === '__new'){ const p = newPdaPrompt(); if(!p) return; v = p.id; }
+  else if(v === pdaOf(d, k)) v = '';
+  (S.progPda ||= {})[d + '|' + k] = v; if(!v) delete S.progPda[d + '|' + k];
+  colRows(k, d).forEach(r => hist(r, v ? `PDA da programação: ${pdaName(v)}` : 'PDA removido da programação'));
+  save(); renderProg(); toast(v ? `${alvoNome(k)}: PDA ${pdaName(v)}` : `${alvoNome(k)}: sem PDA`);
+}
+function setOsPda(os, v){
+  const r = S.rows[os]; if(!r?.prog) return;
+  if(v === '__new'){ const p = newPdaPrompt(); if(!p) return; v = p.id; }
+  if(v) r.prog.pda = v; else delete r.prog.pda;
+  hist(r, v ? `PDA desta OS: ${pdaName(v)}` : 'PDA desta OS volta a ser o da equipe');
+  save(); renderProg(); if(DR === os) renderDrawer();
+  toast(v ? `OS ${osD(os)} · PDA ${pdaName(v)}` : `OS ${osD(os)} usa o PDA da equipe`);
+}
+function doUnprog(oses){ unassign(oses); renderAll(); toast(oses.length > 1 ? `${oses.length} OS voltaram para “A programar”` : `OS ${osD(oses[0])} voltou para “A programar”`); }
+function moveRow(os, dir){
+  const r = S.rows[os]; if(!r?.prog) return;
+  const list = colRows(r.prog.alvo, r.prog.data), i = list.findIndex(x => x.os === os), j = i + dir;
+  if(i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]]; list.forEach((x, n) => x.prog.ordem = n + 1); save(); renderProg();
+}
+function popGc(btn, os){
+  const r = S.rows[os]; if(!r?.prog) return; const s = gcState(r);
+  POP.open(btn, `<div class="pp-h">OS ${osD(os)} · o que houve?</div>` + ['ok', 'nl', 'fe'].map(x => `<button type="button" data-pv="${x}" class="gcopt ${x} ${s === x ? 'on' : ''}"><i>${GCS[x].i}</i>${GCS[x].l}</button>`).join('') + (s ? `<button type="button" data-pv="-" class="gcopt clr">Limpar situação</button>` : ''), v => gcSet(os, v === '-' ? '' : v));
+}
+function popPda(btn, os){
+  const r = S.rows[os]; if(!r?.prog) return;
+  const team = pdaOf(r.prog.data, r.prog.alvo), own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '';
+  POP.open(btn, `<div class="pp-h">PDA da OS ${osD(os)}</div>
+    <button data-pv="" class="${own ? '' : 'on'}">Mesmo da equipe<span>${team ? esc(pdaName(team)) : 'não definido'}${own ? '' : ' ✓'}</span></button>
+    ${pdasArr().map(x => `<button data-pv="${x.id}" class="${own === x.id ? 'on' : ''}">${esc(x.nome)}<span>${esc(x.login || '')}${own === x.id ? ' ✓' : ''}</span></button>`).join('')}
+    <button data-pv="__new" style="color:var(--blue)">+ Cadastrar novo PDA…</button>`, v => setOsPda(os, v));
+}
+function popMove(btn, os){
+  const r = S.rows[os]; if(!r?.prog) return;
+  const as = alvos().filter(a => a.key !== r.prog.alvo);
+  POP.open(btn, `<div class="pp-h">Mover OS ${osD(os)} para…</div>` + as.map(a => `<button data-pv="${a.key}">${esc(a.nome)}<span>${DAY.by[a.key]?.length || 0} OS</span></button>`).join('') + `<button data-pv="__fila" style="color:var(--red)">Voltar para “A programar”</button>`,
+    v => { if(v === '__fila') doUnprog([os]); else { assign([os], v, UI.pdate); renderAll(); toast(`OS ${osD(os)} → ${alvoNome(v)}`); } });
+}
+
+/* ---------- fila "A programar" ---------- */
+let FILA = {pool:[], groups:{}};
+function poolFiltered(all, d){
+  let pool = all;
+  if(UI.puni) pool = pool.filter(r => UI.puni === '__none' ? !locOf(r)?.unidade : locOf(r)?.unidade === UI.puni);
+  if(UI.parea) pool = pool.filter(r => UI.parea === '__none' ? !areaOf(r) : areaOf(r)?.area === UI.parea);
+  const cnt = {todas:pool.length, liber:0, sinal:0, novas:0, atras:0, nexec:0};
+  for(const r of pool){ if(isRep(r)) cnt.liber++; if(isFlag(r)) cnt.sinal++; if(!r.prog) cnt.novas++; if(r.prog && r.prog.data < d) cnt.atras++; if(r._st === 'nao_executada') cnt.nexec++; }
+  const f = {liber:isRep, sinal:isFlag, novas:r => !r.prog, atras:r => r.prog && r.prog.data < d, nexec:r => r._st === 'nao_executada'}[UI.pchip];
+  if(f) pool = pool.filter(f);
+  if(UI.pq) pool = pool.filter(r => matchQ(r, UI.pq));
+  if(UI.q) pool = pool.filter(r => matchQ(r, UI.q));
+  return {pool, cnt};
+}
+function poolItem(r, d, sctx){
+  const s = ST[r._st], L = locOf(r), a = addrOf(r.os), ar = areaOf(r), rep = isRep(r), fl = isFlag(r), late = r.prog && r.prog.data < d;
+  const sug = sctx.as.length ? suggestFor(r, d, sctx) : null;
+  const loc = [L?.unidade ? `<span class="ub" title="${esc(L.unidade)}">${esc(uniAbbr(L.unidade))}</span>` : '', L?.setor ? `Setor ${esc(L.setor)}` : '', ar ? areaChip(ar.area) : ''].filter(Boolean).join(' ');
+  const sel = UI.psel.has(r.os);
+  return `<div class="oc pi ${sel ? 'sel' : ''} ${rep ? 'rep' : ''} ${fl ? 'fl' : ''}" data-os="${r.os}"${fl ? ` style="--fc:${flagCat(r.flag.cat).c}"` : ''}>
+    <input type="checkbox" ${sel ? 'checked' : ''}>
+    <span class="o"><span class="d" style="background:${s.c}" title="${s.l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span>${rep ? '<span class="rpm" title="Liberada para ir à rua de novo">↻</span>' : ''}<button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button>${r.prog ? `<span class="flag ${late ? 'late' : ''}" title="${late ? 'Programada antes e ainda não resolvida' : 'Já programada em outro dia'}">${late ? 'Atrasada · ' : ''}${fmtDs(r.prog.data)}</span>` : ''}${fl ? flagMini(r) : ''}</span>
+    <span class="dv">${brlK(r.debTotal)}</span>
+    <span class="m" title="${esc(r.titular)}${a?.end ? ' — ' + esc(addrLine(a)) : ''}">${esc(r.titular || '—')} · ${a?.end ? esc(addrShort(a)) : esc(titleCase(r.municipio))}${r._tipo === 'supressao' ? ' · Supressão' : ''}</span>
+    ${rep && r.reprog.nota ? `<span class="nt rep" title="${esc(r.reprog.nota)}">↻ ${esc(r.reprog.nota)}</span>` : ''}
+    ${fl ? `<span class="nt fl" title="${esc(r.flag.txt || '')}">⚑ ${esc(flagCat(r.flag.cat).l)}${r.flag.txt ? ': ' + esc(r.flag.txt) : ''}</span>` : ''}
+    ${loc || sug ? `<span class="lc">${loc}${sug ? `<button class="sugb" data-sug="${sug.key}" title="Sugestão: ${esc(sug.why)} · ${sug.load} OS no dia">→ ${esc(sug.nome)}</button>` : ''}</span>` : ''}</div>`;
+}
+function renderFila(d, poolAll){
+  const nU = {}; poolAll.forEach(r => { const u = locOf(r)?.unidade || ''; nU[u] = (nU[u] || 0) + 1; });
+  const unis = Object.keys(nU).filter(Boolean).concat(UI.puni && UI.puni !== '__none' && !nU[UI.puni] ? [UI.puni] : []).sort();
+  $('poolUni').innerHTML = `<option value="">Unidade: todas</option>` + unis.map(u => `<option value="${esc(u)}" ${UI.puni === u ? 'selected' : ''}>${esc(uniAbbr(u))} · ${esc(uniName(u))} (${nU[u] || 0})</option>`).join('') + `<option value="__none" ${UI.puni === '__none' ? 'selected' : ''}>Sem localização (${nU[''] || 0})</option>`;
+  $('poolArea').innerHTML = `<option value="">Área: todas</option>` + AREAS.map(a => `<option ${UI.parea === a ? 'selected' : ''}>${a}</option>`).join('') + `<option value="__none" ${UI.parea === '__none' ? 'selected' : ''}>Sem área</option>`;
+  $('poolGroup').value = UI.pgroup;
+  const {pool, cnt} = poolFiltered(poolAll, d);
+  $('poolChips').innerHTML = [['todas', 'Todas'], ['liber', '↻ Reprogramar'], ['sinal', '⚑ Sinalizadas'], ['novas', 'Nunca programadas'], ['atras', 'Atrasadas'], ['nexec', 'Não executadas']]
+    .filter(([k]) => k === 'todas' || cnt[k] || UI.pchip === k).map(([k, l]) => `<button class="chip ${UI.pchip === k ? 'on' : ''} ${k === 'liber' ? 'rp' : ''}" data-pc="${k}">${l}<span class="n">${cnt[k]}</span></button>`).join('');
+  const inPool = new Set(pool.map(r => r.os)); [...UI.psel].forEach(os => { if(!inPool.has(os)) UI.psel.delete(os); });
+  FILA = {pool: pool.map(r => r.os), groups: {}};
+  const rep = UI.pchip === 'todas' || UI.pchip === 'liber' ? pool.filter(isRep).sort((a, b) => (a.reprog.at || 0) - (b.reprog.at || 0)) : [];
+  const repSet = new Set(rep.map(r => r.os)), rest = pool.filter(r => !repSet.has(r.os));
+  const sctx = sugCtx(d); let left = UI.pshow, html = '';
+  const section = (key, title, list, cls) => {
+    FILA.groups[key] = list.map(r => r.os);
+    const col = UI.pcollapse.has(key), all = list.every(r => UI.psel.has(r.os));
+    html += `<div class="grp-h ${cls || ''}" data-g="${esc(key)}"><span>${col ? '▸' : '▾'} ${esc(title)} · ${list.length}</span><span data-gsel="${esc(key)}" style="color:var(--blue)">${all ? 'desmarcar' : 'selecionar'}</span></div>`;
+    if(col) return;
+    for(const r of list){ if(left <= 0) break; left--; html += poolItem(r, d, sctx); }
+  };
+  if(rep.length) section('__rep', '↻ Liberadas para ir à rua', rep, 'rep');
+  const groups = {}; rest.forEach(r => (groups[PGROUP[UI.pgroup].k(r)] ||= []).push(r));
+  Object.entries(groups).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([m, l]) => { l.sort((a, b) => (b.debTotal || 0) - (a.debTotal || 0)); section(m, m, l); });
+  const hidden = pool.length - Math.min(pool.length, UI.pshow);
+  $('poolList').innerHTML = pool.length ? html + (hidden > 0 && !UI.pcollapse.size ? `<button class="btn sm ghost" data-more style="margin:6px auto">Mostrar mais ${Math.min(150, hidden)} de ${hidden}</button>` : '')
+    : `<div class="empty">${poolAll.length ? 'Nenhuma OS com esses filtros.' : rowsArr().length ? 'Tudo programado para este dia.' : 'Suba a lista da semana primeiro.'}</div>`;
+  const cur = UI.pduo || '';
+  $('poolTo').innerHTML = `<option value="">Escolha a equipe…</option>` + alvos().map(a => `<option value="${a.key}" ${a.key === cur ? 'selected' : ''}>${esc(a.nome)}</option>`).join('');
+  updSel();
+}
+function updSel(){
+  const n = UI.psel.size;
+  $('poolList').querySelectorAll('.oc').forEach(c => { const on = UI.psel.has(c.dataset.os); c.classList.toggle('sel', on); const cb = c.querySelector('input[type=checkbox]'); if(cb) cb.checked = on; });
+  $('poolGo').textContent = n ? `Programar ${n}` : 'Programar'; $('poolGo').disabled = !n;
+  $('poolAll').textContent = FILA.pool.length && FILA.pool.every(os => UI.psel.has(os)) ? 'Desmarcar todas' : 'Selecionar todas';
+}
+
+/* ---------- equipes (lado esquerdo) ---------- */
+function teamCard(k, d, list){
+  const a = alvoInfo(k), g = gcStat(list), rt = routeOf(list, k), pda = pdaOf(d, k), st = statOf(list), full = g.n && g.ok === g.n;
+  return `<div class="du-card ${UI.pduo === k ? 'on' : ''}" data-duo="${k}" style="--c:${teamColor(k)}">
+    <div class="t"><span class="sw"></span><div class="avs">${a.membros.map(avHtml).join('') || '<span class="av" style="background:#A1A1AA">?</span>'}</div><b title="${esc(a.membros.map(m => m.nome).join(' + '))}">${esc(a.nome)}</b>${areaChip(alvoArea(a))}</div>
+    ${list.length ? `<button class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}" data-gcteam="${k}" title="${full ? 'Todas programadas no GeoCall — toque para desmarcar' : 'Marcar todas como programadas no GeoCall'}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</button>` : '<span></span>'}
+    <div class="meta"><span><b>${list.length}</b> OS</span><span><b>${brlK(st.deb)}</b></span><span>${rt.withC > 1 || rt.base ? `<b>${kmFmt(rt.km)}</b> rota` : 'rota —'}</span>${st.res ? `<span style="color:var(--blue)">${st.res} resolvidas</span>` : ''}</div>
+    ${list.length ? `<div class="pda ${pda ? '' : 'miss'}"><span class="pda-ic">PDA</span>${pda ? esc(pdaName(pda)) : 'PDA não definido'}</div>
+    <div class="gcbar"><div class="bar"><i style="width:${pct(g.ok, g.n)}%"></i></div><span>${full ? '<b style="color:var(--green)">No GeoCall</b>' : `${g.ok}/${g.n} no GeoCall`}${gcChips(g)}</span></div>` : '<div class="pda" style="color:var(--ink3)">Sem OS neste dia</div>'}
+  </div>`;
+}
+function renderTeams(d, by, keys, all){
+  const withOs = keys.filter(k => by[k]?.length), without = keys.filter(k => !by[k]?.length);
+  const tot = all.length;
+  $('duSide').innerHTML = (keys.length ? `<div class="du-card all ${UI.pduo === '' ? 'on' : ''}" data-duo="" style="--c:var(--ink)"><div class="t"><span class="sw"></span><b>Todas as equipes</b></div><span></span><div class="meta"><span><b>${tot}</b> OS</span><span><b>${withOs.length}</b> equipes</span><span>mapa geral</span></div></div>` : '')
+    + withOs.map(k => teamCard(k, d, by[k])).join('')
+    + (without.length ? `<div class="du-empty">Sem OS em ${fmtDs(d)}:<br>${without.map(k => `<button data-duo="${k}">${esc(alvoNome(k))}</button>`).join('')}</div>` : '')
+    + (!withOs.length && keys.length ? `<div class="du-empty" style="padding:12px 4px">Nada programado neste dia. Abra <a href="#" data-pt="fila">A programar</a> para distribuir as OS.</div>` : '');
+}
+
+/* ---------- painel principal ---------- */
+function gcKpi(g){ return `<div class="${g.n && g.ok === g.n ? 'ok' : ''}"><span>No GeoCall</span><b>${g.ok}/${g.n}</b>${gcKpiSub(g)}</div>`; }
+function noTeamsHtml(){ return `<div class="du-none"><h3 style="margin:0 0 6px;font-weight:500;color:var(--ink)">Cadastre sua equipe</h3>Adicione colaboradores e forme as duplas no menu <a href="#" onclick="setView('colaboradores');return false">Colaboradores</a>.</div>`; }
+function teamMain(k, d, list){
+  const a = alvoInfo(k), g = gcStat(list), rt = routeOf(list, k), st = statOf(list), full = g.n && g.ok === g.n, c = teamColor(k);
+  const undo = UI.pmUndo && UI.pmUndo.k === k && UI.pmUndo.d === d, nFl = list.filter(isFlag).length;
+  const head = `<div class="du-h"><div class="avs">${a.membros.map(avHtml).join('')}</div><div><h2><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${c};margin-right:8px;vertical-align:2px"></span>${esc(a.nome)}</h2><div class="who">${esc(a.membros.map(m => m.nome).join(' + ') || '')} · ${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)}</div>${baseLineHtml(k, true)}</div>${areaChip(alvoArea(a))}${nFl ? `<span class="flg" style="--c:#C98800">⚑ ${nFl} sinalizada${nFl > 1 ? 's' : ''}</span>` : ''}<div class="spacer"></div>
+    ${list.length ? `<button class="gcbig ${full ? 'on' : ''}" data-gcteam="${k}"><span class="gcchk ${full ? 'on' : g.ok ? 'part' : ''}">${full ? '✓' : g.ok ? `${g.ok}/${g.n}` : '✓'}</span>${g.pend === 0 ? 'Todas com situação definida' : (g.ok || g.nl || g.fe) ? `Marcar as ${g.pend} restantes como programadas` : 'Marcar tudo como programado no GeoCall'}</button>` : ''}</div>`;
+  if(!list.length) return head + `<div class="du-none">Nenhuma OS para ${esc(a.nome)} em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pt="fila">Escolher OS em “A programar”</button></div>`;
+  return head + `<div class="du-kpis">
+      <div><span>OS</span><b>${list.length}</b></div><div><span>Débito</span><b>${brlK(st.deb)}</b></div>
+      <div><span>Rota (linha reta)</span><b>${rt.withC > 1 || rt.base ? kmFmt(rt.km) : '—'}</b></div>${gcKpi(g)}
       <div><span>Sem endereço</span><b style="${rt.noC ? 'color:#A26300' : ''}">${rt.noC}</b></div></div>
-    ${pdaBar(k, d)}<div class="du-acts">
+    ${pdaBar(k, d)}
+    <div class="du-acts">
       <button class="btn sm dark" data-duact="os">⧉ Copiar OS</button><button class="btn sm ghost" data-duact="txt">Copiar texto</button>
       <button class="btn sm ghost" data-duact="opt" title="Reordena as paradas para a menor distância (linha reta)">↯ Otimizar ordem</button>${undo ? `<button class="btn sm soft" data-duact="undo">Desfazer ordem</button>` : ''}
-      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button><button class="btn sm ghost" data-duact="mapa">Ver no mapa geral</button><button class="btn sm ghost" data-duact="board">Editar no quadro</button>
-    </div>` : `<div class="du-none">Nenhuma OS programada para ${esc(a.nome)} em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pm="quadro">Programar no quadro</button></div>`}`;
-  const box = $('duMap').parentElement; box.style.display = list.length && !UI.duNoMap ? '' : 'none';
-  if(list.length && !UI.duNoMap){
-    if(!window.L) $('duMapMsg').textContent = 'Mapa indisponível sem internet.';
-    else {
-      const M = pmEnsure('duMap'); M.layer.clearLayers(); M.mk = {};
-      const pts = drawTeam(M, k, list, {labels:true});
-      drawBases(M, [k]);
-      $('duMapMsg').textContent = pts.length ? '' : 'Nenhuma OS desta dupla tem endereço localizado. Importe os endereços no menu Localização ou Mapa.';
-      pmFit(M, pts, 'du|' + k + '|' + d + '|' + pts.length);
-    }
-  }
-  $('duList').innerHTML = list.length ? `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>#</th><th title="Situação da OS no GeoCall">GeoCall</th><th>OS</th><th>Titular · endereço</th><th class="hc">Unidade</th><th class="hc">Distância</th><th>PDA</th><th style="text-align:right">Débito</th></tr></thead><tbody>
-    ${list.map((r, i) => { const L0 = locOf(r), ad = addrOf(r.os), own = r.prog.pda && pdaById(r.prog.pda), eff = pdaOfOS(r), leg = rt.legs[r.os], gc = isGc(r);
-      return `<tr class="row ${gc ? 'gc' : ''} ${gcState(r) === 'nl' ? 'nl' : gcState(r) === 'fe' ? 'fe' : ''}" data-os="${r.os}"><td class="n">${r.prog.ordem || i + 1}</td>
-        <td class="gcc">${gcBtn(r)}</td>
-        <td class="os"><span class="d" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[r._st].c};margin-right:6px;vertical-align:1px" title="${ST[r._st].l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span> <button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button></td>
-        <td class="tt"><div>${esc(r.titular || '—')}</div><small>${ad?.end ? esc(addrLine(ad)) : esc(titleCase(r.municipio)) + ' · <span style="color:#A26300">sem endereço</span>'}</small></td>
-        <td class="hc">${L0?.unidade ? `<span class="ub" title="${esc(L0.unidade)}">${esc(uniAbbr(L0.unidade))}</span>${L0.setor ? ' <small style="color:var(--ink3)">Setor ' + esc(L0.setor) + '</small>' : ''}` : '<small style="color:var(--ink3)">—</small>'}</td>
-        <td class="hc leg ${leg > FAR_KM ? 'far' : ''}">${leg != null ? (i === 0 && rt.base ? 'da base ' : '+') + kmFmt(leg) : (ptOf(r) ? 'início' : '—')}</td>
-        <td><button type="button" class="pdac ${own ? 'own' : eff ? 'soft' : 'miss'}" data-pdapick="${r.os}">${own ? 'PDA · ' + esc(pdaById(own.id || r.prog.pda)?.nome || '') : eff ? 'da equipe' : 'definir PDA'} ▾</button></td>
-        <td class="deb">${brlK(r.debTotal)}</td></tr>`; }).join('')}</tbody></table></div>
-    <div class="sub2" style="margin-top:4px">Toque no círculo para dizer o que houve com a OS (programada, não lista ou fechada) · toque na linha para abrir a OS · distâncias em linha reta${baseFor(k) ? ` a partir de ${esc(baseFor(k).nome || 'ponto de partida')}` : ''}.</div>` : '';
-}
-
-/* ---------- modo MAPA ---------- */
-function renderPMap(){
-  const d = UI.pdate, keys = dayKeys(d).filter(k => colRows(k, d).length);
-  if(UI.pmFocus && !keys.includes(UI.pmFocus)) UI.pmFocus = '';
-  const all = keys.flatMap(k => colRows(k, d)), totKm = keys.reduce((s, k) => s + routeOf(colRows(k, d)).km, 0), noC = all.filter(r => !ptOf(r)).length;
-  const f = UI.pmFocus, fl = f ? colRows(f, d) : [], frt = f ? routeOf(fl) : null, undo = f && UI.pmUndo && UI.pmUndo.k === f && UI.pmUndo.d === d;
-  const pool = UI.pmPool ? poolRows().filter(r => ptOf(r)) : [];
-  $('pmSide').innerHTML = `
-    <div><h3>Mapa da programação</h3><div class="sub2">${DOW[new Date(d+'T12:00').getDay()]} ${fmtD(d)} · ${all.length} OS · ${keys.length} equipes · ${kmFmt(totKm)} no total</div></div>
-    ${keys.length ? `<div class="pm-team ${f ? '' : 'on'}" data-pmf=""><span class="sw" style="--c:var(--ink)"></span><b>Todas as equipes</b><span class="sub2">${all.length} OS</span><small>Clique numa equipe para ver só a rota dela</small></div>` : `<div class="du-empty" style="padding:10px 2px">Nada programado neste dia.</div>`}
-    ${keys.map(k => { const l = colRows(k, d), rt = routeOf(l), g = gcStat(l), off = UI.pmHide.has(k);
-      return `<div class="pm-team ${f === k ? 'on' : ''} ${off && f !== k ? 'off' : ''}" data-pmf="${k}" style="--c:${teamColor(k)}"><button class="sw" data-pmeye="${k}" title="${off ? 'Mostrar no mapa' : 'Esconder do mapa'}">✓</button><b>${esc(alvoNome(k))}</b><span class="sub2">${l.length} OS</span>
-        <small>${rt.withC > 1 || rt.base ? kmFmt(rt.km) + ' de rota' : 'rota —'}${rt.maxLeg > FAR_KM ? ` · <span style="color:var(--red)">salto de ${kmFmt(rt.maxLeg)}</span>` : ''} · ${g.ok === g.n ? '<span style="color:var(--green)">✓ GeoCall</span>' : `${g.ok}/${g.n} GeoCall`}${rt.noC ? ` · ${rt.noC} sem endereço` : ''}</small></div>`; }).join('')}
-    ${f ? `<div class="pm-sec">${baseLineHtml(f)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm dark" data-pmact="opt">↯ Otimizar ordem</button>${undo ? '<button class="btn sm soft" data-pmact="undo">Desfazer</button>' : ''}<button class="btn sm ghost" data-pmact="gmaps">Google Maps</button><button class="btn sm ghost" data-pmact="duo">Painel da dupla</button></div>
-      <div class="pm-stops">${fl.map((r, i) => { const leg = frt.legs[r.os], p = ptOf(r);
-        return `${leg != null ? `<div class="pm-leg ${leg > FAR_KM ? 'far' : ''}">${i === 0 ? 'da base ' : ''}${kmFmt(leg)}${leg > FAR_KM ? ' · longe' : ''}</div>` : ''}<div class="pm-stop" data-pmstop="${r.os}" style="--c:${teamColor(f)}"><span class="num ${p ? '' : 'nc'}">${r.prog.ordem || i + 1}</span><b>${osD(r.os)}${isGc(r) ? ' <span style="color:var(--green)">✓</span>' : ''}${isFlag(r) ? ` <span title="Sinalizada: ${esc(flagCat(r.flag.cat).l)}" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FACC15;box-shadow:0 0 0 1px rgba(0,0,0,.25);vertical-align:1px"></span>` : ''}</b><span class="sub2">${brlK(r.debTotal)}</span><small>${esc(r.titular || '')} · ${p ? esc(addrShort(addrOf(r.os))) : '<span style="color:#A26300">sem endereço</span>'}</small></div>`; }).join('')}</div></div>` : ''}
-    <div class="pm-sec">
-      <label class="pm-opt"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Mostrar OS da fila (não programadas)${UI.pmPool ? ` · ${pool.length}` : ''}</label>
-      <div class="pm-opt" style="flex-wrap:wrap">${S.pmBase?.lat != null ? `<span>⌂ Ponto padrão (duplas sem ponto próprio)</span><button class="btn sm soft" data-pmact="base">${UI.pmPick ? 'Clique no mapa…' : 'Mudar'}</button><button class="btn sm ghost" data-pmact="nobase">Remover</button>` : `<button class="btn sm ghost" data-pmact="base" title="Usado pelas duplas que não têm ponto de partida próprio">${UI.pmPick ? 'Clique no mapa…' : '⌂ Ponto padrão p/ todas'}</button>`}</div>
-      ${noC ? `<div class="sub2" style="color:#A26300">${noC} OS programadas sem endereço localizado — <a href="#" onclick="setView('localizacao');return false">localizar</a></div>` : ''}
-      <div class="sub2">Distâncias em linha reta. Clique num pino para mover de equipe ou marcar no GeoCall.</div>
+      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+      <label class="pm-opt" title="Mostra no mapa as OS ainda não programadas (cinza), as liberadas para reprogramar (azul) e as sinalizadas (amarelo)"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label>
     </div>`;
-  $('pmLegend').innerHTML = f ? '' : keys.filter(k => !UI.pmHide.has(k)).map(k => `<span style="--c:${teamColor(k)}"><i></i>${esc(alvoNome(k))} · ${colRows(k, d).length}</span>`).join('') + (UI.pmPool && pool.length ? `<span style="--c:#A1A1AA"><i style="border-radius:50%"></i>Fila · ${pool.length}</span>` : '') + (() => { const nf = keys.filter(k => !UI.pmHide.has(k)).reduce((s, k) => s + colRows(k, d).filter(isFlag).length, 0) + (UI.pmPool ? pool.filter(isFlag).length : 0); return nf ? `<span><i class="fl"></i>Sinalizada · ${nf}</span>` : ''; })();
-  $('pmMap').parentElement.classList.toggle('pick', UI.pmPick);
-  if(!window.L){ $('pmMsg').textContent = 'Mapa indisponível sem internet.'; return; }
-  const M = pmEnsure('pmMap'); M.layer.clearLayers(); M.mk = {};
-  let fitPts = [];
-  pool.forEach(r => { const p = ptOf(r); const mk = L.circleMarker([p.lat, p.lon], {radius:5, color:'#fff', weight:1.2, fillColor: isFlag(r) ? '#FACC15' : '#A1A1AA', fillOpacity: f ? .35 : .85}); mk.bindPopup(osPopup(r)); mk.addTo(M.layer); });
-  keys.forEach(k => { if(k !== f && (UI.pmHide.has(k) && f !== k)) return; if(f && k !== f) drawTeam(M, k, colRows(k, d), {dim:true}); });
-  if(f) fitPts = drawTeam(M, f, fl, {labels:true});
-  else keys.filter(k => !UI.pmHide.has(k)).forEach(k => { fitPts = fitPts.concat(drawTeam(M, k, colRows(k, d), {labels:false})); });
-  drawBases(M, f ? [f] : keys.filter(k => !UI.pmHide.has(k)));
-  if(!fitPts.length && pool.length) fitPts = pool.map(r => { const p = ptOf(r); return [p.lat, p.lon]; });
-  $('pmMsg').textContent = fitPts.length ? '' : (all.length ? 'Nenhuma OS programada tem endereço localizado. Importe os endereços no menu Localização.' : 'Nada programado neste dia.');
-  pmFit(M, fitPts, 'pm|' + d + '|' + f + '|' + fitPts.length + '|' + [...UI.pmHide].join() + '|' + (S.pmBase?.lat || ''));
+}
+function teamTable(k, d, list){
+  const rt = routeOf(list, k);
+  return `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>#</th><th title="Situação da OS no GeoCall">GeoCall</th><th>OS</th><th>Titular · endereço</th><th class="hu">Unidade</th><th class="hc">Distância</th><th>PDA</th><th style="text-align:right">Débito</th><th></th></tr></thead><tbody>
+    ${list.map((r, i) => { const L0 = locOf(r), ad = addrOf(r.os), own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '', eff = pdaOfOS(r), leg = rt.legs[r.os], gs = gcState(r), fl = isFlag(r), rp = isRep(r);
+      return `<tr class="row ${gs === 'ok' ? 'gc' : gs} ${fl ? 'fl' : ''}" data-os="${r.os}"${fl ? ` style="--fc:${flagCat(r.flag.cat).c}"` : ''}>
+        <td class="n"><span class="mvw"><button type="button" data-mv="-1" data-os="${r.os}" title="Subir">▲</button><b>${r.prog.ordem || i + 1}</b><button type="button" data-mv="1" data-os="${r.os}" title="Descer">▼</button></span></td>
+        <td class="gcc">${gcBtn(r)}</td>
+        <td class="os"><span class="d" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[r._st].c};margin-right:6px;vertical-align:1px" title="${ST[r._st].l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span> <button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button>${rp ? '<span class="rpm" title="Liberada para ir à rua de novo">↻</span>' : ''}${fl ? flagMini(r) : ''}</td>
+        <td class="tt"><div>${esc(r.titular || '—')}</div><small>${ad?.end ? esc(addrLine(ad)) : esc(titleCase(r.municipio)) + ' · <span style="color:#A26300">sem endereço</span>'}</small>${fl ? `<small class="flt">⚑ ${esc(flagCat(r.flag.cat).l)}${r.flag.txt ? ': ' + esc(r.flag.txt) : ''}</small>` : ''}</td>
+        <td class="hu">${L0?.unidade ? `<span class="ub" title="${esc(L0.unidade)}">${esc(uniAbbr(L0.unidade))}</span>${L0.setor ? ' <small style="color:var(--ink3)">Setor ' + esc(L0.setor) + '</small>' : ''}` : '<small style="color:var(--ink3)">—</small>'}</td>
+        <td class="hc leg ${leg > FAR_KM ? 'far' : ''}">${leg != null ? (i === 0 && rt.base ? 'da base ' : '+') + kmFmt(leg) : (ptOf(r) ? 'início' : '—')}</td>
+        <td><button type="button" class="pdac ${own ? 'own' : eff ? 'soft' : 'miss'}" data-pop="pda" data-os="${r.os}" title="Trocar o PDA só desta OS">${own ? 'PDA · ' + esc(pdaById(own)?.nome || '') : eff ? 'da equipe' : 'definir PDA'} ▾</button></td>
+        <td class="deb">${brlK(r.debTotal)}</td>
+        <td class="rowact"><button type="button" data-pop="mv" data-os="${r.os}" title="Mover para outra equipe">⇄</button><button type="button" data-unprog="${r.os}" title="Voltar para “A programar”">✕</button></td></tr>`; }).join('')}</tbody></table></div>
+    <div class="sub2" style="margin-top:4px">Toque no círculo para dizer o que houve com a OS (programada, não lista ou fechada) · toque na linha para abrir a OS · distâncias em linha reta${baseFor(k) ? ` a partir de ${esc(baseFor(k).nome || 'ponto de partida')}` : ''}.</div>`;
+}
+function allMain(d, by, keys){
+  const withOs = keys.filter(k => by[k]?.length), rows = withOs.flatMap(k => by[k]);
+  const g = gcStat(rows), kmTot = withOs.reduce((s, k) => s + routeOf(by[k], k).km, 0), noC = rows.filter(r => !ptOf(r)).length, deb = rows.reduce((s, r) => s + (r.debTotal || 0), 0);
+  const head = `<div class="du-h"><div><h2>Todas as equipes</h2><div class="who">${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)} · ${withOs.length} equipes</div></div></div>
+    <div class="du-kpis"><div><span>OS</span><b>${rows.length}</b></div><div><span>Débito</span><b>${brlK(deb)}</b></div><div><span>Rota total</span><b>${kmFmt(kmTot)}</b></div>${gcKpi(g)}<div><span>Sem endereço</span><b style="${noC ? 'color:#A26300' : ''}">${noC}</b></div></div>
+    <div class="du-acts"><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+      ${S.pmBase?.lat != null ? `<span class="sub2">⌂ Ponto padrão (equipes sem ponto próprio)</span><button class="btn sm soft" data-pmact="base">${UI.pmPick ? 'Clique no mapa…' : 'Mudar'}</button><button class="btn sm ghost" data-pmact="nobase">Remover</button>` : `<button class="btn sm ghost" data-pmact="base" title="Usado pelas duplas que não têm ponto de partida próprio">${UI.pmPick ? 'Clique no mapa…' : '⌂ Ponto padrão p/ todas'}</button>`}</div>`;
+  if(!rows.length) return head + `<div class="du-none">Nada programado em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pt="fila">Escolher OS em “A programar”</button></div>`;
+  return head + `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>Equipe</th><th>PDA</th><th style="text-align:right">OS</th><th style="text-align:right">Débito</th><th class="hc">Rota</th><th>GeoCall</th></tr></thead><tbody>
+    ${withOs.map(k => { const l = by[k], a = alvoInfo(k), gg = gcStat(l), rt = routeOf(l, k), pda = pdaOf(d, k);
+      return `<tr class="row" data-duo="${k}"><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${teamColor(k)};margin-right:8px"></span><b>${esc(a.nome)}</b> ${areaChip(alvoArea(a))}</td>
+        <td>${pda ? `<span class="pda-ic">PDA</span> ${esc(pdaName(pda))}` : '<span style="color:#A26300">definir</span>'}</td><td class="deb">${l.length}</td><td class="deb">${brlK(l.reduce((s, r) => s + (r.debTotal || 0), 0))}</td>
+        <td class="hc leg ${rt.maxLeg > FAR_KM ? 'far' : ''}">${rt.withC > 1 || rt.base ? kmFmt(rt.km) : '—'}${rt.maxLeg > FAR_KM ? ` · salto de ${kmFmt(rt.maxLeg)}` : ''}</td>
+        <td>${gg.ok === gg.n ? '<span style="color:var(--green);font-weight:600">✓ no GeoCall</span>' : `${gg.ok}/${gg.n}${gcChips(gg)}`}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
-/* ---------- integração com renderProg ---------- */
-const _rProgDuo = renderProg;
-renderProg = function(){
-  _rProgDuo();
-  document.body.classList.toggle('pm-duplas', UI.view === 'programacao' && UI.pmode === 'duplas');
-  document.body.classList.toggle('pm-mapa', UI.view === 'programacao' && UI.pmode === 'mapa');
-  document.querySelectorAll('#pMode button').forEach(b => b.classList.toggle('on', b.dataset.m === UI.pmode));
+/* ---------- mapa ---------- */
+function drawProgMap(d, by, keys, pool){
+  const box = $('duMap').parentElement, k = UI.pduo, list = k ? (by[k] || []) : [];
+  const poolPts = UI.pmPool ? pool.filter(ptOf).slice(0, 600) : [];
+  const show = !UI.duNoMap && keys.length && (k ? true : Object.keys(by).length > 0 || poolPts.length > 0);
+  box.style.display = show ? '' : 'none'; box.classList.toggle('pick', !!UI.pmPick);
+  if(!show) return;
+  if(!window.L){ $('duMapMsg').textContent = 'Mapa indisponível sem internet.'; return; }
+  const M = pmEnsure('duMap'), tk = k ? [k] : keys.filter(x => by[x]?.length);
+  const sig = [d, k, UI.pmPick ? 1 : 0, ...tk.map(x => { const b = baseFor(x); return x + ':' + (b ? b.lat + ',' + b.lon : '') + ':' + (by[x] || []).map(r => r.os + (r.prog.ordem || 0) + gcState(r) + (isFlag(r) ? 'f' : '')).join('.'); }), '|', poolPts.map(r => r.os + (isRep(r) ? 'r' : '') + (isFlag(r) ? 'f' : '')).join('.')].join('~');
+  $('duLegend').innerHTML = poolPts.length ? `<span style="--c:#A1A1AA"><i style="border-radius:50%"></i>Fila · ${poolPts.length}</span>` + (poolPts.some(isRep) ? `<span style="--c:#2F6BFF"><i style="border-radius:50%"></i>↻ Reprogramar</span>` : '') + (poolPts.some(isFlag) ? `<span><i class="fl"></i>Sinalizada</span>` : '') : '';
+  if(M.sig === sig) return; M.sig = sig;
+  M.layer.clearLayers(); M.mk = {};
+  poolPts.forEach(r => { const p = ptOf(r), rep = isRep(r), fl = isFlag(r);
+    const mk = L.circleMarker([p.lat, p.lon], {radius: rep || fl ? 6.5 : 4.5, color:'#fff', weight:1.2, fillColor: rep ? '#2F6BFF' : fl ? '#FACC15' : '#A1A1AA', fillOpacity:.92});
+    mk.bindPopup(() => osPopup(r)); mk.addTo(M.layer); M.mk[r.os] = mk; });
+  let fit = [];
+  tk.forEach(x => { fit = fit.concat(drawTeam(M, x, by[x] || [], {labels: !!k})); });
+  drawBases(M, tk);
+  if(!fit.length) fit = poolPts.map(r => { const p = ptOf(r); return [p.lat, p.lon]; });
+  $('duMapMsg').textContent = fit.length ? '' : (k && list.length ? 'Nenhuma OS desta equipe tem endereço localizado. Importe os endereços no menu Localização.' : '');
+  pmFit(M, fit, 'du|' + (k || '*') + '|' + d + '|' + fit.length);
+}
+
+/* ---------- desenho da tela ---------- */
+function renderProg(){
+  ensureS(); POP.close();
+  AREA_MEMO = new Map();
   try {
-    if(UI.pmode === 'duplas') renderDuos();
-    if(UI.pmode === 'mapa') renderPMap();
-  } catch(err){ console.error(err); toast('Erro: ' + err.message); }
-};
-function setPMode(m){ UI.pmode = m; UI.pmPick = false; renderProg(); }
-$('pMode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if(b) setPMode(b.dataset.m); });
-// ao sair da Programação, tira as classes de modo
-const _setViewDuo = setView;
-setView = function(v, o){ if(v !== 'programacao') document.body.classList.remove('pm-duplas', 'pm-mapa'); return _setViewDuo(v, o); };
+    const d = UI.pdate, by = dayIdx(d); autoPda(by, d); DAY = {d, by};
+    const keys = teamKeys(by), all = Object.values(by).flat(), poolAll = poolRows();
+    if(UI.pduo === null) UI.pduo = keys.find(k => by[k]?.length) || '';
+    else if(UI.pduo && !keys.includes(UI.pduo)) UI.pduo = '';
+    if(!UI.ptab) UI.ptab = all.length || !poolAll.length ? 'equipes' : 'fila';
+    // topo
+    $('pDate').value = d;
+    document.querySelectorAll('.datenav .q[data-q]').forEach(b => b.classList.toggle('on', addDays(todayISO(), +b.dataset.q) === d));
+    const nT = Object.keys(by).filter(k => by[k].length), withPda = nT.filter(k => pdaOf(d, k)).length, nRep = poolAll.filter(isRep).length;
+    $('pSummary').innerHTML = `${DOW[new Date(d + 'T12:00').getDay()]}, ${fmtD(d)} · <b>${all.length}</b> OS em <b>${nT.length}</b> equipes · ${brlK(all.reduce((s, r) => s + (r.debTotal || 0), 0))}${nT.length ? ` · PDA em <b>${withPda}/${nT.length}</b>` : ''}`;
+    document.querySelectorAll('#pTabs button').forEach(b => b.classList.toggle('on', b.dataset.pt === UI.ptab));
+    $('pTabEq').textContent = nT.length || '';
+    $('pTabFila').innerHTML = `${poolAll.length || ''}${nRep ? ` <b class="rpm" title="${nRep} liberadas para reprogramar">↻${nRep}</b>` : ''}`;
+    $('duSide').style.display = UI.ptab === 'equipes' ? '' : 'none';
+    $('pFila').style.display = UI.ptab === 'fila' ? '' : 'none';
+    // esquerda
+    if(UI.ptab === 'fila') renderFila(d, poolAll); else renderTeams(d, by, keys, all);
+    // direita
+    if(!keys.length){ $('duHead').innerHTML = noTeamsHtml(); $('duList').innerHTML = ''; $('duMap').parentElement.style.display = 'none'; return; }
+    const k = UI.pduo;
+    if(k){ const list = by[k] || []; $('duHead').innerHTML = teamMain(k, d, list); $('duList').innerHTML = list.length ? teamTable(k, d, list) : ''; }
+    else { $('duHead').innerHTML = allMain(d, by, keys); $('duList').innerHTML = ''; }
+    drawProgMap(d, by, keys, poolAll);
+  } catch(err){ console.error(err); toast('Erro na Programação: ' + err.message); }
+  finally { AREA_MEMO = null; }
+}
 
 /* ---------- eventos ---------- */
-document.addEventListener('click', e => {
-  const pm = e.target.closest('[data-pm]'); if(pm){ e.preventDefault(); setPMode(pm.dataset.pm); return; }
-  // GeoCall
-  const gt = e.target.closest('[data-gcteam]'); if(gt){ e.stopPropagation(); gcToggleTeam(gt.dataset.gcteam, UI.pdate); return; }
-  const go = e.target.closest('[data-gcos]'); if(go){ e.stopPropagation(); gcToggleOS(go.dataset.gcos); return; }
-  const pg = e.target.closest('[data-pmgc]'); if(pg){ const os = pg.dataset.pmgc; Object.values(PM).forEach(M => M.map.closePopup()); gcToggleOS(os); return; }
-  const po = e.target.closest('[data-pmopen]'); if(po){ Object.values(PM).forEach(M => M.map.closePopup()); openDrawer(po.dataset.pmopen); return; }
-  // Duplas
-  if(e.target.closest('[data-pdapick],[data-ocopy]')) return;
-  const dc = e.target.closest('[data-duo]'); if(dc){ UI.pduo = dc.dataset.duo; renderDuos(); return; }
-  const da = e.target.closest('[data-duact]');
-  if(da){ const k = UI.pduo, d = UI.pdate, list = colRows(k, d), act = da.dataset.duact;
+const PSEC = document.querySelector('section.view[data-view="programacao"]');
+const goDay = d => { UI.pdate = d; UI.psel.clear(); renderProg(); renderShell(); };
+$('pDate').addEventListener('change', e => { if(e.target.value) goDay(e.target.value); });
+$('pdPrev').onclick = () => goDay(addDays(UI.pdate, -1));
+$('pdNext').onclick = () => goDay(addDays(UI.pdate, 1));
+document.querySelectorAll('.datenav .q[data-q]').forEach(b => b.onclick = () => goDay(addDays(todayISO(), +b.dataset.q)));
+$('pCopyAll').onclick = () => { const d = UI.pdate, by = dayIdx(d), ks = Object.keys(by); if(!ks.length){ toast('Nada programado neste dia'); return; } copy('Programação do dia', null, ks.map(k => progText(k, d, by[k])).join('\n\n')); };
+$('pExport').onclick = () => openProgExport();
+let pqT; $('poolQ').addEventListener('input', e => { clearTimeout(pqT); pqT = setTimeout(() => { UI.pq = e.target.value; UI.pshow = 150; renderProg(); }, 130); });
+
+PSEC.addEventListener('click', e => {
+  const t = e.target; if(t.closest('[data-ocopy]')) return;
+  let b;
+  if((b = t.closest('[data-pt]'))){ e.preventDefault(); UI.ptab = b.dataset.pt; renderProg(); return; }
+  // ----- fila
+  if((b = t.closest('[data-pc]'))){ UI.pchip = b.dataset.pc; UI.pshow = 150; renderProg(); return; }
+  if((b = t.closest('[data-gsel]'))){ const l = FILA.groups[b.dataset.gsel] || [], all = l.every(os => UI.psel.has(os)); l.forEach(os => all ? UI.psel.delete(os) : UI.psel.add(os)); renderProg(); return; }
+  if(t.closest('[data-more]')){ UI.pshow += 150; renderProg(); return; }
+  if((b = t.closest('#poolList .grp-h'))){ const g = b.dataset.g; UI.pcollapse.has(g) ? UI.pcollapse.delete(g) : UI.pcollapse.add(g); renderProg(); return; }
+  if((b = t.closest('[data-sug]'))){ const os = b.closest('.oc').dataset.os; assign([os], b.dataset.sug, UI.pdate); toast(`OS ${osD(os)} → ${alvoNome(b.dataset.sug)}`); UI.pduo = b.dataset.sug; renderAll(); return; }
+  if((b = t.closest('#poolList .oc'))){
+    if(t.matches('input[type=checkbox]') || e.ctrlKey || e.metaKey || e.shiftKey){ const os = b.dataset.os; UI.psel.has(os) ? UI.psel.delete(os) : UI.psel.add(os); updSel(); return; }
+    openDrawer(b.dataset.os, FILA.pool); return; }
+  if(t.closest('#poolAll')){ const all = FILA.pool.length && FILA.pool.every(os => UI.psel.has(os)); FILA.pool.forEach(os => all ? UI.psel.delete(os) : UI.psel.add(os)); updSel(); return; }
+  if(t.closest('#poolGo')){
+    const k = $('poolTo').value; if(!UI.psel.size) return; if(!k){ $('poolTo').focus(); toast('Escolha a equipe'); return; }
+    const n = UI.psel.size; assign([...UI.psel], k, UI.pdate); UI.psel.clear(); UI.pduo = k; renderAll(); toast(`${n} OS programadas para ${alvoNome(k)}`); return; }
+  if(t.closest('#pAuto')){
+    if(!alvos().length){ toast('Cadastre colaboradores primeiro'); return; }
+    const list = UI.psel.size ? [...UI.psel] : FILA.pool.slice(); if(!list.length){ toast('Nada para distribuir'); return; }
+    if(!confirm(`Programar ${list.length} OS para ${fmtD(UI.pdate)} usando a equipe sugerida de cada uma (mesma área, carga equilibrada, OS do mesmo setor/bairro juntas)?`)) return;
+    const n = programSuggested(list, UI.pdate); UI.psel.clear(); renderAll(); toast(`${n} OS distribuídas por área`); return; }
+  // ----- equipes
+  if((b = t.closest('[data-gcteam]'))){ e.stopPropagation(); gcToggleTeam(b.dataset.gcteam, UI.pdate); return; }
+  if((b = t.closest('[data-pop]'))){ e.stopPropagation(); if(POP.isOpen(b)){ POP.close(); return; } ({gc:popGc, pda:popPda, mv:popMove})[b.dataset.pop]?.(b, b.dataset.os); return; }
+  if((b = t.closest('[data-dupdaset]'))){ setTeamPda(UI.pduo, b.dataset.dupdaset); return; }
+  if((b = t.closest('[data-mv]'))){ moveRow(b.dataset.os, +b.dataset.mv); return; }
+  if((b = t.closest('[data-unprog]'))){ doUnprog([b.dataset.unprog]); return; }
+  if((b = t.closest('[data-duact]'))){
+    const k = UI.pduo, d = UI.pdate, list = k ? colRows(k, d) : [], act = b.dataset.duact;
     if(act === 'os') copy(`${list.length} OS de ${alvoNome(k)}`, null, list.map(r => osD(r.os)).join('\n'));
     if(act === 'txt') copy(`Programação de ${alvoNome(k)}`, null, progText(k, d, list));
     if(act === 'opt') doOptimize(k, d);
     if(act === 'undo') undoOrder();
     if(act === 'gmaps') gmapsRoute(list);
-    if(act === 'mapa'){ UI.pmFocus = k; setPMode('mapa'); }
-    if(act === 'board'){ setPMode('quadro'); setTimeout(() => document.querySelector(`#board .pcol[data-alvo="${k}"]`)?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}), 60); }
+    if(act === 'map'){ UI.duNoMap = !UI.duNoMap; renderProg(); }
     return; }
-  const tr = e.target.closest('#duList tr.row'); if(tr){ openDrawer(tr.dataset.os, colRows(UI.pduo, UI.pdate).map(r => r.os)); return; }
-  // Mapa
-  const eye = e.target.closest('[data-pmeye]'); if(eye){ e.stopPropagation(); const k = eye.dataset.pmeye; UI.pmHide.has(k) ? UI.pmHide.delete(k) : UI.pmHide.add(k); if(UI.pmFocus === k) UI.pmFocus = ''; renderPMap(); return; }
-  const pf = e.target.closest('[data-pmf]'); if(pf){ UI.pmFocus = UI.pmFocus === pf.dataset.pmf ? '' : pf.dataset.pmf; if(UI.pmFocus) UI.pmHide.delete(UI.pmFocus); renderPMap(); return; }
-  const ps = e.target.closest('[data-pmstop]'); if(ps){ const M = PM.pmMap, os = ps.dataset.pmstop, mk = M?.mk?.[os]; if(mk){ M.map.setView(mk.getLatLng(), Math.max(M.map.getZoom(), 15)); mk.openPopup(); } else openDrawer(os, colRows(UI.pmFocus, UI.pdate).map(r => r.os)); return; }
-  const pa = e.target.closest('[data-pmact]');
-  if(pa){ const k = UI.pmFocus, d = UI.pdate, act = pa.dataset.pmact;
-    if(act === 'opt') doOptimize(k, d);
-    if(act === 'undo') undoOrder();
-    if(act === 'gmaps') gmapsRoute(colRows(k, d));
-    if(act === 'duo'){ UI.pduo = k; setPMode('duplas'); }
-    if(act === 'base'){ UI.pmPick = !UI.pmPick; if(UI.pmPick) toast('Clique no mapa onde fica o ponto de partida'); renderPMap(); }
+  if((b = t.closest('[data-pmact]'))){
+    const act = b.dataset.pmact;
+    if(act === 'base'){ UI.pmPick = !UI.pmPick; if(UI.pmPick) toast('Clique no mapa onde fica o ponto de partida'); renderProg(); }
     if(act === 'nobase'){ delete S.pmBase; save(); renderProg(); toast('Ponto de partida removido'); }
     return; }
+  if((b = t.closest('[data-pmgc]'))){ Object.values(PM).forEach(M => M.map.closePopup()); gcToggleOS(b.dataset.pmgc); return; }
+  if((b = t.closest('[data-pmopen]'))){ Object.values(PM).forEach(M => M.map.closePopup()); openDrawer(b.dataset.pmopen); return; }
+  if((b = t.closest('[data-pmadd]'))){ const os = b.dataset.pmadd, k = UI.pduo; if(!k) return; Object.values(PM).forEach(M => M.map.closePopup()); assign([os], k, UI.pdate); renderAll(); toast(`OS ${osD(os)} → ${alvoNome(k)}`); return; }
+  if((b = t.closest('[data-duo]'))){ UI.pduo = b.dataset.duo; renderProg(); return; }
+  if((b = t.closest('#duList tr.row[data-os]'))){ openDrawer(b.dataset.os, colRows(UI.pduo, UI.pdate).map(r => r.os)); return; }
 });
-document.addEventListener('change', e => {
-  if(e.target.id === 'pmPool'){ UI.pmPool = e.target.checked; renderPMap(); return; }
-  const mv = e.target.closest('[data-pmmove]'); if(mv && mv.value){ const os = mv.dataset.pmmove; Object.values(PM).forEach(M => M.map.closePopup()); assign([os], mv.value, UI.pdate); toast(`OS ${osD(os)} → ${alvoNome(mv.value)}`); renderProg(); return; }
-  const dp = e.target.closest('[data-dupda]');
-  if(dp){ const k = dp.dataset.dupda, d = UI.pdate; let v = dp.value;
-    if(v === '__new'){ const nome = prompt('Nome do PDA / dono da conta (ex.: Gabriel):'); if(!nome){ renderDuos(); return; } const login = prompt('Login ou código da conta (opcional):') || ''; const p = addPda(nome, login, ''); if(!p){ renderDuos(); return; } v = p.id; }
-    (S.progPda ||= {})[d + '|' + k] = v; if(!v) delete S.progPda[d + '|' + k];
-    save(); renderProg(); toast(v ? `${alvoNome(k)}: PDA ${pdaName(v)}` : `${alvoNome(k)}: sem PDA`); }
+PSEC.addEventListener('change', e => {
+  const t = e.target;
+  if(t.id === 'pmPool'){ UI.pmPool = t.checked; renderProg(); return; }
+  if(t.id === 'poolUni'){ UI.puni = t.value; UI.pshow = 150; renderProg(); return; }
+  if(t.id === 'poolArea'){ UI.parea = t.value; UI.pshow = 150; renderProg(); return; }
+  if(t.id === 'poolGroup'){ UI.pgroup = t.value; UI.pcollapse.clear(); renderProg(); return; }
+  if(t.id === 'poolTo'){ if(t.value){ UI.pduo = t.value; renderProg(); } return; }
+  const mv = t.closest('[data-pmmove]'); if(mv && mv.value){ const os = mv.dataset.pmmove; Object.values(PM).forEach(M => M.map.closePopup()); assign([os], mv.value, UI.pdate); renderAll(); toast(`OS ${osD(os)} → ${alvoNome(mv.value)}`); }
 });
+/* situação no GeoCall escolhida na gaveta da OS (fora da tela de Programação) */
+document.addEventListener('click', e => { const gs = e.target.closest('[data-gcset]'); if(!gs) return; e.stopPropagation(); const os = gs.dataset.os, st = gs.dataset.gcset; gcSet(os, gcState(S.rows[os]) === st ? '' : st); }, true);
+$('poolCopy').onclick = () => { const l = UI.psel.size ? [...UI.psel] : FILA.pool; copyOsList(l, UI.psel.size ? 'marcadas' : 'da fila'); };
 </script>
 <script>
 /* =====================================================================
@@ -4756,53 +4824,6 @@ UI.ftab = 'abertas'; UI.fcat = ''; UI.fq = ''; UI.fteam = ''; UI.fsort = 'old'; 
 const flagWeek = () => UI.fweek === '__all' ? '' : UI.fweek && S.weeks[UI.fweek] ? UI.fweek : (UI.week || '');
 const lastWeekOf = r => { const ws = weeksSorted(); return (r.semanas || []).slice().sort((a, b) => ws.indexOf(a) - ws.indexOf(b)).pop() || ''; };
 function flagRows(done, wk){ const w = wk === undefined ? flagWeek() : wk; return rowsArr().filter(r => r.flag && !!r.flag.done === done && (!w || (r.semanas || []).includes(w))); }
-function renderFlags(){
-  const open = flagRows(false), done = flagRows(true), base = UI.ftab === 'abertas' ? open : done;
-  $('fNOpen').textContent = open.length || ''; $('fNDone').textContent = done.length || '';
-  document.querySelectorAll('#fTab button').forEach(b => b.classList.toggle('on', b.dataset.ft === UI.ftab));
-  const oldest = open.length ? Math.max(...open.map(r => flagAge(r.flag))) : 0, resolvedNow = open.filter(r => isRes(r._st) || r._st === 'cancelada').length;
-  $('fSummary').innerHTML = open.length ? `<b>${open.length}</b> abertas · mais antiga ${ageTxt(oldest)} · ${brlK(open.reduce((s, r) => s + (r.debTotal || 0), 0))} em débito${resolvedNow ? ` · <b style="color:#0E7A55">${resolvedNow} já resolvidas no sistema</b>` : ''}` : 'Nenhuma OS sinalizada em aberto';
-  const cnt = {}; base.forEach(r => cnt[r.flag.cat] = (cnt[r.flag.cat] || 0) + 1);
-  $('fCats').innerHTML = `<div class="fl-cat ${UI.fcat ? '' : 'on'}" data-fcat="" style="--c:var(--ink)"><span>Todas</span><b>${base.length}</b></div>` +
-    FLAG_CATS.map(c => `<div class="fl-cat ${UI.fcat === c.k ? 'on' : ''} ${cnt[c.k] ? '' : 'zero'}" data-fcat="${c.k}" style="--c:${c.c}"><span>${c.l}</span><b style="color:${cnt[c.k] ? c.c : 'inherit'}">${cnt[c.k] || 0}</b></div>`).join('');
-  const teams = [...new Set(base.filter(r => r.prog).map(r => r.prog.alvo))];
-  $('fTeam').innerHTML = `<option value="">Todas as equipes</option>` + teams.map(k => `<option value="${k}" ${UI.fteam === k ? 'selected' : ''}>${esc(alvoNome(k))}</option>`).join('') + `<option value="__none" ${UI.fteam === '__none' ? 'selected' : ''}>Sem programação</option>`;
-  $('fSort').value = UI.fsort;
-  { const ws = weeksSorted(), allOpen = flagRows(false, ''), nW = w => allOpen.filter(r => (r.semanas || []).includes(w)).length;
-    $('fWeek').innerHTML = `<option value="">Semana do painel${UI.week ? ' (' + esc(UI.week) + ' · ' + nW(UI.week) + ')' : ' (todas)'}</option>` +
-      ws.slice().reverse().map(w => `<option value="${esc(w)}" ${UI.fweek === w ? 'selected' : ''}>${esc(w)} · ${nW(w)} abertas</option>`).join('') +
-      `<option value="__all" ${UI.fweek === '__all' ? 'selected' : ''}>Todas as semanas · ${allOpen.length}</option>`; }
-  let L = base;
-  if(UI.fcat) L = L.filter(r => r.flag.cat === UI.fcat);
-  if(UI.fteam) L = L.filter(r => UI.fteam === '__none' ? !r.prog : r.prog?.alvo === UI.fteam);
-  if(UI.fq){ const q = norm(UI.fq); L = L.filter(r => matchQ(r, UI.fq) || norm(r.flag.txt).includes(q) || norm(flagCat(r.flag.cat).l).includes(q)); }
-  L = L.slice().sort(UI.fsort === 'deb' ? (a, b) => (b.debTotal || 0) - (a.debTotal || 0) : UI.fsort === 'new' ? (a, b) => (b.flag.at || 0) - (a.flag.at || 0) : (a, b) => (a.flag.at || 0) - (b.flag.at || 0));
-  UI.flist = L.map(r => r.os);
-  $('fList').innerHTML = L.length ? L.map(r => {
-    const c = flagCat(r.flag.cat), f = r.flag, age = flagAge(f), a = addrOf(r.os), lo = locOf(r);
-    const solved = !f.done && (isRes(r._st) || r._st === 'cancelada');
-    return `<div class="fl-card" style="--c:${c.c}" data-fos="${r.os}">
-      <div class="top">${flagChip(r)}${stPill(r)}${!flagWeek() && lastWeekOf(r) ? `<span class="fl-wk">${esc(lastWeekOf(r))}</span>` : ''}<span class="age ${!f.done && age >= 3 ? 'old' : ''}">${f.done ? 'concluída ' + fmtDT(f.doneAt) : 'sinalizada ' + ageTxt(age)}</span></div>
-      <div class="os">${osD(r.os)}<button class="copy" data-copy="${osD(r.os)}" title="Copiar OS">⧉</button><small>${esc(r.titular || '')}</small></div>
-      <div class="txt">${esc(f.txt)}</div>
-      <div class="meta"><span>${a?.end ? esc(addrShort(a)) : esc(titleCase(r.municipio))}</span>${lo?.unidade ? `<span><span class="ub">${esc(uniAbbr(lo.unidade))}</span>${lo.setor ? ' Setor ' + esc(lo.setor) : ''}</span>` : ''}<span><b>${brl(r.debTotal)}</b></span>${r.prog ? `<span>Equipe <b>${esc(alvoNome(r.prog.alvo))}</b> · ${fmtDs(r.prog.data)}</span>` : '<span>sem programação</span>'}</div>
-      ${solved ? `<div class="resolved">✓ No sistema esta OS já está como "${ST[r._st].l}" — pode concluir a sinalização.</div>` : ''}
-      <div class="acts">${f.done ? `<button class="btn sm ghost" data-fopen="${r.os}">Abrir OS</button><button class="btn sm ghost" data-freopen="${r.os}">Reabrir</button><button class="btn sm soft" data-fremove="${r.os}">Remover</button>`
-        : `<button class="btn sm ghost" data-fopen="${r.os}">Abrir OS</button><button class="btn sm ghost" data-flag="${r.os}">Editar motivo</button><button class="btn sm dark" data-fdone="${r.os}">✓ Concluir</button>`}</div>
-    </div>`; }).join('')
-    : `<div class="fl-empty">${base.length ? 'Nenhuma OS com esses filtros.' : UI.ftab === 'abertas' ? `<h3 style="margin:0 0 6px;font-weight:500;color:var(--ink)">Nada sinalizado</h3>Para sinalizar, abra uma OS e clique em <b>Sinalizar problema</b>, ou use a bandeirinha na lista de Ordens.` : 'Nenhuma sinalização concluída ainda.'}</div>`;
-}
-$('fTab').addEventListener('click', e => { const b = e.target.closest('[data-ft]'); if(b){ UI.ftab = b.dataset.ft; UI.fcat = ''; renderFlags(); } });
-$('fCats').addEventListener('click', e => { const b = e.target.closest('[data-fcat]'); if(b){ UI.fcat = UI.fcat === b.dataset.fcat ? '' : b.dataset.fcat; renderFlags(); } });
-$('fQ').addEventListener('input', e => { UI.fq = e.target.value; renderFlags(); });
-$('fTeam').addEventListener('change', e => { UI.fteam = e.target.value; renderFlags(); });
-$('fWeek').addEventListener('change', e => { UI.fweek = e.target.value; UI.fcat = ''; renderFlags(); renderShell(); });
-$('fSort').addEventListener('change', e => { UI.fsort = e.target.value; renderFlags(); });
-$('fList').addEventListener('click', e => {
-  if(e.target.closest('button')) return;
-  const c = e.target.closest('[data-fos]'); if(c) openDrawer(c.dataset.fos, UI.flist);
-});
-$('fExport').onclick = () => exportFlags();
 $('bulkFlag').onclick = () => { if(UI.sel.size) openFlagModal([...UI.sel]); };
 
 /* ações globais (lista de Ordens, painel da OS, cards) */
@@ -4817,12 +4838,6 @@ document.addEventListener('click', e => {
   else if(d.fopen) openDrawer(d.fopen, UI.flist || [d.fopen]);
   else if(d.fgo){ closeDrawer(); setView('sinalizadas'); }
 }, true);
-
-/* contador no menu + render */
-const _rShellFlag = renderShell;
-renderShell = function(){ _rShellFlag(); const n = flagRows(false).length; $('navFlag').textContent = n || ''; $('navFlag').title = flagWeek() ? 'Sinalizadas abertas — ' + flagWeek() : 'Sinalizadas abertas — todas as semanas'; };
-const _rAllFlag = renderAll;
-renderAll = function(){ _rAllFlag(); if(UI.view === 'sinalizadas') renderFlags(); };
 
 /* exportação das sinalizadas */
 function exportFlags(){
@@ -4905,7 +4920,7 @@ $('rankSort').addEventListener('click', e => { const b = e.target.closest('[data
 $('rankList').addEventListener('click', e => {
   if(e.target.id === 'rankMore'){ UI.rankAll = !UI.rankAll; renderRanking(); return; }
   const row = e.target.closest('[data-rk-team]'); if(!row) return;
-  UI.pduo = row.dataset.rkTeam; UI.pmode = 'duplas'; setView('programacao');
+  UI.pduo = row.dataset.rkTeam; UI.ptab = 'equipes'; setView('programacao');
 });
 const _rOvRank = renderOverview;
 renderOverview = function(){ _rOvRank(); try { renderRanking(); } catch(err){ console.error(err); } };
@@ -5924,7 +5939,7 @@ function openRepModal(oses){
   const one = oses.length === 1, r = S.rows[oses[0]], cur = one && isRep(r) ? r.reprog : null;
   const fl = oses.filter(os => typeof isFlag === 'function' && isFlag(S.rows[os])).length;
   openModal(`<h3>↻ Reprogramar ${one ? 'OS ' + osD(oses[0]) : oses.length + ' OS'}</h3>
-    <div class="msub">${one ? esc(r.titular || '') + ' · ' + ST[r._st].l + (r._mt ? ' · ' + esc(r._mt) : '') + (r.prog ? ` · última programação ${fmtDs(r.prog.data)} (${esc(alvoNome(r.prog.alvo))})` : '') + '<br>' : ''}A OS vai para o menu <b>Reprogramar</b> e para o filtro <b>“Liberadas p/ rua”</b> da Programação. Sai de lá sozinha quando for programada de novo.</div>
+    <div class="msub">${one ? esc(r.titular || '') + ' · ' + ST[r._st].l + (r._mt ? ' · ' + esc(r._mt) : '') + (r.prog ? ` · última programação ${fmtDs(r.prog.data)} (${esc(alvoNome(r.prog.alvo))})` : '') + '<br>' : ''}A OS vai para <b>Sinalizadas › Reprogramar</b> e aparece no topo da fila <b>A programar</b> da Programação. Sai de lá sozinha quando for programada de novo.</div>
     <div class="sec-t" style="margin-top:14px">Observação para a equipe (opcional)</div>
     <textarea id="rpNota" class="fl-txt" style="min-height:70px" placeholder="Ex.: cliente vai estar em casa à tarde; portão liberado; tentar com a vizinha do 12…">${esc(cur?.nota || '')}</textarea>
     ${fl ? `<label class="pm-opt" style="margin-top:6px"><input type="checkbox" id="rpFlag" checked> Concluir a sinalização (${fl} ${fl === 1 ? 'OS sinalizada' : 'OS sinalizadas'})</label>` : ''}
@@ -5942,54 +5957,6 @@ assign = function(oses, key, date, beforeOs){
   if(ch) save();
 };
 
-// OS liberadas entram na fila da Programação mesmo que o status oficial não seja pendente
-const _poolRowsRep = poolRows;
-poolRows = function(){ const L = _poolRowsRep(), ids = new Set(L.map(r => r.os)); return L.concat(scopeRows().filter(r => isRep(r) && !ids.has(r.os) && !(r.prog && r.prog.data === UI.pdate))); };
-
-/* ---------- menu Reprogramar ---------- */
-TITLES.reprogramar = ['OS liberadas para ir à rua de novo', 'Reprogramar'];
-UI.rtab = 'abertas'; UI.rq = ''; UI.rsort = 'old';
-function repRows(done){ return rowsArr().filter(r => r.reprog && !!r.reprog.done === done); }
-function renderRep(){
-  const open = repRows(false), done = repRows(true), base = UI.rtab === 'abertas' ? open : done;
-  $('rNOpen').textContent = open.length || ''; $('rNDone').textContent = done.length || '';
-  document.querySelectorAll('#rTab button').forEach(b => b.classList.toggle('on', b.dataset.rt === UI.rtab));
-  const resolved = open.filter(r => isRes(r._st) || r._st === 'cancelada').length;
-  $('rSummary').innerHTML = open.length ? `<b>${open.length}</b> para ir à rua · ${brlK(open.reduce((t, r) => t + (r.debTotal || 0), 0))}${resolved ? ` · <b style="color:#0E7A55">${resolved} já resolvidas no sistema</b>` : ''}` : 'Nenhuma OS esperando reprogramação';
-  $('rSort').value = UI.rsort;
-  let L = base;
-  if(UI.rq){ const q = norm(UI.rq); L = L.filter(r => matchQ(r, UI.rq) || norm(r.reprog.nota || '').includes(q)); }
-  L = L.slice().sort(UI.rsort === 'deb' ? (a, b) => (b.debTotal || 0) - (a.debTotal || 0) : UI.rsort === 'new' ? (a, b) => b.reprog.at - a.reprog.at : (a, b) => a.reprog.at - b.reprog.at);
-  UI.rlist = L.map(r => r.os);
-  const as = alvos();
-  $('rList').innerHTML = L.length ? L.map(r => {
-    const rp = r.reprog, a = addrOf(r.os), age = Math.floor((Date.now() - rp.at) / 86400000), solved = !rp.done && (isRes(r._st) || r._st === 'cancelada');
-    return `<div class="fl-card rp-card" data-ros="${r.os}" style="--c:var(--blue)">
-      <div class="top"><span class="flg" style="--c:var(--blue)">↻ ${rp.done ? 'Reprogramada' : 'Liberada p/ rua'}</span>${stPill(r)}${typeof isFlag === 'function' && isFlag(r) ? flagChip(r) : ''}<span class="age ${!rp.done && age >= 2 ? 'old' : ''}">${rp.done ? `para ${fmtDs(rp.para?.data)} · ${esc(alvoNome(rp.para?.alvo))}` : 'liberada ' + (age === 0 ? 'hoje' : age === 1 ? 'há 1 dia' : `há ${age} dias`)}</span></div>
-      <div class="os"><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span><button class="copy" data-copy="${osD(r.os)}" title="Copiar OS">⧉</button><small>${esc(r.titular || '')}</small></div>
-      ${rp.nota ? `<div class="txt">${esc(rp.nota)}</div>` : ''}
-      <div class="meta"><span>${a?.end ? esc(addrShort(a)) : esc(titleCase(r.municipio))}</span><span><b>${brl(r.debTotal)}</b></span>${r._mt ? `<span>Último resultado: <b>${esc(r._mt)}</b></span>` : ''}${rp.de ? `<span>Antes: ${fmtDs(rp.de.data)} · ${esc(alvoNome(rp.de.alvo))}</span>` : ''}</div>
-      ${solved ? `<div class="resolved">✓ No sistema já está como "${ST[r._st].l}" — talvez não precise ir à rua.</div>` : ''}
-      <div class="acts">${rp.done ? `<button class="btn sm ghost" data-ropen="${r.os}">Abrir OS</button>`
-        : `<select class="rp-sel" data-rpteam="${r.os}"><option value="">Programar para…</option>${as.map(x => `<option value="${x.key}">${esc(x.nome)}</option>`).join('')}</select><input type="date" class="rp-date" data-rpdate="${r.os}" value="${UI.pdate && UI.pdate >= todayISO() ? UI.pdate : todayISO()}"><button class="btn sm dark" data-rpgo="${r.os}">Programar</button><button class="btn sm ghost" data-ropen="${r.os}">Abrir</button><button class="btn sm soft" data-rpout="${r.os}" title="Tirar da lista">✕</button>`}</div>
-    </div>`; }).join('')
-    : `<div class="fl-empty">${base.length ? 'Nenhuma OS com esse filtro.' : UI.rtab === 'abertas' ? '<h3 style="margin:0 0 6px;font-weight:500;color:var(--ink)">Nada para reprogramar</h3>Abra uma OS e clique em <b>↻ Reprogramar</b> quando ela puder ir à rua de novo.' : 'Nenhuma OS reprogramada ainda.'}</div>`;
-}
-$('rTab').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if(b){ UI.rtab = b.dataset.rt; renderRep(); } });
-$('rQ').addEventListener('input', e => { UI.rq = e.target.value; renderRep(); });
-$('rSort').addEventListener('change', e => { UI.rsort = e.target.value; renderRep(); });
-$('rCopy').onclick = () => { const L = UI.rlist || []; if(!L.length) return toast('Nenhuma OS na lista'); copy(`${L.length} OS`, null, L.map(osD).join('\n')); };
-$('rGoProg').onclick = () => { UI.pmode = 'quadro'; UI.pchip = 'liber'; setView('programacao'); };
-$('rList').addEventListener('click', e => {
-  const g = e.target.closest('[data-rpgo]');
-  if(g){ const os = g.dataset.rpgo, k = $('rList').querySelector(`[data-rpteam="${os}"]`).value, d = $('rList').querySelector(`[data-rpdate="${os}"]`).value || todayISO();
-    if(!k){ toast('Escolha a equipe'); $('rList').querySelector(`[data-rpteam="${os}"]`).focus(); return; }
-    assign([os], k, d); renderAll(); toast(`OS ${osD(os)} reprogramada para ${fmtD(d)} · ${alvoNome(k)}`); return; }
-  const o = e.target.closest('[data-rpout]'); if(o){ const r = S.rows[o.dataset.rpout]; delete r.reprog; hist(r, 'Tirada da lista de reprogramar'); save(); renderAll(); return; }
-  const op = e.target.closest('[data-ropen]'); if(op){ openDrawer(op.dataset.ropen, UI.rlist); return; }
-  if(e.target.closest('button,select,input')) return;
-  const c = e.target.closest('[data-ros]'); if(c) openDrawer(c.dataset.ros, UI.rlist);
-});
 $('bulkRep').onclick = () => { if(UI.sel.size) openRepModal([...UI.sel]); };
 
 /* ---------- painel da OS: número em destaque, nº antigo, botões ---------- */
@@ -6013,11 +5980,94 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-rep]'); if(b){ e.stopPropagation(); openRepModal(b.dataset.rep); }
 }, true);
 
-/* ---------- integração ---------- */
-const _rShellRep = renderShell;
-renderShell = function(){ _rShellRep(); const n = rowsArr().filter(isRep).length; $('navRep').textContent = n || ''; };
-const _rAllRep = renderAll;
-renderAll = function(){ _rAllRep(); if(UI.view === 'reprogramar') renderRep(); };
+</script>
+<script>
+/* =====================================================================
+   SINALIZADAS + REPROGRAMAR — uma lista só
+   • sinalizada: OS com problema (r.flag)   • reprogramar: OS liberada p/ ir à rua de novo (r.reprog)
+   • as liberadas também aparecem direto no topo de "A programar" (Programação)
+   ===================================================================== */
+TITLES.sinalizadas = ['OS com problema e OS para reprogramar', 'Sinalizadas'];
+UI.ftab = 'abertas'; UI.fcat = ''; UI.fq = ''; UI.fsort = 'old'; UI.fweek = '';
+const repRows = done => rowsArr().filter(r => r.reprog && !!r.reprog.done === done);
+const pendAt = r => Math.min(isFlag(r) ? (r.flag.at || Date.now()) : Infinity, isRep(r) ? (r.reprog.at || Date.now()) : Infinity);
+function pendSets(){
+  const w = flagWeek(), open = [], done = [];
+  for(const r of rowsArr()){
+    if(!r.flag && !r.reprog) continue;
+    if(w && !(r.semanas || []).includes(w)) continue;
+    if(isFlag(r) || isRep(r)) open.push(r); else if(r.flag?.done || r.reprog?.done) done.push(r);
+  }
+  return {open, done};
+}
+const dayAge = at => Math.max(0, Math.floor((Date.now() - at) / 86400000));
+function pendRow(r){
+  const f = r.flag, p = r.reprog, fo = isFlag(r), ro = isRep(r), open = fo || ro;
+  const c = fo ? flagCat(f.cat).c : ro ? 'var(--blue)' : '#A1A1AA', a = addrOf(r.os), lo = locOf(r);
+  const solved = open && (isRes(r._st) || r._st === 'cancelada'), age = open ? dayAge(pendAt(r)) : 0;
+  const chips = [f ? flagChip(r) : '', ro ? `<span class="flg" style="--c:var(--blue)">↻ Para reprogramar</span>` : p ? `<span class="flg done" style="--c:var(--blue)">↻ Reprogramada${p.para ? ' → ' + fmtDs(p.para.data) + ' · ' + esc(alvoNome(p.para.alvo)) : ''}</span>` : '', stPill(r)].filter(Boolean).join('');
+  const txt = [fo || (f && f.done) ? f.txt : '', ro && p.nota ? '↻ ' + p.nota : ''].filter(Boolean).join('\n');
+  const when = open ? `${fo ? 'sinalizada' : 'liberada'} ${ageTxt(age)}` : (f?.done ? 'concluída ' + fmtDT(f.doneAt) : '');
+  const acts = open
+    ? `${fo ? `<button class="btn sm dark" data-fdone="${r.os}">✓ Concluir</button>` : ''}${ro ? `<button class="btn sm blue" data-pgo="${r.os}">Programar →</button>` : `<button class="btn sm ghost" data-rep="${r.os}">↻ Reprogramar</button>`}${fo ? `<button class="btn sm ghost" data-flag="${r.os}">Editar motivo</button>` : ''}${ro ? `<button class="btn sm soft" data-rpout="${r.os}" title="Tirar da lista de reprogramar">✕</button>` : ''}`
+    : `${f?.done ? `<button class="btn sm ghost" data-freopen="${r.os}">Reabrir</button><button class="btn sm soft" data-fremove="${r.os}">Remover</button>` : ''}`;
+  return `<div class="pd-row ${open ? '' : 'done'}" style="--c:${c}" data-fos="${r.os}">
+    <div class="pd-os"><b class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</b><button class="copy" data-copy="${osD(r.os)}" title="Copiar OS">⧉</button><span class="pd-tit">${esc(r.titular || '')}</span></div>
+    <div class="pd-chips">${chips}<span class="age ${open && age >= 3 ? 'old' : ''}">${when}</span></div>
+    ${txt ? `<div class="pd-txt">${esc(txt)}</div>` : ''}
+    <div class="pd-meta"><span>${a?.end ? esc(addrShort(a)) : esc(titleCase(r.municipio))}</span>${lo?.unidade ? `<span><span class="ub">${esc(uniAbbr(lo.unidade))}</span>${lo.setor ? ' Setor ' + esc(lo.setor) : ''}</span>` : ''}<span><b>${brl(r.debTotal)}</b></span>${r.prog ? `<span>Equipe <b>${esc(alvoNome(r.prog.alvo))}</b> · ${fmtDs(r.prog.data)}</span>` : '<span>sem programação</span>'}${ro && p.de ? `<span>Antes: ${fmtDs(p.de.data)} · ${esc(alvoNome(p.de.alvo))}</span>` : ''}${r._mt ? `<span>Último resultado: <b>${esc(r._mt)}</b></span>` : ''}</div>
+    ${solved ? `<div class="resolved">✓ No sistema esta OS já está como “${ST[r._st].l}” — talvez não precise mais ir à rua.</div>` : ''}
+    <div class="pd-acts">${acts}<button class="btn sm ghost" data-fopen="${r.os}">Abrir</button></div></div>`;
+}
+function renderPend(){
+  const {open, done} = pendSets(), nF = open.filter(isFlag).length, nR = open.filter(isRep).length;
+  $('fNAll').textContent = open.length || ''; $('fNFlag').textContent = nF || ''; $('fNRep').textContent = nR || ''; $('fNDone').textContent = done.length || '';
+  document.querySelectorAll('#fTab button').forEach(b => b.classList.toggle('on', b.dataset.ft === UI.ftab));
+  const base = UI.ftab === 'feitas' ? done : UI.ftab === 'sinal' ? open.filter(isFlag) : UI.ftab === 'rep' ? open.filter(isRep) : open;
+  const oldest = open.length ? Math.max(...open.map(r => dayAge(pendAt(r)))) : 0, resolvedNow = open.filter(r => isRes(r._st) || r._st === 'cancelada').length;
+  $('fSummary').innerHTML = open.length ? `<b>${nF}</b> sinalizadas · <b>${nR}</b> para reprogramar · mais antiga ${ageTxt(oldest)} · ${brlK(open.reduce((s, r) => s + (r.debTotal || 0), 0))} em débito${resolvedNow ? ` · <b style="color:#0E7A55">${resolvedNow} já resolvidas no sistema</b>` : ''}` : 'Nada pendente';
+  const cnt = {}; base.forEach(r => { if(r.flag) cnt[r.flag.cat] = (cnt[r.flag.cat] || 0) + 1; });
+  $('fCat').innerHTML = `<option value="">Todos os motivos</option>` + FLAG_CATS.filter(c => cnt[c.k] || UI.fcat === c.k).map(c => `<option value="${c.k}" ${UI.fcat === c.k ? 'selected' : ''}>${esc(c.l)} · ${cnt[c.k] || 0}</option>`).join('');
+  $('fSort').value = UI.fsort;
+  { const ws = weeksSorted(), nW = w => rowsArr().filter(r => (isFlag(r) || isRep(r)) && (r.semanas || []).includes(w)).length, nAll = rowsArr().filter(r => isFlag(r) || isRep(r)).length;
+    $('fWeek').innerHTML = `<option value="">Semana do painel${UI.week ? ' (' + esc(UI.week) + ' · ' + nW(UI.week) + ')' : ' (todas)'}</option>` + ws.slice().reverse().map(w => `<option value="${esc(w)}" ${UI.fweek === w ? 'selected' : ''}>${esc(w)} · ${nW(w)} abertas</option>`).join('') + `<option value="__all" ${UI.fweek === '__all' ? 'selected' : ''}>Todas as semanas · ${nAll}</option>`; }
+  let L = base;
+  if(UI.fcat) L = L.filter(r => r.flag?.cat === UI.fcat);
+  if(UI.fq){ const q = norm(UI.fq); L = L.filter(r => matchQ(r, UI.fq) || (r.flag && (norm(r.flag.txt).includes(q) || norm(flagCat(r.flag.cat).l).includes(q))) || norm(r.reprog?.nota || '').includes(q)); }
+  const key = r => UI.ftab === 'feitas' ? (r.flag?.doneAt || r.reprog?.doneAt || 0) : pendAt(r);
+  L = L.slice().sort(UI.fsort === 'deb' ? (a, b) => (b.debTotal || 0) - (a.debTotal || 0) : UI.fsort === 'new' ? (a, b) => key(b) - key(a) : (a, b) => key(a) - key(b));
+  UI.flist = L.map(r => r.os);
+  $('fCopy').style.display = L.length ? '' : 'none';
+  $('fGoProg').style.display = nR ? '' : 'none'; $('fGoProg').textContent = `↻ Programar ${nR} liberada${nR > 1 ? 's' : ''}`;
+  $('fList').innerHTML = L.length ? L.slice(0, 300).map(pendRow).join('') + (L.length > 300 ? `<div class="fl-empty">Mostrando 300 de ${L.length} — use os filtros para refinar.</div>` : '')
+    : `<div class="fl-empty">${base.length ? 'Nenhuma OS com esses filtros.' : UI.ftab === 'feitas' ? 'Nada concluído ainda.' : `<h3 style="margin:0 0 6px;font-weight:500;color:var(--ink)">Nada pendente</h3>Para sinalizar um problema, abra a OS e clique em <b>Sinalizar problema</b> (ou use a bandeirinha em Ordens). Para liberar uma OS para ir à rua de novo, use <b>↻ Reprogramar</b>.`}</div>`;
+}
+function goProgramar(oses){
+  oses = oses.filter(os => S.rows[os]);
+  UI.ptab = 'fila'; UI.pchip = oses.length === 1 ? 'todas' : 'liber'; UI.pq = ''; UI.puni = ''; UI.parea = ''; UI.pshow = 150; $('poolQ').value = '';
+  const t = todayISO(); if(!UI.pdate || UI.pdate < t) UI.pdate = t;
+  UI.psel = new Set(oses.length === 1 ? oses : []);
+  setView('programacao');
+}
+$('fTab').addEventListener('click', e => { const b = e.target.closest('[data-ft]'); if(b){ UI.ftab = b.dataset.ft; UI.fcat = ''; renderPend(); } });
+$('fQ').addEventListener('input', e => { UI.fq = e.target.value; renderPend(); });
+$('fCat').addEventListener('change', e => { UI.fcat = e.target.value; renderPend(); });
+$('fWeek').addEventListener('change', e => { UI.fweek = e.target.value; UI.fcat = ''; renderPend(); renderShell(); });
+$('fSort').addEventListener('change', e => { UI.fsort = e.target.value; renderPend(); });
+$('fCopy').onclick = () => { const L = UI.flist || []; if(!L.length) return toast('Nenhuma OS na lista'); copy(`${L.length} OS`, null, L.map(osD).join('\n')); };
+$('fGoProg').onclick = () => goProgramar(repRows(false).map(r => r.os));
+$('fExport').onclick = () => exportFlags();
+$('fList').addEventListener('click', e => {
+  let b = e.target.closest('[data-pgo]'); if(b){ goProgramar([b.dataset.pgo]); return; }
+  b = e.target.closest('[data-rpout]'); if(b){ const r = S.rows[b.dataset.rpout]; delete r.reprog; hist(r, 'Tirada da lista de reprogramar'); save(); renderAll(); toast(`OS ${osD(r.os)} saiu da lista de reprogramar`); return; }
+  if(e.target.closest('button,select,input,a')) return;
+  const c = e.target.closest('[data-fos]'); if(c) openDrawer(c.dataset.fos, UI.flist);
+});
+/* contadores no menu e redesenho */
+const _rShellPend = renderShell;
+renderShell = function(){ _rShellPend(); const n = pendSets().open.length; $('navFlag').textContent = n || ''; $('navFlag').title = (flagWeek() ? 'Pendentes — ' + flagWeek() : 'Pendentes — todas as semanas') + ' (sinalizadas + para reprogramar)'; };
+const _rAllPend = renderAll;
+renderAll = function(){ _rAllPend(); if(UI.view === 'sinalizadas') renderPend(); };
 </script>
 <script>
 /* =====================================================================
@@ -6265,55 +6315,6 @@ function sheetResumo(B, list, sub){
   const ws = weeksSorted(); UI.week = ws.length ? ws[ws.length-1] : '';
   renderAll();
   if(typeof cloudBoot === 'function') cloudBoot();
-})();
-</script>
-<script>
-/* v19.2 · situação da OS no GeoCall (programada / não lista / fechada) e PDA da dupla */
-(function(){
-  const pop = document.createElement('div'); pop.className = 'popover gcpop'; pop.id = 'gcPop'; document.body.appendChild(pop);
-  let cur = null; const close = () => { pop.classList.remove('show'); cur = null; };
-  function gcSet(os, st){
-    const r = S.rows[os]; if(!r?.prog) return; const k = r.prog.alvo, d = r.prog.data;
-    if(st === 'ok' && !pdaOfOS(r)){ toast('Defina o PDA da dupla antes de marcar como programada'); return; }
-    gcSync(k, d); delete S.sent[d+'|'+k];
-    delete r.prog.gc; delete r.prog.gcs;
-    if(st === 'ok'){ r.prog.gc = Date.now(); hist(r, `Programada no GeoCall (${alvoNome(k)})`); }
-    else if(st){ r.prog.gcs = st; hist(r, st === 'nl' ? 'Não lista no GeoCall' : 'OS fechada no GeoCall'); }
-    else hist(r, 'Situação no GeoCall limpa');
-    gcSync(k, d); save(); renderProg(); if(DR === os) renderDrawer();
-    toast(st === 'ok' ? `✓ OS ${osD(os)} programada` : st === 'nl' ? `OS ${osD(os)}: não lista` : st === 'fe' ? `OS ${osD(os)}: fechada` : `OS ${osD(os)}: situação limpa`);
-  }
-  window.gcSet = gcSet;
-  function setTeamPda(k, v){
-    const d = UI.pdate; if(!k) return;
-    if(v === '__new'){ const nome = prompt('Nome do PDA / dono da conta (ex.: Gabriel):'); if(!nome) return; const login = prompt('Login ou código da conta (opcional):') || ''; const p = addPda(nome, login, ''); if(!p) return; v = p.id; }
-    else if(v === pdaOf(d, k)) v = '';
-    (S.progPda ||= {})[d + '|' + k] = v; if(!v) delete S.progPda[d + '|' + k];
-    colRows(k, d).forEach(r => hist(r, v ? `PDA da programação: ${pdaName(v)}` : 'PDA removido da programação'));
-    save(); renderProg(); toast(v ? `${alvoNome(k)}: PDA ${pdaName(v)}` : `${alvoNome(k)}: sem PDA`);
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-gcopen]');
-    if(b){
-      e.preventDefault(); e.stopPropagation();
-      const os = b.dataset.gcopen, r = S.rows[os]; if(!r?.prog) return;
-      if(cur === os && pop.classList.contains('show')){ close(); return; }
-      cur = os; const s = gcState(r);
-      pop.innerHTML = `<div class="pp-h">OS ${osD(os)} · o que houve?</div>` + ['ok','nl','fe'].map(x => `<button type="button" data-gv="${x}" class="gcopt ${x} ${s === x ? 'on' : ''}"><i>${GCS[x].i}</i>${GCS[x].l}</button>`).join('') + (s ? `<button type="button" data-gv="" class="gcopt clr">Limpar situação</button>` : '');
-      const rc = b.getBoundingClientRect(); pop.style.position = 'fixed'; pop.classList.add('show');
-      const w = pop.offsetWidth, h = pop.offsetHeight;
-      pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + 'px';
-      pop.style.top = Math.max(8, Math.min(rc.bottom + h + 8 > innerHeight ? rc.top - h - 6 : rc.bottom + 6, innerHeight - h - 8)) + 'px';
-      return;
-    }
-    const o = e.target.closest('#gcPop [data-gv]'); if(o){ e.stopPropagation(); const os = cur; close(); gcSet(os, o.dataset.gv); return; }
-    const gs = e.target.closest('[data-gcset]'); if(gs){ e.stopPropagation(); const os = gs.dataset.os, st = gs.dataset.gcset; gcSet(os, gcState(S.rows[os]) === st ? '' : st); return; }
-    const dp = e.target.closest('[data-dupdaset]'); if(dp){ e.stopPropagation(); setTeamPda(UI.pduo, dp.dataset.dupdaset); return; }
-    const mp = e.target.closest('[data-duact="map"]'); if(mp){ e.stopPropagation(); UI.duNoMap = !UI.duNoMap; renderDuos(); return; }
-    if(!e.target.closest('#gcPop')) close();
-  }, true);
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('show')){ close(); e.stopPropagation(); } }, true);
-  addEventListener('scroll', e => { if(!pop.contains(e.target)) close(); }, true); (() => { let W = innerWidth; addEventListener('resize', () => { if(innerWidth !== W){ W = innerWidth; close(); } }); })();
 })();
 </script>
 </body>
