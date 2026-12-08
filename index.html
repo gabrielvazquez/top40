@@ -1053,6 +1053,10 @@ mark.empty{font-style:italic;font-weight:400}
 .du-tbl td.rowact button{border:none;background:var(--soft);border-radius:8px;padding:4px 8px;margin-left:3px;color:var(--ink2);font-size:12px;cursor:pointer}
 .du-tbl td.rowact button:hover{background:var(--ink);color:#fff}
 .du-map.pick #duMap{cursor:crosshair}
+.pg2 .du-map{height:clamp(400px,58vh,720px)}
+.pg2 .du-map.big{height:calc(100vh - 90px);min-height:560px}
+.pg2 .du-main{padding:14px}
+.pg2 .du-map.big~.du-tblw{margin-top:8px}
 .du-acts .pm-opt{padding:0 6px}
 @media (max-width:1000px){.pg2{grid-template-columns:minmax(0,1fr)}.pg2-side{position:static;max-height:none}.pg2-eq{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px}.pg2-eq .du-card{min-width:250px;flex:0 0 auto}.pg2-eq .du-empty{min-width:200px}.pg2-fila .pool-list{max-height:55vh}}
 /* sinalizadas + reprogramar */
@@ -4571,7 +4575,7 @@ function teamMain(k, d, list){
     <div class="du-acts">
       <button class="btn sm dark" data-duact="os">⧉ Copiar OS</button><button class="btn sm ghost" data-duact="txt">Copiar texto</button>
       <button class="btn sm ghost" data-duact="opt" title="Reordena as paradas para a menor distância (linha reta)">↯ Otimizar ordem</button>${undo ? `<button class="btn sm soft" data-duact="undo">Desfazer ordem</button>` : ''}
-      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
       <label class="pm-opt" title="Mostra no mapa as OS ainda não programadas (cinza), as liberadas para reprogramar (azul) e as sinalizadas (amarelo)"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label>
     </div>`;
 }
@@ -4596,7 +4600,7 @@ function allMain(d, by, keys){
   const g = gcStat(rows), kmTot = withOs.reduce((s, k) => s + routeOf(by[k], k).km, 0), noC = rows.filter(r => !ptOf(r)).length, deb = rows.reduce((s, r) => s + (r.debTotal || 0), 0);
   const head = `<div class="du-h"><div><h2>Todas as equipes</h2><div class="who">${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)} · ${withOs.length} equipes</div></div></div>
     <div class="du-kpis"><div><span>OS</span><b>${rows.length}</b></div><div><span>Débito</span><b>${brlK(deb)}</b></div><div><span>Rota total</span><b>${kmFmt(kmTot)}</b></div>${gcKpi(g)}<div><span>Sem endereço</span><b style="${noC ? 'color:#A26300' : ''}">${noC}</b></div></div>
-    <div class="du-acts"><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+    <div class="du-acts"><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
       ${S.pmBase?.lat != null ? `<span class="sub2">⌂ Ponto padrão (equipes sem ponto próprio)</span><button class="btn sm soft" data-pmact="base">${UI.pmPick ? 'Clique no mapa…' : 'Mudar'}</button><button class="btn sm ghost" data-pmact="nobase">Remover</button>` : `<button class="btn sm ghost" data-pmact="base" title="Usado pelas duplas que não têm ponto de partida próprio">${UI.pmPick ? 'Clique no mapa…' : '⌂ Ponto padrão p/ todas'}</button>`}</div>`;
   if(!rows.length) return head + `<div class="du-none">Nada programado em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pt="fila">Escolher OS em “A programar”</button></div>`;
   return head + `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>Equipe</th><th>PDA</th><th style="text-align:right">OS</th><th style="text-align:right">Débito</th><th class="hc">Rota</th><th>GeoCall</th></tr></thead><tbody>
@@ -4616,6 +4620,7 @@ function drawProgMap(d, by, keys, pool){
   if(!show) return;
   if(!window.L){ $('duMapMsg').textContent = 'Mapa indisponível sem internet.'; return; }
   const M = pmEnsure('duMap'), tk = k ? [k] : keys.filter(x => by[x]?.length);
+  if(M.big !== !!UI.duBig){ M.big = !!UI.duBig; box.classList.toggle('big', M.big); M.sig = ''; setTimeout(() => M.map.invalidateSize(), 30); }
   const sig = [d, k, UI.pmPick ? 1 : 0, ...tk.map(x => { const b = baseFor(x); return x + ':' + (b ? b.lat + ',' + b.lon : '') + ':' + (by[x] || []).map(r => r.os + (r.prog.ordem || 0) + gcState(r) + (isFlag(r) ? 'f' : '')).join('.'); }), '|', poolPts.map(r => r.os + (isRep(r) ? 'r' : '') + (isFlag(r) ? 'f' : '')).join('.')].join('~');
   $('duLegend').innerHTML = poolPts.length ? `<span style="--c:#A1A1AA"><i style="border-radius:50%"></i>Fila · ${poolPts.length}</span>` + (poolPts.some(isRep) ? `<span style="--c:#2F6BFF"><i style="border-radius:50%"></i>↻ Reprogramar</span>` : '') + (poolPts.some(isFlag) ? `<span><i class="fl"></i>Sinalizada</span>` : '') : '';
   if(M.sig === sig) return; M.sig = sig;
@@ -4709,6 +4714,7 @@ PSEC.addEventListener('click', e => {
     if(act === 'opt') doOptimize(k, d);
     if(act === 'undo') undoOrder();
     if(act === 'gmaps') gmapsRoute(list);
+    if(act === 'big'){ UI.duBig = !UI.duBig; if(UI.duBig) UI.duNoMap = false; renderProg(); setTimeout(() => { $('duMap').closest('.du-map')?.scrollIntoView({block:'start',behavior:'smooth'}); PM.duMap?.map.invalidateSize(); }, 80); }
     if(act === 'map'){ UI.duNoMap = !UI.duNoMap; renderProg(); }
     return; }
   if((b = t.closest('[data-pmact]'))){
