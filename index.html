@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOP 40 · Cortes & Supressões</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -1275,6 +1275,57 @@ body.mode-ac .side>.week-card,body.mode-ac #nav,body.mode-ac .side-foot .row:fir
 .ax-opt.warn .ic{background:#FFF0E5;color:#C2410C}.ax-opt.warn:hover{border-color:#F97316;background:#FFF8F2}
 .ax-provs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink2)}
 .ax-provs select,.ax-provs input{border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;background:#fff;outline:none;font-family:inherit}
+
+/* ===== v22.3 · Ações minimalista ===== */
+body.mode-ac,body.mode-ac .modal,body.mode-ac button,body.mode-ac input,body.mode-ac select{font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1}
+body.mode-ac .head{display:none}
+body.mode-ac .brand .logo{background:#111827}
+body.mode-ac .side .brand b{font-weight:650;letter-spacing:-.01em}
+section[data-view="acoes"]{--ax1:#111827;--axl:#E5E7EB;--axs:#6B7280;letter-spacing:-.005em}
+.axi{flex:0 0 auto;vertical-align:-2px}
+.axb{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--axl,#E5E7EB);background:#fff;color:#111827;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:550;cursor:pointer;transition:background .12s,border-color .12s}
+.axb:hover{background:#F9FAFB;border-color:#D1D5DB}.axb.pri{background:#111827;border-color:#111827;color:#fff}.axb.pri:hover{background:#1F2937}.axb:disabled{opacity:.45;cursor:default}
+.ax-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:4px 2px 6px;border-bottom:1px solid var(--axl);margin-bottom:4px}
+.ax-crumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--axs)}.ax-crumbs i{font-style:normal;color:#D1D5DB}.ax-crumbs .cur{color:#111827;font-weight:550}
+.ax-crumbs span{display:inline-flex;align-items:center;gap:6px}.ax-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.ax-name{font-size:28px;font-weight:650;letter-spacing:-.025em;margin:8px 0 6px;line-height:1.15;color:#111827}
+.ax-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--axs);padding-bottom:12px}.ax-meta span{display:inline-flex;align-items:center;gap:5px}
+.ax-topact{display:flex;gap:8px;padding-bottom:12px}
+section[data-view="acoes"] .card{border-radius:14px;box-shadow:none;border:1px solid var(--axl);padding:18px 20px}
+.ax-filters{gap:6px}
+.ax-q,.ax-sel,.ax-per,.ax-chip{border:1px solid var(--axl)!important;border-radius:9px!important;background:#fff!important;font-size:12.5px}
+.ax-q{padding:8px 12px}.ax-sel{padding:7px 10px;color:#374151}.ax-per{padding:2px 8px}.ax-chip{padding:7px 11px;display:inline-flex;align-items:center;gap:6px;color:#374151}
+.ax-sel.on,.ax-chip.on{border-color:#111827!important;color:#111827;font-weight:600;background:#F9FAFB!important}
+.ax-chip.clr{border-color:transparent!important;background:transparent!important;color:var(--axs)}
+.ax-kpis{gap:0;border:1px solid var(--axl);border-radius:14px;background:#fff;overflow:hidden}
+.ax-kpis>div{border:none;border-right:1px solid var(--axl);border-radius:0;background:transparent;padding:16px 18px}
+.ax-kpis>div:last-child{border-right:none}
+.ax-kpis small{font-size:11.5px;color:var(--axs);text-transform:none;letter-spacing:0;font-weight:500}
+.ax-kpis small i{width:7px;height:7px;border-radius:50%;transform:none}
+.ax-kpis b{color:#111827!important;font-size:26px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.ax-kpis span{font-size:11.5px;color:#9CA3AF}
+.ax-ch h3{font-size:13.5px;font-weight:600;color:#111827}.ax-ch .sub2{font-size:11.5px;color:#9CA3AF}
+.ax-pill{border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:550;gap:4px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent)}
+.ax-pill sup{font-size:9px;opacity:.7;margin-left:2px}
+.ax-hr .b,.ax-rr .b i{border-radius:3px}.ax-hr .b{height:10px;border-radius:3px}.ax-hr .b>span{border-radius:3px}
+.ax-hr .n em,.ax-rr .i{border-radius:5px}
+.ax-hours i{background:#C7D2FE;border-radius:3px 3px 1px 1px}
+.ax-leg button{border-radius:7px}.ax-leg i{border-radius:2px!important}
+.ax-tblc{padding:6px 10px}
+.ax-t th{font-size:11px;font-weight:550;color:var(--axs);text-transform:none;letter-spacing:0}
+.ax-rep,.ax-vis{border-radius:5px;background:#F3F4F6;color:#374151;display:inline-flex;align-items:center;gap:2px}
+.ax-loc{color:#0F766E}
+.ax-mapw{border-radius:10px}.ax-mapw.pick{outline:2px solid #111827}
+.ax-prog i{background:#111827}
+.ax-opt{border-radius:12px;border-color:var(--axl)}.ax-opt:hover{border-color:#9CA3AF;background:#F9FAFB}
+.ax-opt .ic{background:#F3F4F6;color:#111827;border-radius:9px}.ax-opt.warn .ic{background:#FEF2F2;color:#B91C1C}.ax-opt.warn:hover{border-color:#FCA5A5;background:#FFFBFB}
+.ax-nota{background:#F9FAFB;color:#374151;border:1px solid var(--axl);border-radius:8px}
+.ax-dh{border-left-width:3px}
+#acSide .ax-subs .nav-item.active{color:#111827;background:#F3F4F6}
+#acSide .ax-act .dt{border-radius:2px;width:8px;height:8px;flex-basis:8px}
+#acSide .ax-new2{color:#374151;font-weight:500}
+#acSide .grp{letter-spacing:.04em}
+.ac-hello .axb{margin-top:4px}
 @media (max-width:1100px){.ax-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ax-c4,.ax-c6,.ax-c8{grid-column:span 12}}
 @media (max-width:640px){.ax-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-form3,.ax-form{grid-template-columns:1fr}}
 </style>
@@ -1313,7 +1364,7 @@ body.mode-ac .side>.week-card,body.mode-ac #nav,body.mode-ac .side-foot .row:fir
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.2</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.3</span></div>
     </div>
   </aside>
 
@@ -6530,10 +6581,10 @@ function sheetResumo(B, list, sub){
 const COR = ['#7C3AED','#0EA5A4','#F97316','#DB2777','#0284C7','#65A30D','#CA8A04'];
 // paleta própria das Ações (diferente do TOP 40)
 const AST = {
-  arrecadada:    {l:'Arrecadada',    c:'#0EA5A4', bg:'#E0F5F4', fg:'#0B7C7B'},
-  executada:     {l:'Executada',     c:'#7C3AED', bg:'#EFE9FE', fg:'#6D28D9'},
-  nao_executada: {l:'Não executada', c:'#F97316', bg:'#FFF0E5', fg:'#C2410C'},
-  pendente:      {l:'Pendente',      c:'#EAB308', bg:'#FEF7DC', fg:'#A16207'},
+  arrecadada:    {l:'Arrecadada',    c:'#0D9488', bg:'#F0FDFA', fg:'#0F766E'},
+  executada:     {l:'Executada',     c:'#4F46E5', bg:'#EEF2FF', fg:'#4338CA'},
+  nao_executada: {l:'Não executada', c:'#E8A33D', bg:'#FFFBEB', fg:'#B45309'},
+  pendente:      {l:'Pendente',      c:'#CBD5E1', bg:'#F8FAFC', fg:'#64748B'},
   cancelada:     {l:'Cancelada',     c:'#94A3B8', bg:'#F1F5F9', fg:'#64748B'},
 };
 const AORD = ['arrecadada', 'executada', 'nao_executada', 'pendente', 'cancelada'];
@@ -6589,7 +6640,7 @@ function clsOf(res, stOS){
 const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || clsOf(r.res, r.stOS));
 const isRep = r => /REPROGRAM/.test(norm(r.stOS));
 const arrV = r => +r.arrMan?.valor || 0;
-const pill = r => { const s = AST[stOf(r)]; return `<span class="ax-pill" style="--c:${s.c};--bg:${s.bg};--fg:${s.fg}">${s.l}${r.stMan || r.arrMan ? ' ·m' : ''}</span>`; };
+const pill = r => { const s = AST[stOf(r)]; return `<span class="ax-pill" style="--c:${s.c};--bg:${s.bg};--fg:${s.fg}">${s.l}${r.stMan || r.arrMan ? '<sup title="ajuste manual">m</sup>' : ''}</span>`; };
 const eqName = r => r.eq ? titleCase(r.eq) : 'Sem equipe';
 const servName = r => clean(r.serv) || 'Sem serviço';
 const addrTxt = r => [r.end ? titleCase(clean(r.end)) : '', clean(r.num)].filter(Boolean).join(', ') + (r.comp ? ' ' + clean(r.comp) : '');
@@ -6700,6 +6751,15 @@ function renderAcoes(){
   renderAcMain(); renderAcSide();
   const nv = $('navAcoes'); if(nv) nv.textContent = L.length || '';
 }
+const ICO = {
+  up:'<path d="M12 15V4m0 0-4 4m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+  down:'<path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  pause:'<path d="M9 5v14M15 5v14"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>',
+  rep:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
+};
+const ico = (k, sz = 15) => `<svg class="axi" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const IC = {
   visao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
   ordens:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
@@ -6726,35 +6786,29 @@ function renderAcSide(){
 }
 function renderAcMain(){
   const a = cur(), M = $('acMain');
-  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Comece criando uma ação</h3><p>Aqui ficam as ações especiais (ex.: ação noturna, mutirão, passeio). Cada ação tem sua lista de OS, com <b>importação da planilha de Execuções</b> e <b>inclusão manual</b>. Tem gráficos, mapa e localização dos endereços.</p><button class="btn blue" data-acact="new">＋ Criar a primeira ação</button></div>`; return; }
+  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Comece criando uma ação</h3><p>Aqui ficam as ações especiais (ex.: ação noturna, mutirão, passeio). Cada ação tem sua lista de OS, com <b>importação da planilha de Execuções</b> e <b>inclusão manual</b>. Tem gráficos, mapa e localização dos endereços.</p><button class="axb pri" data-acact="new">${ico('plus')}Criar a primeira ação</button></div>`; return; }
   const all = a.rows, rows = fRows(), s = stat(rows), f = F();
   const servs = [...new Set(all.map(servName))].sort(), fams = [...new Set(all.map(r => clean(r.fam)).filter(Boolean))].sort();
   const eqs = [...new Set(all.map(eqName))].sort(), bairros = [...new Set(all.map(r => titleCase(clean(r.bairro))).filter(Boolean))].sort();
   const geoPend = new Set(rows.filter(r => r.end && !geoOf(r)?.lat).map(akey)).size;
   const nf = ['st', 'serv', 'fam', 'eq', 'bairro', 'rep', 'de', 'ate', 'q'].filter(k => f[k]).length;
   const opt = (k, L, l) => `<select class="ax-sel ${f[k] ? 'on' : ''}" data-axf="${k}"><option value="">${l}</option>${L.map(x => `<option ${f[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-  const sa = stat(all), dts = all.map(dDay).filter(Boolean).sort(), nEq = new Set(all.map(r => r.eq).filter(Boolean)).size, nDias = new Set(dts).size;
+  const dts = all.map(dDay).filter(Boolean).sort();
   const per = a.ini ? fmtD(a.ini) + (a.fim && a.fim !== a.ini ? ' a ' + fmtD(a.fim) : '') : dts.length ? fmtD(dts[0]) + (dts[dts.length - 1] !== dts[0] ? ' a ' + fmtD(dts[dts.length - 1]) : '') : 'sem data';
-  const ini = a.nome.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'A';
-  const R = 26, C = 2 * Math.PI * R;
-  M.innerHTML = `<div class="ax-hero" style="--c:${a.cor}">
-      <div class="ax-hero-top">
-        <div class="ax-hero-id"><div class="ax-badge">${esc(ini)}</div><div><div class="ax-chips"><span>Ação</span>${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>📅 ${per}</span></div><h2>${esc(a.nome)}</h2>${a.desc ? `<div class="ax-desc">${esc(a.desc)}</div>` : ''}</div></div>
-        <button class="btn ax-imp" data-acact="imp">⬆ Importar Execuções</button>
-      </div>
-      <div class="ax-hero-stats">
-        <div class="ax-ring"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * sa.ef / 100} ${C}" transform="rotate(-90 32 32)"/></svg><b>${sa.ef}%</b><span>efetividade</span></div>
-        <div><b>${intf(sa.n)}</b><span>OS na ação</span></div><div><b>${intf(sa.arrecadada)}</b><span>arrecadadas</span></div><div><b>${intf(sa.executada)}</b><span>executadas</span></div><div><b>${intf(nEq)}</b><span>equipes</span></div><div><b>${intf(nDias)}</b><span>dia(s) de campo</span></div>
-      </div>
-      <div class="ax-hero-bar">${AORD.filter(k => sa[k]).map(k => `<i style="flex:${sa[k]};background:${AST[k].c}" data-tip="${AST[k].l}: <b>${intf(sa[k])}</b> (${pct(sa[k], sa.n)}%)"></i>`).join('')}</div>
+  const tabN = {visao:'Visão geral', ordens:'Ordens', mapa:'Mapa', loc:'Localização', config:'Configurações'}[UI.acTab];
+  M.innerHTML = `<div class="ax-top">
+      <div><div class="ax-crumbs"><span>Ações</span><i>/</i><span><b class="ax-dot" style="background:${a.cor}"></b>${esc(a.nome)}</span><i>/</i><span class="cur">${tabN}</span></div>
+        <h1 class="ax-name">${esc(a.nome)}</h1>
+        <div class="ax-meta">${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>${ico('cal', 13)}${per}</span><span>${intf(all.length)} OS</span>${a.desc ? `<span>${esc(a.desc)}</span>` : ''}</div></div>
+      <div class="ax-topact"><button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
     </div>
     <div class="ax-filters" ${UI.acTab === 'config' ? 'style="display:none"' : ''}>
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
       ${opt('serv', servs, 'Todos os serviços')}${fams.length > 1 ? opt('fam', fams, 'Todas as famílias') : ''}${opt('eq', eqs, 'Todas as equipes')}${bairros.length > 1 ? opt('bairro', bairros, 'Todos os bairros') : ''}
       <select class="ax-sel ${f.st ? 'on' : ''}" data-axf="st"><option value="">Todos os resultados</option>${AORD.map(k => `<option value="${k}" ${f.st === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select>
       <span class="ax-per"><input type="date" data-axf="de" value="${f.de || ''}" title="De"><em>a</em><input type="date" data-axf="ate" value="${f.ate || ''}" title="Até"></span>
-      <button class="ax-chip ${f.rep ? 'on' : ''}" data-axrep>↻ Reprogramáveis <b>${intf(all.filter(isRep).length)}</b></button>
-      ${nf ? `<button class="ax-chip clr" data-axclr>✕ Limpar filtros (${nf})</button>` : ''}
+      <button class="ax-chip ${f.rep ? 'on' : ''}" data-axrep>${ico('rep', 13)}Reprogramáveis <b>${intf(all.filter(isRep).length)}</b></button>
+      ${nf ? `<button class="ax-chip clr" data-axclr>${ico('x', 13)}Limpar filtros (${nf})</button>` : ''}
     </div>
     <div id="acBody"></div>`;
   renderAcBody(rows, s); renderAcSide();
@@ -6762,14 +6816,14 @@ function renderAcMain(){
 function renderAcBody(rows, s){
   rows ||= fRows(); s ||= stat(rows);
   const B = $('acBody'); if(!B) return;
-  if(!cur().rows.length){ B.innerHTML = `<div class="card ax-empty big"><b>Ação vazia</b><span>Use <b>⬆ Importar Execuções</b> com a planilha de Execuções (aba Execução) ou <b>＋ OS manual</b>.</span><button class="btn sm ax-pri" data-acact="imp">⬆ Importar Execuções</button></div>`; return; }
+  if(!cur().rows.length){ B.innerHTML = `<div class="card ax-empty big"><b>Ação vazia</b><span>Use <b>Importar Execuções</b> com a planilha de Execuções (aba Execução) ou adicione uma OS manual em Configurações.</span><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>`; return; }
   if(UI.acTab === 'ordens') return renderOrdens(B, rows);
   if(UI.acTab === 'mapa') return renderMapaAc(B, rows);
   if(UI.acTab === 'loc') return renderLoc(B, rows);
   if(UI.acTab === 'config') return renderCfg(B);
   const kp = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, 'var(--ink)'], ['Arrecadadas', intf(s.arrecadada), s.vArr ? brl(s.vArr) + ' lançado' : `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c],
     ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c], ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c],
-    ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#0284C7'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', 'var(--ax1)']];
+    ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#64748B'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#111827']];
   const eqG = countBy(fRows('eq'), eqName), dias = new Set(rows.map(dDay).filter(Boolean)).size;
   const tm = rows.map(r => tefMin(r.tEf)).filter(v => v != null && v < 600), tmed = tm.length ? Math.round(tm.reduce((a, b) => a + b, 0) / tm.length) : null;
   B.innerHTML = `<div class="ax-kpis">${kp.map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
@@ -6786,11 +6840,11 @@ function renderAcBody(rows, s){
 function renderOrdens(B, rows){
   const L = rows.slice().sort((a, b) => (b.dtFim || '').localeCompare(a.dtFim || '')), show = L.slice(0, UI.acShow);
   B.innerHTML = `<div class="card ax-tblc">${L.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>OS</th><th>Fornecimento</th><th>Endereço</th><th class="hc">Serviço</th><th>Equipe</th><th>Resultado</th><th>Fim da execução</th><th></th></tr></thead><tbody>${show.map(r => { const g = geoOf(r);
-    return `<tr class="row" data-acrow="${r.id}"><td><b>${esc(osD(r.os))}</b>${isRep(r) ? '<span class="ax-rep" title="Reprogramável">↻</span>' : ''}${(r.prev || []).length ? `<span class="ax-vis" title="${r.prev.length + 1} visitas">${r.prev.length + 1}×</span>` : ''}</td>
-      <td>${esc(r.pde || '')}</td><td class="ax-ad">${esc(addrTxt(r))}<small>${esc(titleCase(clean(r.bairro)))}${g?.lat != null ? ' · <span class="ax-loc">● no mapa</span>' : ''}</small></td>
+    return `<tr class="row" data-acrow="${r.id}"><td><b>${esc(osD(r.os))}</b>${isRep(r) ? '<span class="ax-rep" title="Reprogramável">' + ico('rep', 11) + '</span>' : ''}${(r.prev || []).length ? `<span class="ax-vis" title="${r.prev.length + 1} visitas">${r.prev.length + 1}×</span>` : ''}</td>
+      <td>${esc(r.pde || '')}</td><td class="ax-ad">${esc(addrTxt(r))}<small>${esc(titleCase(clean(r.bairro)))}${g?.lat != null ? ' · <span class="ax-loc">no mapa</span>' : ''}</small></td>
       <td class="hc"><span class="ax-sv">${esc(titleCase(servName(r)))}</span></td><td>${esc(eqName(r))}</td>
       <td>${pill(r)}<small class="flt">${esc(titleCase(clean(r.res)))}</small></td><td class="nw">${dtTxt(r.dtFim)}${r.tEf ? `<small>${esc(tefTxt(r.tEf))}</small>` : ''}</td>
-      <td class="rowact"><button data-acedit="${r.id}" title="Editar">✎</button></td></tr>`; }).join('')}</tbody></table></div>
+      <td class="rowact"><button data-acedit="${r.id}" title="Editar">${ico('edit', 14)}</button></td></tr>`; }).join('')}</tbody></table></div>
     ${L.length > show.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${intf(L.length - show.length)})</button>` : ''}` : '<div class="ax-empty">Nenhuma OS neste filtro.</div>'}
     <div class="sub2" style="margin-top:8px">${intf(L.length)} OS${L.length !== cur().rows.length ? ' no filtro' : ''} · clique numa linha para ver tudo da OS</div></div>`;
 }
@@ -6826,13 +6880,13 @@ function renderLoc(B, rows){
       <div class="ax-ch"><h3>Localização dos endereços</h3><span class="sub2">serviço de mapas: ${esc(prov || '')}</span></div>
       <div class="ax-locbar"><div class="ax-prog"><i style="width:${p}%"></i></div><b>${p}%</b></div>
       <div class="ax-locn"><span><b>${intf(gs.length)}</b> endereços diferentes</span><span style="color:${AST.arrecadada.fg}"><b>${intf(ok.length)}</b> localizados</span><span><b>${intf(pend)}</b> na fila</span><span style="color:${AST.nao_executada.fg}"><b>${intf(fail.length)}</b> não encontrados</span>${semEnd ? `<span><b>${intf(semEnd)}</b> OS sem endereço</span>` : ''}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${AXQ.running ? `<button class="btn sm" data-axgeo="pause">⏸ Pausar (${AXQ.done}/${AXQ.total})</button>` : `<button class="btn sm ax-pri" data-axgeo="go" ${pend || fail.length ? '' : 'disabled'}>📍 Localizar ${intf(pend)} endereços</button>${fail.length ? '<button class="btn ghost sm" data-axgeo="retry">Tentar de novo os não encontrados</button>' : ''}`}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${AXQ.running ? `<button class="btn sm" data-axgeo="pause">${ico('pause', 14)}Pausar (${AXQ.done}/${AXQ.total})</button>` : `<button class="axb pri" data-axgeo="go" ${pend || fail.length ? '' : 'disabled'}>${ico('pin', 14)}Localizar ${intf(pend)} endereços</button>${fail.length ? '<button class="btn ghost sm" data-axgeo="retry">Tentar de novo os não encontrados</button>' : ''}`}</div>
       <div class="ax-provs">Serviço de mapas <select id="axProv">${Object.entries(GEO_PROV).map(([k, v]) => `<option value="${k}" ${GEO.prov === k ? 'selected' : ''}>${esc(v.l)}</option>`).join('')}</select>${GEO_PROV[GEO.prov].key ? `<input id="axKey" placeholder="Chave da API" value="${esc(GEO.key || '')}">` : ''}</div>
       ${AXQ.msg ? `<div class="sub2" style="color:#B42318;margin-top:8px">${esc(AXQ.msg)}</div>` : ''}
       ${pend > 300 && GEO.prov === 'nominatim' ? `<div class="sub2" style="margin-top:8px">Com o OpenStreetMap grátis são ~1 endereço por segundo (${Math.ceil(pend * 1.3 / 60)} min). Pode deixar rodando e usar o painel normalmente.</div>` : ''}
     </div>
     <div class="card ax-c12"><div class="ax-ch"><h3>Sem localização</h3><span class="sub2">${intf(gs.length - ok.length)} endereços · ajuste à mão clicando no mapa</span></div>
-      ${list.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>Endereço</th><th>Bairro</th><th>OS</th><th>Situação</th><th></th></tr></thead><tbody>${list.map(x => `<tr><td>${esc(addrTxt(x.r))}</td><td>${esc(titleCase(clean(x.r.bairro)))}</td><td>${x.rows.map(r => esc(osD(r.os))).slice(0, 3).join(', ')}${x.rows.length > 3 ? ' +' + (x.rows.length - 3) : ''}</td><td>${G()[x.k]?.fail ? '<span style="color:#C2410C">não encontrado</span>' : 'na fila'}</td><td class="rowact"><button class="btn ghost sm" data-axpick="${esc(x.r.os)}">📍 Marcar no mapa</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="ax-empty">Todos os endereços deste filtro estão no mapa.</div>'}
+      ${list.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>Endereço</th><th>Bairro</th><th>OS</th><th>Situação</th><th></th></tr></thead><tbody>${list.map(x => `<tr><td>${esc(addrTxt(x.r))}</td><td>${esc(titleCase(clean(x.r.bairro)))}</td><td>${x.rows.map(r => esc(osD(r.os))).slice(0, 3).join(', ')}${x.rows.length > 3 ? ' +' + (x.rows.length - 3) : ''}</td><td>${G()[x.k]?.fail ? '<span style="color:#C2410C">não encontrado</span>' : 'na fila'}</td><td class="rowact"><button class="btn ghost sm" data-axpick="${esc(x.r.os)}">${ico('pin', 13)}Marcar no mapa</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="ax-empty">Todos os endereços deste filtro estão no mapa.</div>'}
     </div></div>`;
 }
 function renderCfg(B){
@@ -6878,10 +6932,10 @@ function openOS(id){
   const a = cur(), r = a?.rows.find(x => x.id === id); if(!r) return;
   const st = stOf(r), g = geoOf(r), t = S.rows?.[r.os];
   const kv = L => `<div class="ax-kv">${L.filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
-  openModal(`<div class="ax-dh" style="--c:${AST[st].c}"><div><span class="ax-eb">${esc(a.nome)}</span><h3>OS ${esc(osD(r.os))} ${pill(r)}${isRep(r) ? ' <span class="ax-pill" style="--bg:#E0F2FE;--fg:#0369A1">↻ Reprogramável</span>' : ''}</h3><div class="sub2">${esc(titleCase(servName(r)))}${r.tss ? ' · TSS ' + esc(r.tss) : ''}</div></div><button class="btn soft sm" id="mCancel">Fechar</button></div>
+  openModal(`<div class="ax-dh" style="--c:${AST[st].c}"><div><span class="ax-eb">${esc(a.nome)}</span><h3>OS ${esc(osD(r.os))} ${pill(r)}${isRep(r) ? ' <span class="ax-pill" style="--bg:#F1F5F9;--fg:#334155">' + ico('rep', 11) + 'Reprogramável</span>' : ''}</h3><div class="sub2">${esc(titleCase(servName(r)))}${r.tss ? ' · TSS ' + esc(r.tss) : ''}</div></div><button class="btn soft sm" id="mCancel">Fechar</button></div>
     <div class="ax-sec"><h4>Resultado</h4>${kv([['Resultado', esc(titleCase(clean(r.res))) + (r.codRes ? ` <em>(${esc(r.codRes)})</em>` : '')], ['Equipe', esc(eqName(r))], ['Status da OS', esc(r.stOS || '')], ['Mobile', esc(r.mob || '')]])}${r.nota ? `<div class="ax-nota">“${esc(clean(r.nota))}”</div>` : ''}</div>
-    <div class="ax-sec"><h4>Fornecimento e endereço</h4>${kv([['PDE / Fornecimento', esc(r.pde || '')], ['Endereço', esc(addrTxt(r))], ['Bairro', esc(titleCase(clean(r.bairro)))], ['Município', esc(titleCase(clean(r.mun)))], ['Unidade', esc(r.uni ? uniAbbr(r.uni) + ' · ' + uniName(r.uni) : '')], ['ATC · SF · ATO · AS', [r.atc, r.sf, r.ato, r.as].filter(Boolean).map(esc).join(' · ')], ['Localização', g?.lat != null ? `<span style="color:${AST.arrecadada.fg}">● no mapa (${esc(g.prec || g.src || '')})</span>` : 'sem localização']])}
-      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${g?.lat != null ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${g.lat},${g.lon}">Abrir no Google Maps</a>` : ''}<button class="btn ghost sm" data-axpick="${esc(r.os)}">📍 ${g?.lat != null ? 'Reposicionar' : 'Marcar'} no mapa</button></div></div>
+    <div class="ax-sec"><h4>Fornecimento e endereço</h4>${kv([['PDE / Fornecimento', esc(r.pde || '')], ['Endereço', esc(addrTxt(r))], ['Bairro', esc(titleCase(clean(r.bairro)))], ['Município', esc(titleCase(clean(r.mun)))], ['Unidade', esc(r.uni ? uniAbbr(r.uni) + ' · ' + uniName(r.uni) : '')], ['ATC · SF · ATO · AS', [r.atc, r.sf, r.ato, r.as].filter(Boolean).map(esc).join(' · ')], ['Localização', g?.lat != null ? `<span style="color:${AST.arrecadada.fg}">no mapa (${esc(g.prec || g.src || '')})</span>` : 'sem localização']])}
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${g?.lat != null ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${g.lat},${g.lon}">Abrir no Google Maps</a>` : ''}<button class="btn ghost sm" data-axpick="${esc(r.os)}">${ico('pin', 13)}${g?.lat != null ? 'Reposicionar' : 'Marcar'} no mapa</button></div></div>
     <div class="ax-sec"><h4>Datas</h4>${kv([['Competência', dtTxt(r.dtComp)], ['Agendada', dtTxt(r.dtAg)], ['Planejamento', dtTxt(r.dtPlan)], ['Início', dtTxt(r.dtIni)], ['Fim', dtTxt(r.dtFim)], ['Tempo efetivo', esc(tefTxt(r.tEf))], ['Tempo desde a competência', esc(clean(r.tExec))]])}</div>
     <div class="ax-sec"><h4>Serviço</h4>${kv([['Descrição TSS', esc(titleCase(servName(r)))], ['Família', esc(titleCase(clean(r.fam)))], ['Iniciativa', esc(titleCase(clean(r.inic)))], ['Solicitante', esc(r.solic || '')]])}${r.acat ? `<div class="ax-nota">Acatamento: ${esc(clean(r.acat))}</div>` : ''}</div>
     ${(r.prev || []).length ? `<div class="ax-sec"><h4>Visitas anteriores</h4>${r.prev.map(p => `<div class="ax-prevv"><span>${dtTxt(p.dtFim)}</span><b>${esc(titleCase(clean(p.res)))}</b><span>${esc(p.eq ? titleCase(p.eq) : '')}</span></div>`).join('')}</div>` : ''}
@@ -6891,7 +6945,7 @@ function openOS(id){
         <label>Valor arrecadado (R$)<input id="axArr" inputmode="decimal" placeholder="vazio = sem arrecadação manual" value="${r.arrMan ? String(r.arrMan.valor).replace('.', ',') : ''}"></label>
         <label style="grid-column:1/-1">Observação<input id="axObs" value="${esc(r.obs || '')}"></label>
       </div></div>
-    <div class="mfoot"><button class="btn danger" id="axDel" style="margin-right:auto">Excluir OS da ação</button><button class="btn ghost" data-acedit2="${r.id}">✎ Editar dados</button><button class="btn blue" id="axSave">Salvar ajustes</button></div>`);
+    <div class="mfoot"><button class="btn danger" id="axDel" style="margin-right:auto">Excluir OS da ação</button><button class="btn ghost" data-acedit2="${r.id}">Editar dados</button><button class="btn blue" id="axSave">Salvar ajustes</button></div>`);
   $('modal').classList.add('wide');
   $('mCancel').onclick = closeModal;
   $('axDel').onclick = () => { if(!confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; a.rows = a.rows.filter(x => x !== r); save(); closeModal(); renderAcoes(); toast('OS excluída da ação'); };
@@ -7013,7 +7067,7 @@ async function importFiles(files){
     if(!best){ lines.push(`⚠ ${file.name}: não achei a coluna "Número OS"`); continue; }
     if(!best.p.molde){ other.push({file, sh:best.sh}); continue; }
     const res = mergeInto(a, best.p.recs); tAdd += res.add; tUpd += res.upd;
-    lines.push(`📄 ${file.name} (aba ${best.sh.name}): ${intf(best.p.recs.length)} linhas · <b>${intf(res.add)}</b> OS novas${res.upd ? ` · ${intf(res.upd)} atualizadas` : ''}${res.vis ? ` · ${intf(res.vis)} visitas repetidas guardadas no histórico` : ''}`);
+    lines.push(`${file.name} (aba ${best.sh.name}): ${intf(best.p.recs.length)} linhas · <b>${intf(res.add)}</b> OS novas${res.upd ? ` · ${intf(res.upd)} atualizadas` : ''}${res.vis ? ` · ${intf(res.vis)} visitas repetidas guardadas no histórico` : ''}`);
   }
   save(); UI.acF = {}; UI.acTab = 'visao'; renderAcoes();
   if(lines.length) openModal(`<h3>Importação · ${esc(a.nome)}</h3><div class="msub">Molde: planilha de Execuções</div><div class="ax-implog">${lines.map(l => `<div class="${l.startsWith('⚠') ? 'bad' : ''}">${l}</div>`).join('')}</div>
