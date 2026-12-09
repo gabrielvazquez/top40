@@ -1090,6 +1090,56 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
 .mk-leg .r{background:#DCE8FF;box-shadow:inset 3px 0 0 var(--blue)}
 @media (max-width:1760px){.du-tbl .hu{display:none}}
 .du-tbl .tt{min-width:150px}
+
+/* ===== v21 · Ações ===== */
+#topTabs{flex:0 0 auto;flex:none;margin-left:6px;padding:3px;background:var(--card);border-radius:999px;gap:2px}
+#topTabs .tab{padding:7px 14px}
+#topTabs .tab.active{background:var(--ink);color:#fff}
+#topTabs .tab.active::after{display:none}
+.ac-grid{display:grid;grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:16px;align-items:start}
+.ac-side{display:flex;flex-direction:column;gap:10px;position:sticky;top:14px}
+.ac-list{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 110px);overflow:auto}
+.ac-card{text-align:left;border:none;background:var(--card);border-radius:16px;padding:12px 14px;border-left:5px solid var(--c);display:flex;flex-direction:column;gap:3px;cursor:pointer;box-shadow:0 0 0 2px transparent}
+.ac-card.on{box-shadow:0 0 0 2px var(--ink)}
+.ac-card b{font-size:14.5px;font-weight:600}
+.ac-mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.ac-mini i{font-style:normal;font-size:11.5px;background:var(--soft);border-radius:999px;padding:2px 8px;color:var(--ink2)}
+.ac-empty{background:var(--card);border-radius:16px;padding:18px;color:var(--ink3);font-size:13.5px;text-align:center}
+.ac-hello{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ac-hello p{color:var(--ink2);max-width:560px;line-height:1.5}
+.ac-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ac-head{border-top:5px solid var(--c);display:flex;flex-direction:column;gap:12px}
+.ac-title{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.ac-title h2{font-size:22px;font-weight:600}
+.ac-acts{display:flex;gap:6px;flex-wrap:wrap}
+.ac-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ac-kpis>div{background:var(--soft);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.ac-kpis small{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.ac-kpis b{font-size:22px;font-weight:600}
+.ac-kpis b em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:6px;font-weight:500}
+.ac-bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+.ac-bar i{display:block;height:100%;background:var(--green,#12A372);border-radius:6px}
+.ac-eqs{display:flex;gap:6px;flex-wrap:wrap}
+.ac-eqs .chip{background:var(--soft);padding:5px 11px;font-size:12px}
+.ac-eqs .chip.on{background:var(--ink);color:#fff}
+.ac-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ac-tools .ps{flex:1 1 220px;border:1px solid var(--line2);border-radius:999px;padding:9px 14px;outline:none;font-size:13px;background:var(--card)}
+.ac-tools .ps:focus{border-color:var(--ink)}
+.ac-tools .seg .n{font-size:11.5px;color:var(--ink3);font-weight:600}
+.ac-tools .seg button.on{background:var(--ink);color:#fff}
+.ac-tbl{padding:10px 12px}
+.ac-t .ac-res{max-width:260px}
+.ac-sel{padding:5px 8px;font-weight:600}
+.ac-sel.executada{background:#E3F6EE;color:#0B7A55}.ac-sel.nao{background:#FDECEC;color:#B42318}.ac-sel.pendente{background:#F1F1F3;color:#6B6B76}
+.ac-map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ac-prev{font-size:12.5px;color:var(--ink2)}
+.ac-prev table{margin-top:6px;width:100%}
+.ac-cores{display:flex;gap:8px}
+.ac-cores label{cursor:pointer}.ac-cores input{display:none}
+.ac-cores i{display:block;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px transparent}
+.ac-cores input:checked+i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+@media (max-width:1000px){.ac-grid{grid-template-columns:minmax(0,1fr)}.ac-side{position:static}.ac-list{flex-direction:row;overflow-x:auto;max-height:none}.ac-card{min-width:220px;flex:0 0 auto}.ac-kpis{grid-template-columns:repeat(2,1fr)}.ac-map{grid-template-columns:1fr}}
+.ac-res small{display:block;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1115,6 +1165,7 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
       <button class="nav-item" data-view="programacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 17h6"/></svg>Programação<span class="cnt" id="navProg"></span></button>
       <button class="nav-item" data-view="controle" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 13 2 2 4-4"/></svg>Controle diário<span class="cnt" id="navCtrl"></span></button>
       <button class="nav-item" data-view="colaboradores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.5 4.5 4"/></svg>Colaboradores<span class="cnt" id="navColab"></span></button>
+      <button class="nav-item" data-view="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg>Ações<span class="cnt" id="navAcoes"></span></button>
       <div class="grp">Dados</div>
       <button class="nav-item" data-view="uploads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Uploads</button>
       <button class="nav-item" data-action="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13l3 4m0-4-3 4M14 13h3M14 17h3"/></svg>Exportar Excel</button>
@@ -1124,7 +1175,7 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 08/12/2026 · v20.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v21.0</span></div>
     </div>
   </aside>
 
@@ -1136,6 +1187,7 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
         <input id="q" placeholder="Buscar OS, fornecimento, titular, município…" autocomplete="off">
         <kbd>/</kbd>
       </label>
+      <div class="tabs" id="topTabs"><button class="tab active" data-top="top">TOP 40</button><button class="tab" data-top="acoes">Ações</button></div>
       <div class="tabs" id="regTabs"></div>
       <button class="btn ghost" id="btnUpload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="lbl">Upload</span></button>
       <button class="btn blue" data-action="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="lbl">Exportar Excel</span></button>
@@ -1437,6 +1489,18 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
           <div id="duList"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ===== AÇÕES ===== -->
+    <section class="view" data-view="acoes">
+      <div class="ac-grid">
+        <aside class="ac-side">
+          <button class="btn blue" id="acNew" style="justify-content:center">＋ Nova ação</button>
+          <div class="ac-list" id="acList"></div>
+        </aside>
+        <div class="ac-main" id="acMain"></div>
+      </div>
+      <input type="file" id="acFile" accept=".xlsx,.xlsm,.xls,.csv" hidden>
     </section>
 
     <!-- ===== COLABORADORES ===== -->
@@ -2823,7 +2887,7 @@ document.addEventListener('drop', e => { if(e.target.closest('.drop')) return; i
 $('btnBackup').addEventListener('click', () => { const clean = {}; for(const [k,r] of Object.entries(S.rows)){ const {_st,_mt,_src,_dt,_tipo,...x} = r; clean[k] = x; } download(new Blob([JSON.stringify({...S, v:3, rows:clean})], {type:'application/json'}), `TOP40_backup_${todayISO()}.json`); toast('Backup baixado'); });
 $('btnRestore').addEventListener('click', () => $('fileRestore').click());
 $('fileRestore').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; try{ const d = JSON.parse(await f.text()); if(!d.rows) throw 0; if(!confirm(`Restaurar backup com ${Object.keys(d.rows).length} OS? Os dados atuais serão substituídos.`)) return; const {v, ...rest} = d; S = {weeks:{}, imports:[], people:{}, teams:{}, sent:{}, ctrl:{}, addr:{}, ...rest}; migrateManual(); rowsArr().forEach(refresh); save(); renderAll(); toast('Backup restaurado'); }catch(_){ toast('Arquivo de backup inválido'); } });
-$('btnWipe').addEventListener('click', () => { if(!confirm('Apagar TODAS as semanas, OS, status, observações e anotações do controle deste navegador? (Colaboradores e endereços são mantidos.)')) return; S = {rows:{}, weeks:{}, imports:[], people:S.people, teams:S.teams, sent:{}, ctrl:{}, addr:S.addr, areaRules:S.areaRules, uniCustom:S.uniCustom, locFiles:S.locFiles, pdas:S.pdas, progPda:{}}; UI.week = ''; UI.reg = ''; save(); renderAll(); toast('Dados apagados'); });
+$('btnWipe').addEventListener('click', () => { if(!confirm('Apagar TODAS as semanas, OS, status, observações e anotações do controle deste navegador? (Colaboradores e endereços são mantidos.)')) return; S = {rows:{}, weeks:{}, imports:[], people:S.people, teams:S.teams, sent:{}, ctrl:{}, addr:S.addr, areaRules:S.areaRules, uniCustom:S.uniCustom, locFiles:S.locFiles, pdas:S.pdas, progPda:{}, acoes:S.acoes}; UI.week = ''; UI.reg = ''; save(); renderAll(); toast('Dados apagados'); });
 $('btnCoords').addEventListener('click', () => { COORDS = {}; DB.set('coords', {}); toast('Buscando coordenadas…'); ensureCoords(rowsArr().map(r=>r.municipio)); });
 
 /* =====================================================================
@@ -6321,6 +6385,245 @@ function sheetResumo(B, list, sub){
   const ws = weeksSorted(); UI.week = ws.length ? ws[ws.length-1] : '';
   renderAll();
   if(typeof cloudBoot === 'function') cloudBoot();
+})();
+</script>
+<script>
+/* =====================================================================
+   AÇÕES — listas de OS paralelas ao TOP 40 (inclusão manual + importação de Excel)
+   ===================================================================== */
+(() => {
+const COR = ['#2F6BFF','#12A372','#F59E0B','#8B5CF6','#E5484D','#0EA5E9','#EC4899'];
+const STA = {pendente:{l:'Pendente', c:'#6B6B76', bg:'#F1F1F3'}, executada:{l:'Executada', c:'#0B7A55', bg:'#E3F6EE'}, nao:{l:'Não executada', c:'#B42318', bg:'#FDECEC'}};
+const FIELDS = [['os','OS',1],['pde','PDE'],['equipe','Equipe / colaborador'],['servico','Serviço'],['resultado','Resultado'],['arrec','Arrecadado (R$)'],['data','Data'],['obs','Observação']];
+const ALIAS = {
+  os:['OS','ID_OS','NR_OS','NUM_OS','NUMERO_OS','N_OS','NUMERO_DA_OS','ORDEM','ORDEM_DE_SERVICO'],
+  pde:['PDE','ID_FORNECIMENTO','FORNECIMENTO','NR_PDE','MATRICULA','LIGACAO'],
+  equipe:['EQUIPE','COLABORADOR','EXECUTANTE','FUNCIONARIO','RESPONSAVEL','DUPLA','NOME','TECNICO','EQUIPE_EXECUTANTE'],
+  servico:['SERVICO','TIPO_SERVICO','TITULO','TITULO_OS','DS_TSS','TIPO','ATIVIDADE'],
+  resultado:['RESULTADO','CAUSA_RESULTADO','STATUS','SITUACAO','MOTIVO','RETORNO'],
+  arrec:['ARRECADADO','ARRECADACAO','VL_ARRECADADO','VALOR_ARRECADADO','VALOR','PAGAMENTO'],
+  data:['DATA','DT_EXECUCAO','DATA_EXECUCAO','DT_FIM','DATA_BAIXA','DT_BAIXA','DIA','DT_EXEC'],
+  obs:['OBS','OBSERVACAO','OBSERVACOES','OBS_','COMENTARIO','NOTAS']
+};
+UI.acId = UI.acId || ''; UI.acSt = ''; UI.acQ = ''; UI.acEq = ''; UI.acShow = 200;
+const A = () => (S.acoes ||= {});
+const acList = () => Object.values(A()).sort((a, b) => (b.criada || 0) - (a.criada || 0));
+const cur = () => A()[UI.acId] || null;
+const guessSt = t => { const n = norm(t); if(!n) return 'pendente'; return /^(NAO |NAO$|IMPOSSIV|CANCEL|RECUS|AUSENTE|SEM ACESSO)/.test(n) ? 'nao' : 'executada'; };
+const sumA = rows => { const o = {n:rows.length, ex:0, nao:0, pen:0, arr:0};
+  for(const r of rows){ if(r.st === 'executada') o.ex++; else if(r.st === 'nao') o.nao++; else o.pen++; o.arr += Number(r.arrec) || 0; } return o; };
+const eqNames = () => [...new Set([...peopleArr().map(p => p.nome || p.name).filter(Boolean), ...(cur()?.rows || []).map(r => r.equipe).filter(Boolean)])].sort();
+
+/* ---------- renderização ---------- */
+function renderAcoes(){
+  const L = acList();
+  if(UI.acId && !A()[UI.acId]) UI.acId = '';
+  if(!UI.acId && L.length) UI.acId = L[0].id;
+  $('acList').innerHTML = L.length ? L.map(a => { const s = sumA(a.rows || []);
+    return `<button class="ac-card ${a.id === UI.acId ? 'on' : ''}" data-acsel="${a.id}" style="--c:${a.cor}">
+      <b>${esc(a.nome)}</b><span class="sub2">${a.tipo ? esc(a.tipo) + ' · ' : ''}${a.ini ? fmtDs(a.ini) + (a.fim ? '–' + fmtDs(a.fim) : '') : 'sem período'}</span>
+      <span class="ac-mini"><i>${s.n} OS</i><i>${s.ex} exec.</i>${s.arr ? `<i>${brl(s.arr)}</i>` : ''}</span></button>`; }).join('')
+    : `<div class="ac-empty">Nenhuma ação ainda. Crie a primeira para importar ou lançar OS.</div>`;
+  renderAcMain();
+  const n = L.length; const nv = $('navAcoes'); if(nv) nv.textContent = n || '';
+}
+function renderAcMain(){
+  const a = cur(), M = $('acMain');
+  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Ações</h3><p>Aqui ficam as ações especiais, separadas do TOP 40 (ex.: ação noturna, mutirão, campanha). Cada ação tem sua lista de OS, com <b>importação de Excel</b> e <b>inclusão manual</b>.</p><button class="btn blue" data-acact="new">＋ Criar a primeira ação</button></div>`; return; }
+  const s = sumA(a.rows || []), pct = s.n ? Math.round(s.ex / s.n * 100) : 0;
+  const eqs = {}; (a.rows || []).forEach(r => { const k = r.equipe || 'Sem equipe'; (eqs[k] ||= {n:0, ex:0, arr:0}); eqs[k].n++; if(r.st === 'executada') eqs[k].ex++; eqs[k].arr += Number(r.arrec) || 0; });
+  const eqL = Object.entries(eqs).sort((x, y) => y[1].ex - x[1].ex || y[1].n - x[1].n);
+  M.innerHTML = `<div class="card ac-head" style="--c:${a.cor}">
+      <div class="ac-title"><div><h2>${esc(a.nome)}</h2><span class="sub2">${a.tipo ? esc(a.tipo) + ' · ' : ''}${a.ini ? fmtD(a.ini) + (a.fim ? ' a ' + fmtD(a.fim) : '') : 'sem período definido'}${a.desc ? ' · ' + esc(a.desc) : ''}</span></div>
+        <div class="ac-acts"><button class="btn blue sm" data-acact="add">＋ Adicionar OS</button><button class="btn sm" data-acact="imp">⬆ Importar Excel</button><button class="btn ghost sm" data-acact="tpl">Planilha modelo</button><button class="btn ghost sm" data-acact="exp">⬇ Exportar</button><button class="btn ghost sm" data-acact="edit">Editar ação</button></div></div>
+      <div class="ac-kpis"><div><small>OS</small><b>${s.n}</b></div><div><small>Executadas</small><b style="color:#0B7A55">${s.ex}<em>${pct}%</em></b></div><div><small>Não executadas</small><b style="color:#B42318">${s.nao}</b></div><div><small>Pendentes</small><b>${s.pen}</b></div><div><small>Arrecadado</small><b>${brl2(s.arr)}</b></div></div>
+      <div class="ac-bar"><i style="width:${pct}%"></i></div>
+      ${eqL.length > 1 || (eqL.length === 1 && eqL[0][0] !== 'Sem equipe') ? `<div class="ac-eqs">${eqL.slice(0, 14).map(([k, v]) => `<button class="chip ${UI.acEq === k ? 'on' : ''}" data-aceq="${esc(k)}">${esc(k)} <b>${v.ex}/${v.n}</b>${v.arr ? ' · ' + brl(v.arr) : ''}</button>`).join('')}</div>` : ''}
+    </div>
+    <div class="ac-tools"><div class="seg" id="acSeg">${[['', 'Todas', s.n], ['pendente', 'Pendentes', s.pen], ['executada', 'Executadas', s.ex], ['nao', 'Não exec.', s.nao]].map(([k, l, n]) => `<button class="${UI.acSt === k ? 'on' : ''}" data-acst="${k}">${l} <span class="n">${n}</span></button>`).join('')}</div>
+      <input class="ps" id="acQ" placeholder="Buscar OS, PDE, equipe, serviço…" value="${esc(UI.acQ)}" autocomplete="off">${UI.acEq ? `<button class="btn soft sm" data-aceq="">✕ ${esc(UI.acEq)}</button>` : ''}</div>
+    <div class="card ac-tbl" id="acTbl"></div>`;
+  renderAcTbl();
+}
+function acRows(){
+  const a = cur(); if(!a) return [];
+  const q = norm(UI.acQ);
+  return (a.rows || []).filter(r => (!UI.acSt || r.st === UI.acSt) && (!UI.acEq || (r.equipe || 'Sem equipe') === UI.acEq)
+    && (!q || norm([r.os, r.pde, r.equipe, r.servico, r.resultado, r.obs].join(' ')).includes(q)));
+}
+function renderAcTbl(){
+  const T = $('acTbl'); if(!T) return;
+  const all = acRows(), rows = all.slice(0, UI.acShow);
+  if(!all.length){ T.innerHTML = `<div class="ac-empty">${(cur()?.rows || []).length ? 'Nenhuma OS neste filtro.' : 'Lista vazia. Use <b>＋ Adicionar OS</b> ou <b>⬆ Importar Excel</b>.'}</div>`; return; }
+  T.innerHTML = `<div class="du-tblw"><table class="du-tbl ac-t"><thead><tr><th>OS</th><th>PDE</th><th>Equipe</th><th class="hc">Serviço</th><th>Resultado</th><th>Situação</th><th style="text-align:right">Arrecadado</th><th class="hc">Data</th><th></th></tr></thead><tbody>${rows.map(r => `<tr data-acrow="${r.id}">
+    <td><b>${esc(osD(r.os))}</b></td><td>${esc(r.pde || '')}</td><td>${esc(r.equipe || '')}</td><td class="hc">${esc(r.servico || '')}</td>
+    <td class="ac-res">${esc(r.resultado || '')}${r.obs ? `<small class="flt">${esc(r.obs)}</small>` : ''}</td>
+    <td><select class="mini-sel ac-sel ${r.st}" data-acstset="${r.id}">${Object.entries(STA).map(([k, v]) => `<option value="${k}" ${r.st === k ? 'selected' : ''}>${v.l}</option>`).join('')}</select></td>
+    <td style="text-align:right;font-weight:600">${r.arrec ? brl2(r.arrec) : ''}</td><td class="hc">${fmtD(r.data)}</td>
+    <td class="rowact"><button data-acedit="${r.id}" title="Editar">✎</button><button data-acdel="${r.id}" title="Excluir">✕</button></td></tr>`).join('')}</tbody></table></div>
+    ${all.length > rows.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${all.length - rows.length})</button>` : ''}
+    <div class="sub2" style="margin-top:8px">${all.length} OS${all.length !== (cur().rows || []).length ? ' no filtro' : ''}</div>`;
+}
+
+/* ---------- ação: criar / editar ---------- */
+function modalAcao(a){
+  const nova = !a, cor = a?.cor || COR[acList().length % COR.length];
+  openModal(`<h3>${nova ? 'Nova ação' : 'Editar ação'}</h3><div class="msub">Uma ação é uma lista de OS à parte do TOP 40, com resultados próprios.</div>
+    <div class="field" style="margin-top:12px"><label>Nome da ação</label><input id="acNome" value="${esc(a?.nome || '')}" placeholder="Ex.: Ação Noturna dezembro"></div>
+    <div class="field" style="margin-top:10px"><label>Tipo (opcional)</label><input id="acTipo" value="${esc(a?.tipo || '')}" placeholder="Ex.: Noturna, MI, Mutirão"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div class="field"><label>Início</label><input type="date" id="acIni" value="${a?.ini || ''}"></div><div class="field"><label>Fim</label><input type="date" id="acFim" value="${a?.fim || ''}"></div></div>
+    <div class="field" style="margin-top:10px"><label>Descrição (opcional)</label><input id="acDesc" value="${esc(a?.desc || '')}"></div>
+    <div class="field" style="margin-top:10px"><label>Cor</label><div class="ac-cores">${COR.map(c => `<label><input type="radio" name="acCor" value="${c}" ${c === cor ? 'checked' : ''}><i style="background:${c}"></i></label>`).join('')}</div></div>
+    <div class="mfoot">${nova ? '' : '<button class="btn danger" id="acDelA" style="margin-right:auto">Excluir ação</button>'}<button class="btn soft" id="mCancel">Cancelar</button><button class="btn blue" id="mOk">${nova ? 'Criar ação' : 'Salvar'}</button></div>`);
+  setTimeout(() => $('acNome').focus(), 50);
+  $('mCancel').onclick = closeModal;
+  if(!nova) $('acDelA').onclick = () => { if(!confirm(`Excluir a ação "${a.nome}" e as ${(a.rows || []).length} OS dela?`)) return; delete A()[a.id]; UI.acId = ''; save(); closeModal(); renderAcoes(); toast('Ação excluída'); };
+  $('mOk').onclick = () => {
+    const nome = $('acNome').value.trim(); if(!nome){ $('acNome').focus(); return; }
+    const o = a || {id:'a' + uidP(), criada:Date.now(), rows:[]};
+    Object.assign(o, {nome, tipo:$('acTipo').value.trim(), ini:$('acIni').value, fim:$('acFim').value, desc:$('acDesc').value.trim(), cor:document.querySelector('input[name=acCor]:checked')?.value || cor});
+    A()[o.id] = o; UI.acId = o.id; UI.acSt = ''; UI.acEq = ''; UI.acQ = ''; save(); closeModal(); renderAcoes(); toast(nova ? 'Ação criada' : 'Ação atualizada');
+  };
+}
+
+/* ---------- OS: inclusão manual / edição ---------- */
+function modalOS(r, keep){
+  const a = cur(); if(!a) return;
+  const novo = !r; r = r || {st:'pendente', data:keep?.data || todayISO(), equipe:keep?.equipe || ''};
+  openModal(`<h3>${novo ? 'Adicionar OS' : 'Editar OS ' + esc(osD(r.os))}</h3><div class="msub">${esc(a.nome)}${novo ? ' · se a OS existir no TOP 40, o PDE e o serviço são preenchidos sozinhos' : ''}</div>
+    <datalist id="acEqL">${eqNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+      <div class="field"><label>OS *</label><input id="acfOs" inputmode="numeric" value="${esc(r.os || '')}" ${novo ? '' : 'readonly'}></div>
+      <div class="field"><label>PDE</label><input id="acfPde" value="${esc(r.pde || '')}"></div>
+      <div class="field"><label>Equipe / colaborador</label><input id="acfEq" list="acEqL" value="${esc(r.equipe || '')}"></div>
+      <div class="field"><label>Data</label><input type="date" id="acfData" value="${r.data || ''}"></div>
+      <div class="field"><label>Serviço</label><input id="acfServ" value="${esc(r.servico || '')}"></div>
+      <div class="field"><label>Situação</label><select id="acfSt">${Object.entries(STA).map(([k, v]) => `<option value="${k}" ${r.st === k ? 'selected' : ''}>${v.l}</option>`).join('')}</select></div>
+      <div class="field"><label>Resultado</label><input id="acfRes" value="${esc(r.resultado || '')}"></div>
+      <div class="field"><label>Arrecadado (R$)</label><input id="acfArr" inputmode="decimal" value="${r.arrec ? String(r.arrec).replace('.', ',') : ''}" placeholder="0,00"></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label>Observação</label><input id="acfObs" value="${esc(r.obs || '')}"></div>
+    <div class="mfoot"><button class="btn soft" id="mCancel">Cancelar</button>${novo ? '<button class="btn" id="acSaveMore">Salvar e adicionar outra</button>' : ''}<button class="btn blue" id="mOk">Salvar</button></div>`);
+  setTimeout(() => $(novo ? 'acfOs' : 'acfRes').focus(), 50);
+  $('mCancel').onclick = closeModal;
+  if(novo) $('acfOs').addEventListener('change', () => { const t = S.rows[normOS($('acfOs').value)]; if(!t) return; if(!$('acfPde').value) $('acfPde').value = t.forn || ''; if(!$('acfServ').value) $('acfServ').value = t.servico || t.tipoCorte || ''; });
+  const grab = () => {
+    const os = normOS($('acfOs').value.trim()); if(!os){ $('acfOs').focus(); toast('Informe o número da OS'); return null; }
+    const o = {os, pde:$('acfPde').value.trim(), equipe:$('acfEq').value.trim(), data:$('acfData').value, servico:$('acfServ').value.trim(), st:$('acfSt').value, resultado:$('acfRes').value.trim(), arrec:toNum($('acfArr').value) || 0, obs:$('acfObs').value.trim()};
+    if(novo && a.rows.some(x => x.os === os)){ toast('Essa OS já está nesta ação — edite-a na lista'); return null; }
+    return o;
+  };
+  const put = o => { if(novo){ o.id = uidP(); a.rows.push(o); } else Object.assign(r, o); };
+  $('mOk').onclick = () => { const o = grab(); if(!o) return; put(o); save(); closeModal(); renderAcoes(); toast(novo ? 'OS adicionada' : 'OS atualizada'); };
+  if(novo) $('acSaveMore').onclick = () => { const o = grab(); if(!o) return; put(o); save(); renderAcoes(); modalOS(null, {data:o.data, equipe:o.equipe}); toast('OS ' + osD(o.os) + ' adicionada'); };
+}
+
+/* ---------- importação de Excel ---------- */
+const guessField = h => { const k = normKey(h); if(!k) return ''; for(const [f, al] of Object.entries(ALIAS)) if(al.includes(k)) return f; return ''; };
+async function importFile(file){
+  const a = cur(); if(!a) return;
+  let sheets; try{ sheets = await readAnySheet(file); }catch(e){ toast(e.message || 'Não consegui ler o arquivo'); return; }
+  const sh = [...sheets].sort((x, y) => y.rows.length - x.rows.length)[0];
+  if(!sh || sh.rows.length < 2){ toast('Planilha vazia'); return; }
+  let hi = 0, best = -1;
+  sh.rows.slice(0, 15).forEach((r, i) => { const n = new Set((r || []).map(guessField).filter(Boolean)).size; if(n > best){ best = n; hi = i; } });
+  const heads = (sh.rows[hi] || []).map(c => String(c ?? '').trim());
+  const body = sh.rows.slice(hi + 1).filter(r => r && r.some(c => c !== null && c !== ''));
+  const map = {}; FIELDS.forEach(([f]) => { const i = heads.findIndex(h => guessField(h) === f); map[f] = i; });
+  const opt = f => `<option value="-1">— não importar —</option>` + heads.map((h, i) => `<option value="${i}" ${map[f] === i ? 'selected' : ''}>${esc(h || 'Coluna ' + colL(i))}</option>`).join('');
+  openModal(`<h3>Importar para “${esc(a.nome)}”</h3><div class="msub">${esc(file.name)} · aba “${esc(sh.name)}” · ${body.length} linhas. Confira quais colunas correspondem a cada campo.</div>
+    <div class="ac-map">${FIELDS.map(([f, l, req]) => `<div class="field"><label>${l}${req ? ' *' : ''}</label><select data-acmap="${f}">${opt(f)}</select></div>`).join('')}</div>
+    <div class="field" style="margin-top:10px"><label>Prévia</label><div class="ac-prev" id="acPrev"></div></div>
+    <label class="pm-opt" style="margin-top:8px"><input type="checkbox" id="acUpd" checked> OS que já existem na ação são atualizadas (sem duplicar)</label>
+    <label class="pm-opt"><input type="checkbox" id="acClr"> Apagar as OS atuais da ação antes de importar</label>
+    <div class="mfoot"><button class="btn soft" id="mCancel">Cancelar</button><button class="btn blue" id="mOk">Importar</button></div>`);
+  $('modal').classList.add('wide');
+  const read = () => { const m = {}; document.querySelectorAll('[data-acmap]').forEach(s => m[s.dataset.acmap] = +s.value); return m; };
+  const parse = m => { const g = (r, f) => m[f] >= 0 ? r[m[f]] : null; const out = [];
+    for(const r of body){ const os = normOS(toId(g(r, 'os'))); if(!os) continue;
+      const res = String(g(r, 'resultado') ?? '').trim(), arr = toNum(g(r, 'arrec')) || 0;
+      out.push({os, pde:toId(g(r, 'pde')), equipe:String(g(r, 'equipe') ?? '').trim(), servico:String(g(r, 'servico') ?? '').trim(), resultado:res, arrec:arr, data:toISO(g(r, 'data')), obs:String(g(r, 'obs') ?? '').trim(), st:guessSt(res) === 'pendente' && arr > 0 ? 'executada' : guessSt(res)}); }
+    return out; };
+  const prev = () => { const m = read(), p = parse(m);
+    $('acPrev').innerHTML = !(m.os >= 0) ? '<span style="color:#B42318">Escolha a coluna da OS.</span>' : `<b>${p.length}</b> OS reconhecidas` + (p.length ? `<table class="mini"><tbody>${p.slice(0, 3).map(x => `<tr><td>${esc(osD(x.os))}</td><td>${esc(x.pde)}</td><td>${esc(x.equipe)}</td><td>${esc(x.resultado)}</td><td>${x.arrec ? brl2(x.arrec) : ''}</td></tr>`).join('')}</tbody></table>` : ''); };
+  prev(); document.querySelectorAll('[data-acmap]').forEach(s => s.onchange = prev);
+  $('mCancel').onclick = closeModal;
+  $('mOk').onclick = () => {
+    const m = read(); if(!(m.os >= 0)){ toast('Escolha a coluna da OS'); return; }
+    const p = parse(m); if(!p.length){ toast('Nenhuma OS encontrada nessa coluna'); return; }
+    if($('acClr').checked) a.rows = [];
+    const idx = new Map(a.rows.map(x => [x.os, x])); let add = 0, upd = 0, skip = 0;
+    for(const x of p){ const ex = idx.get(x.os);
+      if(ex){ if(!$('acUpd').checked){ skip++; continue; } for(const [k, v] of Object.entries(x)) if(v !== '' && v !== null && !(k === 'st' && v === 'pendente' && ex.st !== 'pendente')) ex[k] = v; upd++; }
+      else { const t = S.rows[x.os]; if(t){ x.pde ||= t.forn || ''; x.servico ||= t.servico || ''; } x.id = uidP(); a.rows.push(x); idx.set(x.os, x); add++; } }
+    UI.acSt = ''; UI.acEq = ''; UI.acQ = ''; save(); closeModal(); renderAcoes();
+    toast(`Importado: ${add} novas${upd ? ' · ' + upd + ' atualizadas' : ''}${skip ? ' · ' + skip + ' ignoradas' : ''}`);
+  };
+}
+
+/* ---------- Excel: modelo e exportação ---------- */
+function xlsxModelo(){
+  const B = new XlsxBook(), sh = B.addSheet('Modelo', {tab:'2F6BFF', grid:true});
+  const cols = [['OS', 16], ['PDE', 14], ['EQUIPE', 24], ['SERVIÇO', 26], ['RESULTADO', 28], ['ARRECADADO', 14], ['DATA', 12], ['OBSERVAÇÃO', 34]];
+  const sH = B.style({font:{b:1, sz:10, color:XC.white}, fill:XC.ink, align:{h:'center', v:'center'}});
+  cols.forEach(([h, w], i) => { sh.set(1, i, h, sH); sh.cols[i] = w; }); sh.heights[1] = 24;
+  const ex = [['0261000001', '1234567', 'Ana & Bruno', 'Corte', 'Corte executado', 0, '09/12/2026', 'Exemplo — apague esta linha'], ['0261000002', '7654321', 'Caio & Dani', 'Corte', 'Cliente pagou via POS', 350.5, '09/12/2026', '']];
+  ex.forEach((r, ri) => r.forEach((v, i) => sh.set(2 + ri, i, v, B.style({font:{sz:10, color:ri ? XC.ink : XC.gray}}))));
+  sh.freeze = {row:1, col:0};
+  download(B.toBlob(), 'Modelo_Importacao_Acao.xlsx'); toast('Planilha modelo baixada');
+}
+function xlsxExport(){
+  const a = cur(); if(!a || !(a.rows || []).length){ toast('Nenhuma OS para exportar'); return; }
+  const B = new XlsxBook(), s = sumA(a.rows), now = new Date();
+  const cols = [
+    {h:'OS', w:14, v:r => osD(r.os), b:1}, {h:'PDE', w:13, v:r => r.pde || '', c:1}, {h:'Equipe', w:24, v:r => r.equipe || ''},
+    {h:'Serviço', w:24, v:r => r.servico || ''}, {h:'Resultado', w:30, v:r => r.resultado || '', t:'wrap'},
+    {h:'Situação', w:15, v:r => STA[r.st]?.l || '', c:1}, {h:'Arrecadado', w:14, v:r => r.arrec || 0, t:'money'},
+    {h:'Data', w:12, v:r => fmtD(r.data), c:1}, {h:'Observação', w:34, v:r => r.obs || '', t:'wrap'}];
+  detailSheet(B, a.nome, (a.cor || '#2F6BFF').slice(1), a.nome, `${s.n} OS  ·  ${s.ex} executadas  ·  ${s.nao} não executadas  ·  ${s.pen} pendentes  ·  Arrecadado ${brl2(s.arr)}  ·  Gerado em ${now.toLocaleDateString('pt-BR')}`, cols, a.rows);
+  download(B.toBlob(), `Acao_${a.nome.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_')}_${todayISO()}.xlsx`); toast('Excel gerado');
+}
+
+/* ---------- eventos ---------- */
+const root = document.querySelector('section[data-view="acoes"]');
+root.addEventListener('click', e => {
+  const t = e.target; let b;
+  if(t.closest('#acNew')){ modalAcao(null); return; }
+  if((b = t.closest('[data-acsel]'))){ UI.acId = b.dataset.acsel; UI.acSt = ''; UI.acEq = ''; UI.acQ = ''; UI.acShow = 200; renderAcoes(); return; }
+  if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
+    if(k === 'new') modalAcao(null); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
+    else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport(); return; }
+  if((b = t.closest('[data-acst]'))){ UI.acSt = b.dataset.acst; UI.acShow = 200; renderAcMain(); return; }
+  if((b = t.closest('[data-aceq]'))){ UI.acEq = UI.acEq === b.dataset.aceq ? '' : b.dataset.aceq; UI.acShow = 200; renderAcMain(); return; }
+  if(t.closest('[data-acmore]')){ UI.acShow += 300; renderAcTbl(); return; }
+  if((b = t.closest('[data-acedit]'))){ const r = cur()?.rows.find(x => x.id === b.dataset.acedit); if(r) modalOS(r); return; }
+  if((b = t.closest('[data-acdel]'))){ const a = cur(), r = a?.rows.find(x => x.id === b.dataset.acdel); if(!r || !confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; a.rows = a.rows.filter(x => x !== r); save(); renderAcoes(); return; }
+});
+root.addEventListener('change', e => {
+  const s = e.target.closest('[data-acstset]'); if(!s) return;
+  const r = cur()?.rows.find(x => x.id === s.dataset.acstset); if(!r) return;
+  r.st = s.value; save(); renderAcoes();
+});
+let qT; root.addEventListener('input', e => { if(e.target.id !== 'acQ') return; clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { UI.acQ = v; UI.acShow = 200; renderAcTbl(); }, 150); });
+$('acFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if(f) importFile(f); });
+
+/* ---------- integração: telas, abas do topo e menu ---------- */
+TITLES.acoes = ['Ações especiais · lista própria, importação e inclusão manual', 'Ações'];
+window.renderAcoes = renderAcoes;
+const _shellAc = renderShell;
+renderShell = function(){
+  _shellAc();
+  const on = UI.view === 'acoes';
+  document.querySelectorAll('[data-top]').forEach(b => b.classList.toggle('active', (b.dataset.top === 'acoes') === on));
+  $('regTabs').style.visibility = on ? 'hidden' : '';
+  const hr = document.querySelector('.head-right'); if(hr) hr.style.display = on ? 'none' : '';
+  if(on) $('eyebrow').textContent = TITLES.acoes[0];
+  if(!on) UI.lastTop = UI.view;
+  const nv = $('navAcoes'); if(nv) nv.textContent = acList().length || '';
+};
+const _allAc = renderAll;
+renderAll = function(){ _allAc(); if(UI.view === 'acoes') renderAcoes(); };
+document.querySelectorAll('[data-top]').forEach(b => b.addEventListener('click', () => setView(b.dataset.top === 'acoes' ? 'acoes' : (UI.lastTop && UI.lastTop !== 'acoes' ? UI.lastTop : 'overview'))));
 })();
 </script>
 </body>
