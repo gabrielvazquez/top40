@@ -1151,7 +1151,8 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
 .ax-card b{font-size:14.5px;font-weight:650}.ax-card span{font-size:12px;color:var(--ink2)}
 .ax-card.on{background:var(--ink);color:#fff}.ax-card.on span{color:#C9C9D1}
 .ax-main{display:flex;flex-direction:column;gap:12px;min-width:0}
-.ax-head{padding:18px 22px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%)}
+.ax-crumb{margin-top:10px;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.ax-head{padding:18px 22px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%)}
 .ax-title{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
 .ax-title h2{font-size:24px;font-weight:650;letter-spacing:-.02em;margin:2px 0}
 .ax-eb{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--ax1))}
@@ -1235,6 +1236,21 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
 .ax-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink3)}
 .ax-form input,.ax-form select{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
 .ax-implog{display:flex;flex-direction:column;gap:6px;font-size:13px;margin-top:10px}.ax-implog .bad{color:#B42318}
+body.mode-ac .side>.week-card,body.mode-ac #nav,body.mode-ac .side-foot .row:first-child,body.mode-ac .topbar .search{display:none!important}
+#acSide{display:none}body.mode-ac #acSide{display:flex}
+.ax-nav .ax-act{display:flex;align-items:center;gap:10px}
+.ax-nav .ax-act .dt{width:10px;height:10px;border-radius:4px;background:var(--c);flex:0 0 10px}
+.ax-nav .ax-act .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-nav .ax-act .ct{font-size:11px;color:var(--ink3)}
+.ax-nav .ax-act.on{background:var(--soft);color:var(--ink);font-weight:600}
+.ax-nav .ax-subs{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 17px;padding-left:10px;border-left:2px solid var(--line)}
+.ax-nav .ax-subs .nav-item{padding:7px 10px;font-size:13px}
+.ax-nav .ax-subs .nav-item.active{color:var(--ax1);font-weight:600;background:#F5F0FF}
+.ax-nav .ax-subs .nav-item span{margin-left:auto;font-size:11px;color:var(--ink3)}
+.ax-nav .ax-new2{color:var(--ax1);font-weight:600}
+.ax-nav svg{width:17px;height:17px;flex:0 0 17px}
+.ax-provs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+.ax-provs select,.ax-provs input{border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;background:#fff;outline:none;font-family:inherit}
 @media (max-width:1100px){.ax-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ax-c4,.ax-c6,.ax-c8{grid-column:span 12}}
 @media (max-width:640px){.ax-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-form3,.ax-form{grid-template-columns:1fr}}
 </style>
@@ -1262,17 +1278,18 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
       <button class="nav-item" data-view="programacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 17h6"/></svg>Programação<span class="cnt" id="navProg"></span></button>
       <button class="nav-item" data-view="controle" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 13 2 2 4-4"/></svg>Controle diário<span class="cnt" id="navCtrl"></span></button>
       <button class="nav-item" data-view="colaboradores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.5 4.5 4"/></svg>Colaboradores<span class="cnt" id="navColab"></span></button>
-      <button class="nav-item" data-view="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg>Ações<span class="cnt" id="navAcoes"></span></button>
+      <button class="nav-item" data-view="acoes" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg>Ações<span class="cnt" id="navAcoes"></span></button>
       <div class="grp">Dados</div>
       <button class="nav-item" data-view="uploads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Uploads</button>
       <button class="nav-item" data-action="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13l3 4m0-4-3 4M14 13h3M14 17h3"/></svg>Exportar Excel</button>
       <button class="nav-item" data-view="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configurações</button>
     </nav>
+    <nav class="nav ax-nav" id="acSide"></nav>
     <div class="side-foot">
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.1</span></div>
     </div>
   </aside>
 
@@ -1590,7 +1607,6 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
 
     <!-- ===== AÇÕES ===== -->
     <section class="view" data-view="acoes">
-      <div class="ax-strip"><button class="ax-new" id="acNew">＋ Nova ação</button><div class="ax-list" id="acList"></div></div>
       <div class="ax-main" id="acMain"></div>
       <input type="file" id="acFile" accept=".xlsx,.xlsm,.xls,.csv" multiple hidden>
     </section>
@@ -6645,14 +6661,32 @@ function renderAcoes(){
   let ch = 0; L.forEach(a => ch += migrate(a)); if(ch) save();
   if(UI.acId && !A()[UI.acId]) UI.acId = '';
   if(!UI.acId && L.length) UI.acId = L[0].id;
-  $('acList').innerHTML = L.map(a => { const s = stat(a.rows);
-    return `<button class="ax-card ${a.id === UI.acId ? 'on' : ''}" data-acsel="${a.id}" style="--c:${a.cor}"><b>${esc(a.nome)}</b><span>${intf(s.n)} OS · ${s.ef}% efetiv.</span><span class="sub2">${a.ini ? fmtDs(a.ini) + (a.fim ? '–' + fmtDs(a.fim) : '') : (a.tipo || 'sem período')}</span></button>`; }).join('');
-  renderAcMain();
+  renderAcMain(); renderAcSide();
   const nv = $('navAcoes'); if(nv) nv.textContent = L.length || '';
+}
+const IC = {
+  visao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
+  ordens:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  mapa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+  loc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  imp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>',
+  tpl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>'
+};
+function renderAcSide(){
+  const N = $('acSide'); if(!N) return;
+  const L = acList(), a = cur(), rows = a ? fRows() : [];
+  const geoPend = a ? new Set(rows.filter(r => r.end && !geoOf(r)?.lat).map(akey)).size : 0;
+  N.innerHTML = `<div class="grp">Ações</div>` + (L.length ? L.map(x => `<button class="nav-item ax-act ${x.id === UI.acId ? 'on' : ''}" data-acsel="${x.id}" style="--c:${x.cor}"><span class="dt"></span><span class="nm">${esc(x.nome)}</span><span class="ct">${intf(x.rows.length)}</span></button>` +
+      (x.id === UI.acId ? `<div class="ax-subs">${[['visao', 'Visão geral'], ['ordens', 'Ordens', rows.length], ['mapa', 'Mapa'], ['loc', 'Localização', geoPend || '']].map(([k, l, n]) => `<button class="nav-item ${UI.acTab === k ? 'active' : ''}" data-actab="${k}">${IC[k]}${l}${n ? `<span>${intf(n)}</span>` : ''}</button>`).join('')}</div>` : '')).join('')
+      + `<button class="nav-item ax-new2" data-acact="new">${IC.add}Nova ação</button>` : '<div class="sub2" style="padding:4px 12px">Nenhuma ação ainda</div>')
+    + (a ? `<div class="grp">Dados</div>` + [['imp', 'Importar Execuções'], ['add', 'Adicionar OS manual'], ['tpl', 'Planilha modelo'], ['exp', 'Exportar Excel'], ['edit', 'Editar ação']].map(([k, l]) => `<button class="nav-item" data-acact="${k}">${IC[k]}${l}</button>`).join('') : '');
 }
 function renderAcMain(){
   const a = cur(), M = $('acMain');
-  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Ações</h3><p>Aqui ficam as ações especiais, separadas do TOP 40 (ex.: ação noturna, mutirão, passeio). Cada ação tem sua lista de OS, com <b>importação da planilha de Execuções</b> (mesmo molde da produtividade) e <b>inclusão manual</b>. Tem gráficos, mapa e localização dos endereços.</p><button class="btn blue" data-acact="new">＋ Criar a primeira ação</button></div>`; return; }
+  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Comece criando uma ação</h3><p>Aqui ficam as ações especiais (ex.: ação noturna, mutirão, passeio). Cada ação tem sua lista de OS, com <b>importação da planilha de Execuções</b> e <b>inclusão manual</b>. Tem gráficos, mapa e localização dos endereços.</p><button class="btn blue" data-acact="new">＋ Criar a primeira ação</button></div>`; return; }
   const all = a.rows, rows = fRows(), s = stat(rows), f = F();
   const servs = [...new Set(all.map(servName))].sort(), fams = [...new Set(all.map(r => clean(r.fam)).filter(Boolean))].sort();
   const eqs = [...new Set(all.map(eqName))].sort(), bairros = [...new Set(all.map(r => titleCase(clean(r.bairro))).filter(Boolean))].sort();
@@ -6661,8 +6695,8 @@ function renderAcMain(){
   const opt = (k, L, l) => `<select class="ax-sel ${f[k] ? 'on' : ''}" data-axf="${k}"><option value="">${l}</option>${L.map(x => `<option ${f[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
   M.innerHTML = `<div class="card ax-head" style="--c:${a.cor}">
       <div class="ax-title"><div><span class="ax-eb">Ação${a.tipo ? ' · ' + esc(a.tipo) : ''}</span><h2>${esc(a.nome)}</h2><span class="sub2">${a.ini ? fmtD(a.ini) + (a.fim ? ' a ' + fmtD(a.fim) : '') : 'sem período definido'}${a.desc ? ' · ' + esc(a.desc) : ''} · ${intf(all.length)} OS na ação</span></div>
-        <div class="ac-acts"><button class="btn sm ax-pri" data-acact="imp">⬆ Importar Execuções</button><button class="btn sm" data-acact="add">＋ OS manual</button><button class="btn ghost sm" data-acact="tpl">Planilha modelo</button><button class="btn ghost sm" data-acact="exp">⬇ Excel</button><button class="btn ghost sm" data-acact="edit">✎</button></div></div>
-      <div class="ax-tabs">${[['visao', 'Visão geral'], ['ordens', 'Ordens', rows.length], ['mapa', 'Mapa'], ['loc', 'Localização', geoPend || '']].map(([k, l, n]) => `<button class="${UI.acTab === k ? 'on' : ''}" data-actab="${k}">${l}${n !== undefined && n !== '' ? ` <span>${intf(n)}</span>` : ''}</button>`).join('')}</div>
+        <div class="ac-acts"><button class="btn sm ax-pri" data-acact="imp">⬆ Importar Execuções</button></div></div>
+      <div class="ax-crumb">${{visao:'Visão geral', ordens:'Ordens', mapa:'Mapa', loc:'Localização'}[UI.acTab]}</div>
     </div>
     <div class="ax-filters">
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
@@ -6738,10 +6772,11 @@ function renderLoc(B, rows){
   const prov = typeof GEO_PROV !== 'undefined' ? GEO_PROV[GEO.prov]?.l : '';
   const list = gs.filter(x => !(geoOf(x.r)?.lat != null)).slice(0, 200);
   B.innerHTML = `<div class="ax-grid"><div class="card ax-c12">
-      <div class="ax-ch"><h3>Localização dos endereços</h3><span class="sub2">o mesmo serviço de mapas do TOP 40 (${esc(prov || '')}) · troque em Localização do TOP 40</span></div>
+      <div class="ax-ch"><h3>Localização dos endereços</h3><span class="sub2">serviço de mapas: ${esc(prov || '')}</span></div>
       <div class="ax-locbar"><div class="ax-prog"><i style="width:${p}%"></i></div><b>${p}%</b></div>
       <div class="ax-locn"><span><b>${intf(gs.length)}</b> endereços diferentes</span><span style="color:${AST.arrecadada.fg}"><b>${intf(ok.length)}</b> localizados</span><span><b>${intf(pend)}</b> na fila</span><span style="color:${AST.nao_executada.fg}"><b>${intf(fail.length)}</b> não encontrados</span>${semEnd ? `<span><b>${intf(semEnd)}</b> OS sem endereço</span>` : ''}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${AXQ.running ? `<button class="btn sm" data-axgeo="pause">⏸ Pausar (${AXQ.done}/${AXQ.total})</button>` : `<button class="btn sm ax-pri" data-axgeo="go" ${pend || fail.length ? '' : 'disabled'}>📍 Localizar ${intf(pend)} endereços</button>${fail.length ? '<button class="btn ghost sm" data-axgeo="retry">Tentar de novo os não encontrados</button>' : ''}`}</div>
+      <div class="ax-provs">Serviço de mapas <select id="axProv">${Object.entries(GEO_PROV).map(([k, v]) => `<option value="${k}" ${GEO.prov === k ? 'selected' : ''}>${esc(v.l)}</option>`).join('')}</select>${GEO_PROV[GEO.prov].key ? `<input id="axKey" placeholder="Chave da API" value="${esc(GEO.key || '')}">` : ''}</div>
       ${AXQ.msg ? `<div class="sub2" style="color:#B42318;margin-top:8px">${esc(AXQ.msg)}</div>` : ''}
       ${pend > 300 && GEO.prov === 'nominatim' ? `<div class="sub2" style="margin-top:8px">Com o OpenStreetMap grátis são ~1 endereço por segundo (${Math.ceil(pend * 1.3 / 60)} min). Pode deixar rodando e usar o painel normalmente.</div>` : ''}
     </div>
@@ -6752,7 +6787,7 @@ function renderLoc(B, rows){
 async function geoRun(retry){
   if(AXQ.running) return;
   if(typeof geocodeOne !== 'function'){ toast('Serviço de mapas indisponível'); return; }
-  if(GEO_PROV[GEO.prov].key && !GEO.key){ AXQ.msg = 'Informe a chave da API em Localização do TOP 40.'; renderAcMain(); return; }
+  if(GEO_PROV[GEO.prov].key && !GEO.key){ AXQ.msg = 'Informe a chave da API do serviço de mapas.'; renderAcMain(); return; }
   const a = cur(); if(!a) return;
   if(retry) addrGroups(a.rows).forEach(x => { if(G()[x.k]?.fail) delete G()[x.k]; });
   const q = addrGroups(a.rows).filter(x => !(geoOf(x.r)?.lat != null) && !G()[x.k]?.fail);
@@ -6785,7 +6820,6 @@ function openOS(id){
     <div class="ax-sec"><h4>Datas</h4>${kv([['Competência', dtTxt(r.dtComp)], ['Agendada', dtTxt(r.dtAg)], ['Planejamento', dtTxt(r.dtPlan)], ['Início', dtTxt(r.dtIni)], ['Fim', dtTxt(r.dtFim)], ['Tempo efetivo', esc(tefTxt(r.tEf))], ['Tempo desde a competência', esc(clean(r.tExec))]])}</div>
     <div class="ax-sec"><h4>Serviço</h4>${kv([['Descrição TSS', esc(titleCase(servName(r)))], ['Família', esc(titleCase(clean(r.fam)))], ['Iniciativa', esc(titleCase(clean(r.inic)))], ['Solicitante', esc(r.solic || '')]])}${r.acat ? `<div class="ax-nota">Acatamento: ${esc(clean(r.acat))}</div>` : ''}</div>
     ${(r.prev || []).length ? `<div class="ax-sec"><h4>Visitas anteriores</h4>${r.prev.map(p => `<div class="ax-prevv"><span>${dtTxt(p.dtFim)}</span><b>${esc(titleCase(clean(p.res)))}</b><span>${esc(p.eq ? titleCase(p.eq) : '')}</span></div>`).join('')}</div>` : ''}
-    ${t ? `<div class="ax-sec"><h4>Também está no TOP 40</h4>${kv([['Titular', esc(t.titular || '')], ['Débito', brl2(t.debTotal)], ['Status no TOP 40', esc(ST[t._st]?.l || '')]])}</div>` : ''}
     <div class="ax-sec"><h4>Ajustes manuais</h4>
       <div class="ax-form">
         <label>Situação<select id="axStMan"><option value="">Automática (pelo resultado) — ${AST[clsOf(r.res, r.stOS)].l}</option>${AORD.filter(k => k !== 'arrecadada').map(k => `<option value="${k}" ${r.stMan === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select></label>
@@ -6831,7 +6865,7 @@ function modalOS(r, keep){
   const novo = !r; r = r || {dtFim:keep?.dtFim || '', eq:keep?.eq || '', mun:'SÃO PAULO', stOS:'Fechada', serv:keep?.serv || ''};
   const dl = (id, L) => `<datalist id="${id}">${[...new Set(L.filter(Boolean))].sort().slice(0, 300).map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
   const fld = (id, l, v, ex = '') => `<div class="field"><label>${l}</label><input id="${id}" value="${esc(v || '')}" ${ex}></div>`;
-  openModal(`<h3>${novo ? 'Adicionar OS' : 'Editar OS ' + esc(osD(r.os))}</h3><div class="msub">${esc(a.nome)}${novo ? ' · se a OS estiver no TOP 40, PDE, endereço e serviço vêm sozinhos' : ''}</div>
+  openModal(`<h3>${novo ? 'Adicionar OS' : 'Editar OS ' + esc(osD(r.os))}</h3><div class="msub">${esc(a.nome)}</div>
     ${dl('axEqL', [...a.rows.map(x => x.eq), ...peopleArr().map(p => p.nome || p.name)])}${dl('axSvL', a.rows.map(x => x.serv))}${dl('axResL', a.rows.map(x => x.res))}${dl('axBaL', a.rows.map(x => x.bairro))}
     <div class="ax-form3" style="margin-top:12px">
       ${fld('afOs', 'OS *', r.os, `inputmode="numeric" ${novo ? '' : 'readonly'}`)}${fld('afPde', 'PDE / Fornecimento', r.pde)}${fld('afServ', 'Serviço (Descrição TSS)', r.serv, 'list="axSvL"')}
@@ -6976,9 +7010,8 @@ document.addEventListener('click', e => {
   if((b = t.closest('[data-axpick]'))){ e.preventDefault(); closeModal(); UI.acPick = b.dataset.axpick; UI.acTab = 'mapa'; renderAcMain(); return; }
   if(t.closest('[data-axpickx]')){ e.preventDefault(); UI.acPick = ''; renderAcMain(); return; }
 }, true);
-root.addEventListener('click', e => {
+const onClick = e => {
   const t = e.target; let b;
-  if(t.closest('#acNew')){ modalAcao(null); return; }
   if((b = t.closest('[data-acsel]'))){ UI.acId = b.dataset.acsel; UI.acF = {}; UI.acShow = 150; UI.acPick = ''; renderAcoes(); return; }
   if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
     if(k === 'new') modalAcao(null); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
@@ -6994,18 +7027,24 @@ root.addEventListener('click', e => {
   if(t.closest('[data-acmore]')){ UI.acShow += 300; renderAcBody(); return; }
   if((b = t.closest('[data-acedit]'))){ const r = cur()?.rows.find(x => x.id === b.dataset.acedit); if(r) modalOS(r); return; }
   if((b = t.closest('[data-axgeo]'))){ const k = b.dataset.axgeo; if(k === 'pause'){ AXQ.paused = true; } else geoRun(k === 'retry'); return; }
-});
-root.addEventListener('change', e => { const s = e.target.closest('[data-axf]'); if(s) setF(s.dataset.axf, s.value); });
+};
+root.addEventListener('click', onClick); $('acSide').addEventListener('click', e => { onClick(e); if(e.target.closest('[data-actab],[data-acsel]')) $('side').classList.remove('open'); });
+root.addEventListener('change', async e => { const s = e.target.closest('[data-axf]'); if(s) return setF(s.dataset.axf, s.value);
+  if(e.target.id === 'axProv'){ GEO.prov = e.target.value; await DB.set('geocfg', GEO); renderAcBody(); }
+  if(e.target.id === 'axKey'){ GEO.key = e.target.value.trim(); await DB.set('geocfg', GEO); } });
 let qT; root.addEventListener('input', e => { if(e.target.id !== 'acQ') return; clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { UI.acF.q = v; if(!v) delete UI.acF.q; UI.acShow = 150; renderAcBody(); }, 220); });
 $('acFile').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if(f.length) importFiles(f); });
 
 /* ---------- integração: telas, abas do topo e menu ---------- */
-TITLES.acoes = ['Ações especiais · lista própria, importação de Execuções e inclusão manual', 'Ações'];
+TITLES.acoes = ['Ações especiais · importação de Execuções e inclusão manual', 'Ações'];
 window.renderAcoes = renderAcoes;
 const _shellAc = renderShell;
 renderShell = function(){
   _shellAc();
   const on = UI.view === 'acoes';
+  document.body.classList.toggle('mode-ac', on);
+  const br = document.querySelector('.brand div:last-child'); if(br) br.innerHTML = on ? '<b>Ações</b><small>Ações especiais</small>' : '<b>TOP 40</b><small>Cortes &amp; Supressões</small>';
+  if(on) renderAcSide();
   document.querySelectorAll('[data-top]').forEach(b => b.classList.toggle('active', (b.dataset.top === 'acoes') === on));
   $('regTabs').style.visibility = on ? 'hidden' : '';
   const hr = document.querySelector('.head-right'); if(hr) hr.style.display = on ? 'none' : '';
