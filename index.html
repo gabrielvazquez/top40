@@ -1151,6 +1151,22 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
 .ax-card b{font-size:14.5px;font-weight:650}.ax-card span{font-size:12px;color:var(--ink2)}
 .ax-card.on{background:var(--ink);color:#fff}.ax-card.on span{color:#C9C9D1}
 .ax-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ax-hero{border-radius:26px;padding:22px 24px 18px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--c) 55%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 18px 40px -22px var(--c);position:relative;overflow:hidden}
+.ax-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.ax-hero-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;position:relative;z-index:1}
+.ax-hero-id{display:flex;gap:14px;align-items:center}
+.ax-badge{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:20px;font-weight:750;letter-spacing:.02em}
+.ax-chips{display:flex;gap:6px;flex-wrap:wrap}.ax-chips span{font-size:11px;font-weight:650;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px}
+.ax-hero h2{font-size:30px;font-weight:750;letter-spacing:-.02em;margin:6px 0 0;line-height:1.1}
+.ax-desc{font-size:13px;opacity:.85;margin-top:4px}
+.ax-imp{background:#fff!important;color:var(--c)!important;border:none!important;font-weight:650}
+.ax-hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.ax-hero-stats>div{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;min-width:96px}
+.ax-hero-stats b{font-size:22px;font-weight:700;line-height:1.1}.ax-hero-stats span{font-size:11.5px;opacity:.85}
+.ax-hero-stats .ax-ring{flex-direction:row;align-items:center;gap:10px;position:relative;padding:6px 16px 6px 8px}
+.ax-ring b{position:absolute;left:8px;width:64px;text-align:center;font-size:15px}.ax-ring span{margin-left:2px}
+.ax-hero-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:16px;background:rgba(255,255,255,.2);gap:2px;position:relative;z-index:1}
+.ax-hero-bar i{display:block;height:100%}
 .ax-crumb{margin-top:10px;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 .ax-head{padding:18px 22px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%)}
 .ax-title{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
@@ -1236,6 +1252,8 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
 .ax-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink3)}
 .ax-form input,.ax-form select{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
 .ax-implog{display:flex;flex-direction:column;gap:6px;font-size:13px;margin-top:10px}.ax-implog .bad{color:#B42318}
+.topbar .search,#regTabs,#regSel{display:none!important}
+#btnUpload{margin-left:auto}
 body.mode-ac .side>.week-card,body.mode-ac #nav,body.mode-ac .side-foot .row:first-child,body.mode-ac .topbar .search{display:none!important}
 #acSide{display:none}body.mode-ac #acSide{display:flex}
 .ax-nav .ax-act{display:flex;align-items:center;gap:10px}
@@ -1249,6 +1267,12 @@ body.mode-ac .side>.week-card,body.mode-ac #nav,body.mode-ac .side-foot .row:fir
 .ax-nav .ax-subs .nav-item span{margin-left:auto;font-size:11px;color:var(--ink3)}
 .ax-nav .ax-new2{color:var(--ax1);font-weight:600}
 .ax-nav svg{width:17px;height:17px;flex:0 0 17px}
+.ax-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ax-opt{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.ax-opt:hover{border-color:var(--ax1);background:#FBF9FF}
+.ax-opt .ic{width:34px;height:34px;border-radius:10px;background:#F5F0FF;color:var(--ax1);display:grid;place-items:center;margin-bottom:4px}.ax-opt .ic svg{width:18px;height:18px}
+.ax-opt b{font-size:14px}.ax-opt small{font-size:12px;color:var(--ink3);line-height:1.4}
+.ax-opt.warn .ic{background:#FFF0E5;color:#C2410C}.ax-opt.warn:hover{border-color:#F97316;background:#FFF8F2}
 .ax-provs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink2)}
 .ax-provs select,.ax-provs input{border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;background:#fff;outline:none;font-family:inherit}
 @media (max-width:1100px){.ax-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ax-c4,.ax-c6,.ax-c8{grid-column:span 12}}
@@ -1289,7 +1313,7 @@ body.mode-ac .side>.week-card,body.mode-ac #nav,body.mode-ac .side-foot .row:fir
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.1</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.2</span></div>
     </div>
   </aside>
 
@@ -6623,6 +6647,7 @@ function donut(s){
 function daysChart(rows){
   const by = countBy(rows.filter(dDay), dDay), ds = Object.keys(by).sort();
   if(!ds.length) return '<div class="ax-empty">Sem datas de execução</div>';
+  if(ds.length === 1) return hourStack(rows, ds[0]);
   let days = []; for(let d = ds[0]; d <= ds[ds.length - 1] && days.length < 62; d = addDays(d, 1)) days.push(d);
   const mx = Math.max(1, ...days.map(d => (by[d] || []).length)), W = Math.max(days.length * 22, 720), H = 190, bw = Math.min(34, W / days.length * .62);
   const bars = days.map((d, i) => { const L = by[d] || [], x = i * (W / days.length) + (W / days.length - bw) / 2; let y = H - 22;
@@ -6631,6 +6656,17 @@ function daysChart(rows){
     const lb = days.length <= 14 || i % Math.ceil(days.length / 12) === 0 ? `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8A8A96">${fmtDs(d)}</text>` : '';
     return `<g data-tip="${tip}"><rect x="${x - 2}" y="0" width="${bw + 4}" height="${H - 22}" fill="transparent"/>${rs}${L.length && days.length <= 31 ? `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="9" fill="#5E5E6A">${L.length}</text>` : ''}${lb}</g>`; }).join('');
   return `<div class="ax-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${Math.min(W, days.length * 22)}px;display:block">${bars}</svg></div>`;
+}
+function hourStack(rows, d){
+  const by = {}; rows.forEach(r => { const t = r.dtFim || r.dtIni; if(t && t.length > 12) (by[+t.slice(11, 13)] ||= []).push(r); });
+  const hs = Object.keys(by).map(Number); if(!hs.length) return '<div class="ax-empty">Sem horários</div>';
+  const h0 = Math.min(...hs, 7), h1 = Math.max(...hs, 18), L = []; for(let h = h0; h <= h1; h++) L.push(h);
+  const mx = Math.max(...L.map(h => (by[h] || []).length)), W = 720, H = 190, cw = W / L.length, bw = Math.min(34, cw * .62);
+  const bars = L.map((h, i) => { const rs = by[h] || [], c = countBy(rs, stOf), x = i * cw + (cw - bw) / 2; let y = H - 22;
+    const tip = `${String(h).padStart(2, '0')}h – ${String(h + 1).padStart(2, '0')}h<br><b>${rs.length} OS</b>` + AORD.filter(k => c[k]).map(k => `<br>${AST[k].l}: ${c[k].length}`).join('');
+    const seg = AORD.filter(k => c[k]).map(k => { const hh = c[k].length / mx * (H - 40); y -= hh; return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(hh - 1, 0)}" fill="${AST[k].c}" rx="2"/>`; }).join('');
+    return `<g data-tip="${tip}"><rect x="${i * cw}" y="0" width="${cw}" height="${H - 22}" fill="transparent"/>${seg}${rs.length ? `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="9.5" fill="#5E5E6A">${rs.length}</text>` : ''}<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8A8A96">${String(h).padStart(2, '0')}h</text></g>`; }).join('');
+  return `<div class="sub2" style="margin:-6px 0 6px">Um dia só (${fmtD(d)}) — mostrando por hora</div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${bars}</svg>`;
 }
 function hbars(groups, opt = {}){
   const L = Object.entries(groups).map(([k, rows]) => ({k, rows, s:stat(rows)})).sort((a, b) => b.s.n - a.s.n).slice(0, opt.max || 12);
@@ -6673,6 +6709,10 @@ const IC = {
   add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>',
   tpl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>',
+  cfg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  clr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  delA:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>'
 };
 function renderAcSide(){
@@ -6682,7 +6722,7 @@ function renderAcSide(){
   N.innerHTML = `<div class="grp">Ações</div>` + (L.length ? L.map(x => `<button class="nav-item ax-act ${x.id === UI.acId ? 'on' : ''}" data-acsel="${x.id}" style="--c:${x.cor}"><span class="dt"></span><span class="nm">${esc(x.nome)}</span><span class="ct">${intf(x.rows.length)}</span></button>` +
       (x.id === UI.acId ? `<div class="ax-subs">${[['visao', 'Visão geral'], ['ordens', 'Ordens', rows.length], ['mapa', 'Mapa'], ['loc', 'Localização', geoPend || '']].map(([k, l, n]) => `<button class="nav-item ${UI.acTab === k ? 'active' : ''}" data-actab="${k}">${IC[k]}${l}${n ? `<span>${intf(n)}</span>` : ''}</button>`).join('')}</div>` : '')).join('')
       + `<button class="nav-item ax-new2" data-acact="new">${IC.add}Nova ação</button>` : '<div class="sub2" style="padding:4px 12px">Nenhuma ação ainda</div>')
-    + (a ? `<div class="grp">Dados</div>` + [['imp', 'Importar Execuções'], ['add', 'Adicionar OS manual'], ['tpl', 'Planilha modelo'], ['exp', 'Exportar Excel'], ['edit', 'Editar ação']].map(([k, l]) => `<button class="nav-item" data-acact="${k}">${IC[k]}${l}</button>`).join('') : '');
+    + (a ? `<div class="grp">Ajustes</div><button class="nav-item ${UI.acTab === 'config' ? 'active' : ''}" data-actab="config">${IC.cfg}Configurações</button>` : '');
 }
 function renderAcMain(){
   const a = cur(), M = $('acMain');
@@ -6693,12 +6733,22 @@ function renderAcMain(){
   const geoPend = new Set(rows.filter(r => r.end && !geoOf(r)?.lat).map(akey)).size;
   const nf = ['st', 'serv', 'fam', 'eq', 'bairro', 'rep', 'de', 'ate', 'q'].filter(k => f[k]).length;
   const opt = (k, L, l) => `<select class="ax-sel ${f[k] ? 'on' : ''}" data-axf="${k}"><option value="">${l}</option>${L.map(x => `<option ${f[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-  M.innerHTML = `<div class="card ax-head" style="--c:${a.cor}">
-      <div class="ax-title"><div><span class="ax-eb">Ação${a.tipo ? ' · ' + esc(a.tipo) : ''}</span><h2>${esc(a.nome)}</h2><span class="sub2">${a.ini ? fmtD(a.ini) + (a.fim ? ' a ' + fmtD(a.fim) : '') : 'sem período definido'}${a.desc ? ' · ' + esc(a.desc) : ''} · ${intf(all.length)} OS na ação</span></div>
-        <div class="ac-acts"><button class="btn sm ax-pri" data-acact="imp">⬆ Importar Execuções</button></div></div>
-      <div class="ax-crumb">${{visao:'Visão geral', ordens:'Ordens', mapa:'Mapa', loc:'Localização'}[UI.acTab]}</div>
+  const sa = stat(all), dts = all.map(dDay).filter(Boolean).sort(), nEq = new Set(all.map(r => r.eq).filter(Boolean)).size, nDias = new Set(dts).size;
+  const per = a.ini ? fmtD(a.ini) + (a.fim && a.fim !== a.ini ? ' a ' + fmtD(a.fim) : '') : dts.length ? fmtD(dts[0]) + (dts[dts.length - 1] !== dts[0] ? ' a ' + fmtD(dts[dts.length - 1]) : '') : 'sem data';
+  const ini = a.nome.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'A';
+  const R = 26, C = 2 * Math.PI * R;
+  M.innerHTML = `<div class="ax-hero" style="--c:${a.cor}">
+      <div class="ax-hero-top">
+        <div class="ax-hero-id"><div class="ax-badge">${esc(ini)}</div><div><div class="ax-chips"><span>Ação</span>${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>📅 ${per}</span></div><h2>${esc(a.nome)}</h2>${a.desc ? `<div class="ax-desc">${esc(a.desc)}</div>` : ''}</div></div>
+        <button class="btn ax-imp" data-acact="imp">⬆ Importar Execuções</button>
+      </div>
+      <div class="ax-hero-stats">
+        <div class="ax-ring"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * sa.ef / 100} ${C}" transform="rotate(-90 32 32)"/></svg><b>${sa.ef}%</b><span>efetividade</span></div>
+        <div><b>${intf(sa.n)}</b><span>OS na ação</span></div><div><b>${intf(sa.arrecadada)}</b><span>arrecadadas</span></div><div><b>${intf(sa.executada)}</b><span>executadas</span></div><div><b>${intf(nEq)}</b><span>equipes</span></div><div><b>${intf(nDias)}</b><span>dia(s) de campo</span></div>
+      </div>
+      <div class="ax-hero-bar">${AORD.filter(k => sa[k]).map(k => `<i style="flex:${sa[k]};background:${AST[k].c}" data-tip="${AST[k].l}: <b>${intf(sa[k])}</b> (${pct(sa[k], sa.n)}%)"></i>`).join('')}</div>
     </div>
-    <div class="ax-filters">
+    <div class="ax-filters" ${UI.acTab === 'config' ? 'style="display:none"' : ''}>
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
       ${opt('serv', servs, 'Todos os serviços')}${fams.length > 1 ? opt('fam', fams, 'Todas as famílias') : ''}${opt('eq', eqs, 'Todas as equipes')}${bairros.length > 1 ? opt('bairro', bairros, 'Todos os bairros') : ''}
       <select class="ax-sel ${f.st ? 'on' : ''}" data-axf="st"><option value="">Todos os resultados</option>${AORD.map(k => `<option value="${k}" ${f.st === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select>
@@ -6707,7 +6757,7 @@ function renderAcMain(){
       ${nf ? `<button class="ax-chip clr" data-axclr>✕ Limpar filtros (${nf})</button>` : ''}
     </div>
     <div id="acBody"></div>`;
-  renderAcBody(rows, s);
+  renderAcBody(rows, s); renderAcSide();
 }
 function renderAcBody(rows, s){
   rows ||= fRows(); s ||= stat(rows);
@@ -6716,6 +6766,7 @@ function renderAcBody(rows, s){
   if(UI.acTab === 'ordens') return renderOrdens(B, rows);
   if(UI.acTab === 'mapa') return renderMapaAc(B, rows);
   if(UI.acTab === 'loc') return renderLoc(B, rows);
+  if(UI.acTab === 'config') return renderCfg(B);
   const kp = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, 'var(--ink)'], ['Arrecadadas', intf(s.arrecadada), s.vArr ? brl(s.vArr) + ' lançado' : `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c],
     ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c], ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c],
     ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#0284C7'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', 'var(--ax1)']];
@@ -6782,6 +6833,20 @@ function renderLoc(B, rows){
     </div>
     <div class="card ax-c12"><div class="ax-ch"><h3>Sem localização</h3><span class="sub2">${intf(gs.length - ok.length)} endereços · ajuste à mão clicando no mapa</span></div>
       ${list.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>Endereço</th><th>Bairro</th><th>OS</th><th>Situação</th><th></th></tr></thead><tbody>${list.map(x => `<tr><td>${esc(addrTxt(x.r))}</td><td>${esc(titleCase(clean(x.r.bairro)))}</td><td>${x.rows.map(r => esc(osD(r.os))).slice(0, 3).join(', ')}${x.rows.length > 3 ? ' +' + (x.rows.length - 3) : ''}</td><td>${G()[x.k]?.fail ? '<span style="color:#C2410C">não encontrado</span>' : 'na fila'}</td><td class="rowact"><button class="btn ghost sm" data-axpick="${esc(x.r.os)}">📍 Marcar no mapa</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="ax-empty">Todos os endereços deste filtro estão no mapa.</div>'}
+    </div></div>`;
+}
+function renderCfg(B){
+  const a = cur(), n = a.rows.length, nm = a.rows.filter(r => r.man).length;
+  const it = (k, t, d, cls = '') => `<button class="ax-opt ${cls}" data-acact="${k}"><span class="ic">${IC[k]}</span><b>${t}</b><small>${d}</small></button>`;
+  B.innerHTML = `<div class="card"><div class="ax-ch"><h3>Configurações da ação</h3><span class="sub2">${esc(a.nome)} · ${intf(n)} OS${nm ? ` · ${nm} incluídas à mão` : ''}</span></div>
+    <div class="ax-opts">
+      ${it('imp', 'Importar Execuções', 'Uma ou várias planilhas no molde de Execuções. OS repetidas viram histórico de visitas.')}
+      ${it('add', 'Adicionar OS manual', 'Lançar uma OS que não veio na planilha.')}
+      ${it('exp', 'Exportar Excel', 'Baixa as OS com os filtros aplicados, já formatado.')}
+      ${it('tpl', 'Planilha modelo', 'Modelo vazio com as 37 colunas da planilha de Execuções.')}
+      ${it('edit', 'Editar ação', 'Nome, tipo, período, descrição e cor.')}
+      ${it('clr', 'Limpar OS da ação', 'Apaga todas as OS desta ação e mantém a ação.', 'warn')}
+      ${it('delA', 'Excluir ação', 'Remove a ação e todas as OS dela.', 'warn')}
     </div></div>`;
 }
 async function geoRun(retry){
@@ -7015,7 +7080,10 @@ const onClick = e => {
   if((b = t.closest('[data-acsel]'))){ UI.acId = b.dataset.acsel; UI.acF = {}; UI.acShow = 150; UI.acPick = ''; renderAcoes(); return; }
   if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
     if(k === 'new') modalAcao(null); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
-    else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport(); return; }
+    else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport();
+    else if(k === 'clr'){ const a = cur(); if(a && confirm(`Apagar as ${a.rows.length} OS da ação "${a.nome}"? A ação continua existindo.`)){ a.rows = []; save(); UI.acF = {}; UI.acTab = 'visao'; renderAcoes(); toast('OS da ação apagadas'); } }
+    else if(k === 'delA'){ const a = cur(); if(a && confirm(`Excluir a ação "${a.nome}" e as ${a.rows.length} OS dela?`)){ delete A()[a.id]; UI.acId = ''; UI.acTab = 'visao'; save(); renderAcoes(); toast('Ação excluída'); } }
+    return; }
   if((b = t.closest('[data-actab]'))){ e.preventDefault(); UI.acTab = b.dataset.actab; UI.acShow = 150; renderAcMain(); return; }
   if((b = t.closest('[data-axst]'))){ setF('st', F().st === b.dataset.axst ? '' : b.dataset.axst); return; }
   if((b = t.closest('[data-axeq]'))){ setF('eq', F().eq === b.dataset.axeq ? '' : b.dataset.axeq); return; }
@@ -7042,6 +7110,7 @@ const _shellAc = renderShell;
 renderShell = function(){
   _shellAc();
   const on = UI.view === 'acoes';
+  if(UI.reg){ UI.reg = ''; setTimeout(renderAll, 0); }
   document.body.classList.toggle('mode-ac', on);
   const br = document.querySelector('.brand div:last-child'); if(br) br.innerHTML = on ? '<b>Ações</b><small>Ações especiais</small>' : '<b>TOP 40</b><small>Cortes &amp; Supressões</small>';
   if(on) renderAcSide();
