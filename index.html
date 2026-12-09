@@ -1328,6 +1328,35 @@ section[data-view="acoes"] .card{border-radius:14px;box-shadow:none;border:1px s
 .ac-hello .axb{margin-top:4px}
 @media (max-width:1100px){.ax-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ax-c4,.ax-c6,.ax-c8{grid-column:span 12}}
 @media (max-width:640px){.ax-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-form3,.ax-form{grid-template-columns:1fr}}
+
+/* ===== v23 · tema minimalista (TOP 40 + Ações) ===== */
+:root{--ink:#111827;--ink2:#4B5563;--ink3:#9CA3AF;--line:#EEF0F3;--line2:#E5E7EB;--soft:#F3F4F6;--bg:#F7F8FA;--outer:#ECEEF1;--r-xl:18px;--r-lg:14px}
+body,.modal,button,input,select,textarea{font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif}
+body{font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-.005em}
+.brand .logo{background:#111827;box-shadow:none;border-radius:10px}
+.brand b{font-weight:650}
+.week-card{border-radius:12px;border-color:var(--line2)}.week-card .wk{border-radius:8px;background:#111827}
+.nav-item{border-radius:9px;font-weight:500}.nav-item.active{background:#F3F4F6;color:#111827;font-weight:600}
+body:not(.v-ordens) #navSub{display:none}
+.eyebrow{font-size:12px;color:var(--ink3);margin-bottom:6px}
+.head h1{font-size:28px;font-weight:650;letter-spacing:-.025em}
+.head{padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.card{border-radius:14px;border:1px solid var(--line2);box-shadow:none}
+.card-h h3{font-size:13.5px;font-weight:600}
+.big{font-weight:600;letter-spacing:-.025em}
+.btn{border-radius:9px;font-weight:550;font-size:13px;padding:8px 14px}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.blue,.btn.dark{background:#111827;color:#fff;border-color:#111827}.btn.blue:hover,.btn.dark:hover{background:#1F2937}
+.btn.ghost{background:#fff;border-color:var(--line2)}.btn.ghost:hover{background:#F9FAFB;border-color:#D1D5DB}
+.btn.soft{background:#F3F4F6}
+.pill{border-radius:9px;border-color:var(--line2);font-size:12.5px}
+.seg{border-radius:10px;border:1px solid var(--line2)}.seg button{border-radius:7px}
+.seg button.on{background:#111827;color:#fff;box-shadow:none}
+.chip{border-radius:9px;border-color:var(--line2)}
+.badge{border-radius:6px}
+#topTabs{border-radius:10px;border:1px solid var(--line2);padding:3px}#topTabs .tab{border-radius:7px;font-size:13px;font-weight:550}
+.modal{border-radius:16px}
+#miniGeo,#mapGeo{display:none!important}
 </style>
 </head>
 <body>
@@ -1364,7 +1393,7 @@ section[data-view="acoes"] .card{border-radius:14px;box-shadow:none;border:1px s
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.3</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v23.0</span></div>
     </div>
   </aside>
 
@@ -3863,7 +3892,7 @@ async function startGeocode(){
 }
 
 /* ---- mapa por OS ---- */
-UI.mapGeo = 'mun';
+UI.mapGeo = 'os';
 function ensureMap(which){
   let M = MAPS[which];
   if(!M && window.L){
@@ -4118,7 +4147,7 @@ $('tplLista').onclick = tplLista; $('tplAtu').onclick = tplAtu; $('tplEnd').oncl
 </script>
 <script>
 /* ---- mapa da visão geral: por município ou por endereço ---- */
-UI.miniGeo = 'mun';
+UI.miniGeo = 'os';
 const _rovGeo = renderOverview;
 renderOverview = function(){
   _rovGeo();
@@ -7166,6 +7195,7 @@ renderShell = function(){
   const on = UI.view === 'acoes';
   if(UI.reg){ UI.reg = ''; setTimeout(renderAll, 0); }
   document.body.classList.toggle('mode-ac', on);
+  document.body.classList.toggle('v-ordens', UI.view === 'ordens');
   const br = document.querySelector('.brand div:last-child'); if(br) br.innerHTML = on ? '<b>Ações</b><small>Ações especiais</small>' : '<b>TOP 40</b><small>Cortes &amp; Supressões</small>';
   if(on) renderAcSide();
   document.querySelectorAll('[data-top]').forEach(b => b.classList.toggle('active', (b.dataset.top === 'acoes') === on));
