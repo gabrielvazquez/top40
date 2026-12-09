@@ -1140,6 +1140,103 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
 .ac-cores input:checked+i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
 @media (max-width:1000px){.ac-grid{grid-template-columns:minmax(0,1fr)}.ac-side{position:static}.ac-list{flex-direction:row;overflow-x:auto;max-height:none}.ac-card{min-width:220px;flex:0 0 auto}.ac-kpis{grid-template-columns:repeat(2,1fr)}.ac-map{grid-template-columns:1fr}}
 .ac-res small{display:block;margin-top:2px}
+/* ===== v22 · Ações (paleta própria) ===== */
+section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
+.ax-strip{display:flex;gap:10px;align-items:stretch;margin-bottom:14px;min-width:0}
+.ax-new{flex:0 0 auto;border:2px dashed #C4B5FD;background:transparent;color:var(--ax1);border-radius:18px;padding:0 18px;font-weight:600;font-size:13.5px}
+.ax-new:hover{background:#F5F0FF}
+.ax-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;min-width:0}
+.ax-card{flex:0 0 auto;min-width:200px;text-align:left;border:none;background:var(--card);border-radius:18px;padding:11px 16px 11px 18px;display:flex;flex-direction:column;gap:2px;cursor:pointer;position:relative;overflow:hidden}
+.ax-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.ax-card b{font-size:14.5px;font-weight:650}.ax-card span{font-size:12px;color:var(--ink2)}
+.ax-card.on{background:var(--ink);color:#fff}.ax-card.on span{color:#C9C9D1}
+.ax-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ax-head{padding:18px 22px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%)}
+.ax-title{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.ax-title h2{font-size:24px;font-weight:650;letter-spacing:-.02em;margin:2px 0}
+.ax-eb{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--ax1))}
+.ax-pri{background:var(--ax1)!important;color:#fff!important;border-color:var(--ax1)!important}
+.ax-tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+.ax-tabs button{border:none;background:none;padding:10px 14px 12px;font-size:13.5px;font-weight:550;color:var(--ink2);border-bottom:3px solid transparent;white-space:nowrap}
+.ax-tabs button span{font-size:11px;background:var(--soft);border-radius:999px;padding:1px 7px;margin-left:3px;color:var(--ink2)}
+.ax-tabs button.on{color:var(--ink);border-bottom-color:var(--c,var(--ax1))}
+.ax-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ax-q{flex:1 1 240px;border:none;background:var(--card);border-radius:999px;padding:10px 16px;font-size:13px;outline:none;min-width:0}
+.ax-sel{border:none;background:var(--card);border-radius:999px;padding:9px 12px;font-size:12.5px;outline:none;max-width:220px}
+.ax-sel.on{background:#EFE9FE;color:#5B21B6;font-weight:600}
+.ax-per{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:3px 10px}
+.ax-per input{border:none;background:none;font-size:12px;outline:none;font-family:inherit}.ax-per em{font-style:normal;color:var(--ink3);font-size:12px}
+.ax-chip{border:none;background:var(--card);border-radius:999px;padding:9px 13px;font-size:12.5px;font-weight:550;color:var(--ink2)}
+.ax-chip b{margin-left:4px;color:var(--ink3)}.ax-chip.on{background:#E0F2FE;color:#0369A1}.ax-chip.clr{background:transparent;color:#B42318}
+.ax-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ax-kpis>div{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-bottom:4px solid var(--c)}
+.ax-kpis small{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;font-weight:650;display:flex;align-items:center;gap:6px}
+.ax-kpis small i{width:8px;height:8px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.ax-kpis b{font-size:26px;font-weight:650;letter-spacing:-.02em;color:var(--c)}
+.ax-kpis span{font-size:11.5px;color:var(--ink3)}
+.ax-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.ax-c4{grid-column:span 4}.ax-c6{grid-column:span 6}.ax-c8{grid-column:span 8}.ax-c12{grid-column:span 12}
+.ax-ch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ax-ch h3{font-size:15px;font-weight:650}
+.ax-empty{color:var(--ink3);font-size:13px;padding:18px;text-align:center}
+.ax-empty.big{display:flex;flex-direction:column;gap:8px;align-items:center;padding:40px}
+.ax-donut{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ax-leg{display:flex;flex-direction:column;gap:3px;flex:1;min-width:150px}
+.ax-leg button{display:flex;align-items:center;gap:8px;border:none;background:none;padding:5px 8px;border-radius:10px;font-size:12.5px;color:var(--ink2);text-align:left}
+.ax-leg button:hover,.ax-leg button.on{background:var(--soft)}.ax-leg button:disabled{opacity:.4}
+.ax-leg i{display:inline-block;flex:0 0 10px;width:10px;height:10px;border-radius:3px}.ax-leg b{margin-left:auto;color:var(--ink)}.ax-leg em{font-style:normal;color:var(--ink3);width:34px;text-align:right}
+.ax-scroll{overflow-x:auto}
+.ax-hb{display:flex;flex-direction:column;gap:7px}
+.ax-hr{display:grid;grid-template-columns:minmax(90px,46%) 1fr auto;gap:10px;align-items:center;font-size:12.5px;cursor:pointer;padding:2px 4px;border-radius:8px}
+.ax-hr:hover,.ax-hr.on{background:var(--soft)}
+.ax-hr .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.ax-hr .b{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.ax-hr .b>span{display:flex;height:100%;border-radius:6px;overflow:hidden}
+.ax-hr .n{display:flex;gap:8px;align-items:baseline;justify-content:flex-end;min-width:58px}
+.ax-hr .n em{font-style:normal;font-size:11px;font-weight:650;color:var(--ink3);background:var(--soft);border-radius:999px;padding:1px 6px}
+.ax-hr .n em.g{background:#E0F5F4;color:#0B7C7B}.ax-hr .n em.r{background:#FFF0E5;color:#C2410C}
+.ax-rk{display:flex;flex-direction:column;gap:6px}
+.ax-rr{display:grid;grid-template-columns:20px minmax(120px,45%) 1fr 40px;gap:8px;align-items:center;font-size:12.5px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.ax-rr:hover{background:var(--soft)}
+.ax-rr .i{width:20px;height:20px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--ink3)}
+.ax-rr .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-rr .b{height:8px}.ax-rr .b i{display:block;height:100%;border-radius:999px}
+.ax-rr>b{text-align:right}
+.ax-hours{display:flex;gap:3px;align-items:flex-end;height:120px}
+.ax-hours div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.ax-hours i{display:block;width:100%;background:#C4B5FD;border-radius:5px 5px 2px 2px;min-height:2px}
+.ax-hours span{font-size:9.5px;color:var(--ink3)}
+.ax-pill{display:inline-flex;align-items:center;background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:650;white-space:nowrap;vertical-align:middle}
+.ax-tblc{padding:12px 14px}
+.ax-t td small,.ax-t td .flt{display:block;font-size:11.5px;color:var(--ink3);margin-top:3px}
+.ax-t .ax-ad{max-width:240px}.ax-t .nw{white-space:nowrap}
+.ax-loc{color:#0B7C7B}
+.ax-sv{font-size:12px;color:var(--ink2)}
+.ax-rep,.ax-vis{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 6px;background:#E0F2FE;color:#0369A1}
+.ax-vis{background:#F1F5F9;color:#475569}
+.ax-mapc{padding:16px 16px 14px}
+.ax-mapw{position:relative;height:min(68vh,640px);border-radius:16px;overflow:hidden}
+.ax-mapw.pick{outline:3px solid #F97316}.ax-mapw.pick #acMap{cursor:crosshair}
+#acMap{position:absolute;inset:0}
+.ax-mleg{position:absolute;left:12px;bottom:12px;z-index:600;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.ax-mleg span{display:flex;align-items:center;gap:7px}.ax-mleg i{width:10px;height:10px;border-radius:50%}
+.ax-locbar{display:flex;align-items:center;gap:10px}
+.ax-prog{flex:1;height:10px;border-radius:999px;background:var(--soft);overflow:hidden}.ax-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ax2),var(--ax1));border-radius:999px}
+.ax-locn{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink2)}
+.ax-dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-left:5px solid var(--c);padding-left:12px}
+.ax-dh h3{margin:2px 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ax-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ax-sec h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:0 0 8px;font-weight:700}
+.ax-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 14px}
+.ax-kv small{display:block;font-size:11px;color:var(--ink3)}.ax-kv b{font-size:13px;font-weight:550}.ax-kv em{font-style:normal;color:var(--ink3);font-weight:400}
+.ax-nota{margin-top:8px;background:#F5F0FF;border-radius:10px;padding:8px 12px;font-size:12.5px;color:#4C1D95}
+.ax-prevv{display:grid;grid-template-columns:120px 1fr auto;gap:10px;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.ax-form,.ax-form3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ax-form3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ax-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink3)}
+.ax-form input,.ax-form select{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
+.ax-implog{display:flex;flex-direction:column;gap:6px;font-size:13px;margin-top:10px}.ax-implog .bad{color:#B42318}
+@media (max-width:1100px){.ax-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ax-c4,.ax-c6,.ax-c8{grid-column:span 12}}
+@media (max-width:640px){.ax-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-form3,.ax-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1175,7 +1272,7 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v21.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 09/12/2026 · v22.0</span></div>
     </div>
   </aside>
 
@@ -1493,14 +1590,9 @@ table.grid-t.ord tr.cur td{background:#EEF3FF !important}
 
     <!-- ===== AÇÕES ===== -->
     <section class="view" data-view="acoes">
-      <div class="ac-grid">
-        <aside class="ac-side">
-          <button class="btn blue" id="acNew" style="justify-content:center">＋ Nova ação</button>
-          <div class="ac-list" id="acList"></div>
-        </aside>
-        <div class="ac-main" id="acMain"></div>
-      </div>
-      <input type="file" id="acFile" accept=".xlsx,.xlsm,.xls,.csv" hidden>
+      <div class="ax-strip"><button class="ax-new" id="acNew">＋ Nova ação</button><div class="ax-list" id="acList"></div></div>
+      <div class="ax-main" id="acMain"></div>
+      <input type="file" id="acFile" accept=".xlsx,.xlsm,.xls,.csv" multiple hidden>
     </section>
 
     <!-- ===== COLABORADORES ===== -->
@@ -6389,226 +6481,526 @@ function sheetResumo(B, list, sub){
 </script>
 <script>
 /* =====================================================================
-   AÇÕES — listas de OS paralelas ao TOP 40 (inclusão manual + importação de Excel)
+   AÇÕES v22 — listas de OS paralelas ao TOP 40
+   Molde: planilha "Execuções" (aba Execução) — Unidade Executante, Número OS, Descrição TSS,
+   PDE, Endereço, Resultado, Equipe, Datas de execução, Status da OS…
+   S.acoes = {id: {id, nome, tipo, ini, fim, desc, cor, criada, rows:[...]}} · S.acGeo = {chaveEndereço: {lat, lon, prec, src, fail}}
    ===================================================================== */
 (() => {
-const COR = ['#2F6BFF','#12A372','#F59E0B','#8B5CF6','#E5484D','#0EA5E9','#EC4899'];
-const STA = {pendente:{l:'Pendente', c:'#6B6B76', bg:'#F1F1F3'}, executada:{l:'Executada', c:'#0B7A55', bg:'#E3F6EE'}, nao:{l:'Não executada', c:'#B42318', bg:'#FDECEC'}};
-const FIELDS = [['os','OS',1],['pde','PDE'],['equipe','Equipe / colaborador'],['servico','Serviço'],['resultado','Resultado'],['arrec','Arrecadado (R$)'],['data','Data'],['obs','Observação']];
-const ALIAS = {
-  os:['OS','ID_OS','NR_OS','NUM_OS','NUMERO_OS','N_OS','NUMERO_DA_OS','ORDEM','ORDEM_DE_SERVICO'],
-  pde:['PDE','ID_FORNECIMENTO','FORNECIMENTO','NR_PDE','MATRICULA','LIGACAO'],
-  equipe:['EQUIPE','COLABORADOR','EXECUTANTE','FUNCIONARIO','RESPONSAVEL','DUPLA','NOME','TECNICO','EQUIPE_EXECUTANTE'],
-  servico:['SERVICO','TIPO_SERVICO','TITULO','TITULO_OS','DS_TSS','TIPO','ATIVIDADE'],
-  resultado:['RESULTADO','CAUSA_RESULTADO','STATUS','SITUACAO','MOTIVO','RETORNO'],
-  arrec:['ARRECADADO','ARRECADACAO','VL_ARRECADADO','VALOR_ARRECADADO','VALOR','PAGAMENTO'],
-  data:['DATA','DT_EXECUCAO','DATA_EXECUCAO','DT_FIM','DATA_BAIXA','DT_BAIXA','DIA','DT_EXEC'],
-  obs:['OBS','OBSERVACAO','OBSERVACOES','OBS_','COMENTARIO','NOTAS']
+const COR = ['#7C3AED','#0EA5A4','#F97316','#DB2777','#0284C7','#65A30D','#CA8A04'];
+// paleta própria das Ações (diferente do TOP 40)
+const AST = {
+  arrecadada:    {l:'Arrecadada',    c:'#0EA5A4', bg:'#E0F5F4', fg:'#0B7C7B'},
+  executada:     {l:'Executada',     c:'#7C3AED', bg:'#EFE9FE', fg:'#6D28D9'},
+  nao_executada: {l:'Não executada', c:'#F97316', bg:'#FFF0E5', fg:'#C2410C'},
+  pendente:      {l:'Pendente',      c:'#EAB308', bg:'#FEF7DC', fg:'#A16207'},
+  cancelada:     {l:'Cancelada',     c:'#94A3B8', bg:'#F1F5F9', fg:'#64748B'},
 };
-UI.acId = UI.acId || ''; UI.acSt = ''; UI.acQ = ''; UI.acEq = ''; UI.acShow = 200;
+const AORD = ['arrecadada', 'executada', 'nao_executada', 'pendente', 'cancelada'];
+// cabeçalhos da planilha de Execuções (normKey) → campo
+const HEAD = {
+  uni:['UNIDADE_EXECUTANTE','UNIDADE'], os:['NUMERO_OS','OS','ID_OS','NR_OS','NUM_OS','NUMERO_DA_OS','ORDEM','ORDEM_DE_SERVICO'],
+  tss:['CODIGO_TSS','COD_TSS'], serv:['DESCRICAO_TSS','DS_TSS','SERVICO','TIPO_SERVICO','TITULO','TITULO_OS'], fam:['FAMILIA'], inic:['INICIATIVA'],
+  solic:['SOLICITANTE'], acat:['NOTAS_DE_ACATAMENTO'], pde:['PDE','ID_FORNECIMENTO','FORNECIMENTO','NR_PDE'], mun:['MUNICIPIO'],
+  end:['ENDERECO','LOGRADOURO'], num:['NUMERO','NUM','NR'], comp:['COMPLEMENTO'], bairro:['BAIRRO'], atc:['ATC'], sf:['SF'], ato:['ATO'], as:['AS'],
+  codRes:['CODIGO_RESULTADO'], res:['RESULTADO','CAUSA_RESULTADO','MOTIVO'], nota:['NOTA_EXECUCAO/NAO_EXECUCAO','NOTA_EXECUCAO','NOTA','OBSERVACAO','OBS'],
+  tExec:['TEMPO_DE_EXECUCAO'], dtComp:['DATA_DE_COMPETENCIA'], dtAg:['DATA_AGENDADA'], dtPlan:['DATA_DE_PLANEJAMENTO'], dtIni:['DATA_INICIO_EXECUCAO'],
+  dtFim:['DATA_FIM_EXECUCAO','DT_EXECUCAO','DATA_EXECUCAO','DATA_BAIXA','DATA'], tEf:['TEMPO_DE_EXECUCAO_EFETIVO'],
+  eq:['EQUIPE','COLABORADOR','EXECUTANTE','FUNCIONARIO','TECNICO','EQUIPE_EXECUTANTE'], stOS:['STATUS_DA_OS','STATUS'], mob:['MOBILE']
+};
+const DT_F = ['dtComp','dtAg','dtPlan','dtIni','dtFim'];
+const MOLDE = ['Unidade Executante','Número OS','Etapa','Código TSS','Descrição TSS','Família','Iniciativa','Solicitante','Notas de Acatamento','PDE','Município','Endereço','Número','Complemento','Bairro','ATC','SF','ATO','AS','Código Resultado','Resultado','Nota Execução/Não Execução','Tempo de Execução','Data de Competência','Data Agendada','Data de Planejamento','Data Início Execução','Data Fim Execução','Início Pausa','Fim Pausa','Tempo de execução efetivo','Código Contrato','Descrição Contrato','Equipe','Status da Operação','Status da OS','Mobile'];
+
+UI.acId ||= ''; UI.acTab ||= 'visao'; UI.acShow = 150; UI.acF ||= {}; UI.acPick = '';
 const A = () => (S.acoes ||= {});
+const G = () => (S.acGeo ||= {});
 const acList = () => Object.values(A()).sort((a, b) => (b.criada || 0) - (a.criada || 0));
 const cur = () => A()[UI.acId] || null;
-const guessSt = t => { const n = norm(t); if(!n) return 'pendente'; return /^(NAO |NAO$|IMPOSSIV|CANCEL|RECUS|AUSENTE|SEM ACESSO)/.test(n) ? 'nao' : 'executada'; };
-const sumA = rows => { const o = {n:rows.length, ex:0, nao:0, pen:0, arr:0};
-  for(const r of rows){ if(r.st === 'executada') o.ex++; else if(r.st === 'nao') o.nao++; else o.pen++; o.arr += Number(r.arrec) || 0; } return o; };
-const eqNames = () => [...new Set([...peopleArr().map(p => p.nome || p.name).filter(Boolean), ...(cur()?.rows || []).map(r => r.equipe).filter(Boolean)])].sort();
+const F = () => UI.acF;
+const clean = v => String(v ?? '').replace(/\s+/g, ' ').trim();
 
-/* ---------- renderização ---------- */
+/* ---------- datas ---------- */
+function toDT(v){
+  if(v === null || v === undefined || v === '') return '';
+  if(v instanceof Date && !isNaN(v)) return new Date(v.getTime() - v.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  if(typeof v === 'number'){ if(v < 20000 || v > 80000) return ''; return new Date(Math.round((v - 25569) * 86400000)).toISOString().slice(0, 16); }
+  const s = String(v).trim(); if(!s) return '';
+  let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:[ T]+(\d{1,2}):(\d{2}))?/);
+  if(m){ const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` + (m[4] ? `T${m[4].padStart(2, '0')}:${m[5]}` : ''); }
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/); if(m) return `${m[1]}-${m[2]}-${m[3]}` + (m[4] ? `T${m[4]}:${m[5]}` : '');
+  if(/^\d+(\.\d+)?$/.test(s)) return toDT(Number(s));
+  return '';
+}
+const dDay = r => (r.dtFim || r.dtIni || r.dtPlan || '').slice(0, 10);
+const dtTxt = v => !v ? '' : fmtD(v.slice(0, 10)) + (v.length > 10 ? ' ' + v.slice(11, 16) : '');
+const tefTxt = v => { const m = String(v || '').match(/(\d+)\s+(\d{2}):(\d{2})/); if(!m) return clean(v); const d = +m[1], h = +m[2], mi = +m[3]; return (d ? d + 'd ' : '') + (h ? h + 'h ' : '') + mi + 'min'; };
+const tefMin = v => { const m = String(v || '').match(/(\d+)\s+(\d{2}):(\d{2})/); return m ? +m[1] * 1440 + +m[2] * 60 + +m[3] : null; };
+
+/* ---------- situação da OS ---------- */
+function clsOf(res, stOS){
+  const n = norm(res), s = norm(stOS);
+  if(/CANCEL/.test(s)) return 'cancelada';
+  if(!n) return 'pendente';
+  if(/INFORMOU/.test(n)) return 'nao_executada';
+  if(/FATURAS? PAGAS|VIA POS|PGTO|PAGAMENTO EFETIVADO|PAGOU/.test(n)) return 'arrecadada';
+  if(/^(CORTAD|SUPRIMID|RESTABELECID|RELIGAC|RELIGAD|EXECUTAD|REALIZAD|CORTE EXECUTADO)/.test(n)) return 'executada';
+  return 'nao_executada';
+}
+const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || clsOf(r.res, r.stOS));
+const isRep = r => /REPROGRAM/.test(norm(r.stOS));
+const arrV = r => +r.arrMan?.valor || 0;
+const pill = r => { const s = AST[stOf(r)]; return `<span class="ax-pill" style="--c:${s.c};--bg:${s.bg};--fg:${s.fg}">${s.l}${r.stMan || r.arrMan ? ' ·m' : ''}</span>`; };
+const eqName = r => r.eq ? titleCase(r.eq) : 'Sem equipe';
+const servName = r => clean(r.serv) || 'Sem serviço';
+const addrTxt = r => [r.end ? titleCase(clean(r.end)) : '', clean(r.num)].filter(Boolean).join(', ') + (r.comp ? ' ' + clean(r.comp) : '');
+const akey = r => norm([r.end, r.num, r.bairro, r.mun || 'SAO PAULO'].join('|'));
+function geoOf(r){
+  const g = r.end ? G()[akey(r)] : null; if(g && g.lat != null) return g;
+  const t = S.addr?.[k10(r.os)]; if(t && t.lat != null) return {lat:t.lat, lon:t.lon, prec:t.prec, src:'top'};
+  return g || null;
+}
+
+/* ---------- migração da v21 ---------- */
+function migrate(a){
+  let ch = 0;
+  if(!Array.isArray(a.rows)) a.rows = Object.values(a.rows || {});
+  for(const r of a.rows){
+    if(r._v === 22) continue; ch++;
+    if(r.equipe !== undefined){ r.eq ||= r.equipe; delete r.equipe; }
+    if(r.servico !== undefined){ r.serv ||= r.servico; delete r.servico; }
+    if(r.resultado !== undefined){ r.res ||= r.resultado; delete r.resultado; }
+    if(r.data !== undefined){ r.dtFim ||= r.data; delete r.data; }
+    if(r.st){ if(r.st === 'executada' && !r.res) r.stMan = 'executada'; else if(r.st === 'nao' && !r.res) r.stMan = 'nao_executada'; delete r.st; }
+    if(r.arrec){ r.arrMan = {valor:+r.arrec, data:dDay(r) || todayISO(), forma:'', at:Date.now()}; }
+    delete r.arrec; r.id ||= uidP(); r._v = 22;
+  }
+  return ch;
+}
+
+/* ---------- filtros ---------- */
+function fRows(skip){
+  const a = cur(); if(!a) return [];
+  const f = F(), q = norm(f.q);
+  return a.rows.filter(r => (skip === 'st' || !f.st || stOf(r) === f.st)
+    && (!f.serv || servName(r) === f.serv) && (!f.fam || clean(r.fam) === f.fam)
+    && (skip === 'eq' || !f.eq || eqName(r) === f.eq) && (!f.bairro || titleCase(clean(r.bairro)) === f.bairro)
+    && (!f.rep || isRep(r)) && (!f.de || dDay(r) >= f.de) && (!f.ate || (dDay(r) && dDay(r) <= f.ate))
+    && (!q || norm([r.os, r.pde, r.eq, r.serv, r.res, r.nota, r.end, r.num, r.bairro, r.obs].join(' ')).includes(q)));
+}
+const countBy = (rows, fn) => { const m = {}; rows.forEach(r => { const k = fn(r); (m[k] ||= []).push(r); }); return m; };
+function stat(rows){
+  const o = {n:rows.length, arr:0, vArr:0, rep:0}; AORD.forEach(k => o[k] = 0);
+  rows.forEach(r => { const s = stOf(r); o[s]++; o.vArr += arrV(r); if(isRep(r)) o.rep++; });
+  o.base = o.n - o.cancelada - o.pendente; o.ok = o.arrecadada + o.executada; o.ef = o.base ? Math.round(o.ok / o.base * 100) : 0;
+  return o;
+}
+
+/* ---------- gráficos (estilo próprio das Ações) ---------- */
+function donut(s){
+  const R = 52, C = 2 * Math.PI * R, tot = AORD.reduce((t, k) => t + s[k], 0) || 1; let off = 0;
+  const segs = AORD.filter(k => s[k]).map(k => { const L = s[k] / tot * C, g = s[k] / tot > .02 ? 2 : 0;
+    const el = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${AST[k].c}" stroke-width="20" stroke-dasharray="${Math.max(0, L - g)} ${C}" stroke-dashoffset="${-off}" data-tip="${AST[k].l}: <b>${intf(s[k])}</b> (${pct(s[k], tot)}%)" data-axst="${k}" style="cursor:pointer"/>`; off += L; return el; }).join('');
+  return `<div class="ax-donut"><svg viewBox="0 0 140 140" width="150" height="150"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--soft)" stroke-width="20"/>${segs}</g>
+    <text x="70" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${s.ef}%</text><text x="70" y="86" text-anchor="middle" font-size="10" fill="#8A8A96">efetividade</text></svg>
+    <div class="ax-leg">${AORD.map(k => `<button data-axst="${k}" class="${F().st === k ? 'on' : ''}" ${s[k] ? '' : 'disabled'}><i style="background:${AST[k].c}"></i>${AST[k].l}<b>${intf(s[k])}</b><em>${pct(s[k], s.n)}%</em></button>`).join('')}</div></div>`;
+}
+function daysChart(rows){
+  const by = countBy(rows.filter(dDay), dDay), ds = Object.keys(by).sort();
+  if(!ds.length) return '<div class="ax-empty">Sem datas de execução</div>';
+  let days = []; for(let d = ds[0]; d <= ds[ds.length - 1] && days.length < 62; d = addDays(d, 1)) days.push(d);
+  const mx = Math.max(1, ...days.map(d => (by[d] || []).length)), W = Math.max(days.length * 22, 720), H = 190, bw = Math.min(34, W / days.length * .62);
+  const bars = days.map((d, i) => { const L = by[d] || [], x = i * (W / days.length) + (W / days.length - bw) / 2; let y = H - 22;
+    const c = countBy(L, stOf); const tip = `${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)}<br><b>${L.length} OS</b>` + AORD.filter(k => c[k]).map(k => `<br>${AST[k].l}: ${c[k].length}`).join('');
+    const rs = AORD.filter(k => c[k]).map(k => { const h = c[k].length / mx * (H - 40); y -= h; return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h - 1, 0)}" fill="${AST[k].c}" rx="2"/>`; }).join('');
+    const lb = days.length <= 14 || i % Math.ceil(days.length / 12) === 0 ? `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8A8A96">${fmtDs(d)}</text>` : '';
+    return `<g data-tip="${tip}"><rect x="${x - 2}" y="0" width="${bw + 4}" height="${H - 22}" fill="transparent"/>${rs}${L.length && days.length <= 31 ? `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="9" fill="#5E5E6A">${L.length}</text>` : ''}${lb}</g>`; }).join('');
+  return `<div class="ax-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${Math.min(W, days.length * 22)}px;display:block">${bars}</svg></div>`;
+}
+function hbars(groups, opt = {}){
+  const L = Object.entries(groups).map(([k, rows]) => ({k, rows, s:stat(rows)})).sort((a, b) => b.s.n - a.s.n).slice(0, opt.max || 12);
+  if(!L.length) return '<div class="ax-empty">Nada para mostrar</div>';
+  const mx = Math.max(...L.map(x => x.s.n));
+  return `<div class="ax-hb">${L.map(x => `<div class="ax-hr ${opt.sel === x.k ? 'on' : ''}" ${opt.attr ? `${opt.attr}="${esc(x.k)}"` : ''}>
+    <span class="t" title="${esc(x.k)}">${esc(opt.tc ? titleCase(x.k).replace(/ Por Debito| De Água| De Agua/gi, '') : x.k)}</span>
+    <span class="b"><span style="width:${x.s.n / mx * 100}%">${AORD.filter(k => x.s[k]).map(k => `<i style="flex:${x.s[k]};background:${AST[k].c}" data-tip="${esc(x.k)}<br>${AST[k].l}: <b>${x.s[k]}</b>"></i>`).join('')}</span></span>
+    <span class="n"><b>${intf(x.s.n)}</b>${opt.ef ? `<em class="${x.s.ef >= 60 ? 'g' : x.s.ef < 35 ? 'r' : ''}">${x.s.ef}%</em>` : ''}</span></div>`).join('')}</div>`;
+}
+function resChart(rows){
+  const g = countBy(rows.filter(r => clean(r.res)), r => clean(r.res)), L = Object.entries(g).sort((a, b) => b[1].length - a[1].length).slice(0, 10);
+  if(!L.length) return '<div class="ax-empty">Sem resultados</div>';
+  const mx = L[0][1].length;
+  return `<div class="ax-rk">${L.map(([k, rs], i) => { const s = AST[stOf(rs[0])]; return `<div class="ax-rr" data-axres="${esc(k)}" title="Filtrar por este resultado"><span class="i">${i + 1}</span><span class="t">${esc(titleCase(k))}</span><span class="b"><i style="width:${rs.length / mx * 100}%;background:${s.c}"></i></span><b>${intf(rs.length)}</b></div>`; }).join('')}</div>`;
+}
+function hourChart(rows){
+  const h = Array(24).fill(0); rows.forEach(r => { const t = r.dtFim || r.dtIni; if(t && t.length > 12) h[+t.slice(11, 13)]++; });
+  const tot = h.reduce((a, b) => a + b, 0); if(!tot) return '<div class="ax-empty">Sem horários de execução</div>';
+  let a0 = h.findIndex(x => x), a1 = 23 - [...h].reverse().findIndex(x => x); a0 = Math.max(0, Math.min(a0, 7)); a1 = Math.min(23, Math.max(a1, 18));
+  const mx = Math.max(...h), pk = h.indexOf(mx);
+  return `<div class="ax-hours">${h.slice(a0, a1 + 1).map((v, i) => `<div data-tip="${String(a0 + i).padStart(2, '0')}h: <b>${v}</b> OS (${pct(v, tot)}%)"><i style="height:${v / mx * 100}%;${a0 + i === pk ? 'background:var(--ax1)' : ''}"></i><span>${String(a0 + i).padStart(2, '0')}</span></div>`).join('')}</div><div class="sub2" style="margin-top:6px">Pico às <b>${String(pk).padStart(2, '0')}h</b> · ${pct(mx, tot)}% das OS</div>`;
+}
+
+/* ---------- render ---------- */
 function renderAcoes(){
   const L = acList();
+  let ch = 0; L.forEach(a => ch += migrate(a)); if(ch) save();
   if(UI.acId && !A()[UI.acId]) UI.acId = '';
   if(!UI.acId && L.length) UI.acId = L[0].id;
-  $('acList').innerHTML = L.length ? L.map(a => { const s = sumA(a.rows || []);
-    return `<button class="ac-card ${a.id === UI.acId ? 'on' : ''}" data-acsel="${a.id}" style="--c:${a.cor}">
-      <b>${esc(a.nome)}</b><span class="sub2">${a.tipo ? esc(a.tipo) + ' · ' : ''}${a.ini ? fmtDs(a.ini) + (a.fim ? '–' + fmtDs(a.fim) : '') : 'sem período'}</span>
-      <span class="ac-mini"><i>${s.n} OS</i><i>${s.ex} exec.</i>${s.arr ? `<i>${brl(s.arr)}</i>` : ''}</span></button>`; }).join('')
-    : `<div class="ac-empty">Nenhuma ação ainda. Crie a primeira para importar ou lançar OS.</div>`;
+  $('acList').innerHTML = L.map(a => { const s = stat(a.rows);
+    return `<button class="ax-card ${a.id === UI.acId ? 'on' : ''}" data-acsel="${a.id}" style="--c:${a.cor}"><b>${esc(a.nome)}</b><span>${intf(s.n)} OS · ${s.ef}% efetiv.</span><span class="sub2">${a.ini ? fmtDs(a.ini) + (a.fim ? '–' + fmtDs(a.fim) : '') : (a.tipo || 'sem período')}</span></button>`; }).join('');
   renderAcMain();
-  const n = L.length; const nv = $('navAcoes'); if(nv) nv.textContent = n || '';
+  const nv = $('navAcoes'); if(nv) nv.textContent = L.length || '';
 }
 function renderAcMain(){
   const a = cur(), M = $('acMain');
-  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Ações</h3><p>Aqui ficam as ações especiais, separadas do TOP 40 (ex.: ação noturna, mutirão, campanha). Cada ação tem sua lista de OS, com <b>importação de Excel</b> e <b>inclusão manual</b>.</p><button class="btn blue" data-acact="new">＋ Criar a primeira ação</button></div>`; return; }
-  const s = sumA(a.rows || []), pct = s.n ? Math.round(s.ex / s.n * 100) : 0;
-  const eqs = {}; (a.rows || []).forEach(r => { const k = r.equipe || 'Sem equipe'; (eqs[k] ||= {n:0, ex:0, arr:0}); eqs[k].n++; if(r.st === 'executada') eqs[k].ex++; eqs[k].arr += Number(r.arrec) || 0; });
-  const eqL = Object.entries(eqs).sort((x, y) => y[1].ex - x[1].ex || y[1].n - x[1].n);
-  M.innerHTML = `<div class="card ac-head" style="--c:${a.cor}">
-      <div class="ac-title"><div><h2>${esc(a.nome)}</h2><span class="sub2">${a.tipo ? esc(a.tipo) + ' · ' : ''}${a.ini ? fmtD(a.ini) + (a.fim ? ' a ' + fmtD(a.fim) : '') : 'sem período definido'}${a.desc ? ' · ' + esc(a.desc) : ''}</span></div>
-        <div class="ac-acts"><button class="btn blue sm" data-acact="add">＋ Adicionar OS</button><button class="btn sm" data-acact="imp">⬆ Importar Excel</button><button class="btn ghost sm" data-acact="tpl">Planilha modelo</button><button class="btn ghost sm" data-acact="exp">⬇ Exportar</button><button class="btn ghost sm" data-acact="edit">Editar ação</button></div></div>
-      <div class="ac-kpis"><div><small>OS</small><b>${s.n}</b></div><div><small>Executadas</small><b style="color:#0B7A55">${s.ex}<em>${pct}%</em></b></div><div><small>Não executadas</small><b style="color:#B42318">${s.nao}</b></div><div><small>Pendentes</small><b>${s.pen}</b></div><div><small>Arrecadado</small><b>${brl2(s.arr)}</b></div></div>
-      <div class="ac-bar"><i style="width:${pct}%"></i></div>
-      ${eqL.length > 1 || (eqL.length === 1 && eqL[0][0] !== 'Sem equipe') ? `<div class="ac-eqs">${eqL.slice(0, 14).map(([k, v]) => `<button class="chip ${UI.acEq === k ? 'on' : ''}" data-aceq="${esc(k)}">${esc(k)} <b>${v.ex}/${v.n}</b>${v.arr ? ' · ' + brl(v.arr) : ''}</button>`).join('')}</div>` : ''}
+  if(!a){ M.innerHTML = `<div class="card ac-hello"><h3>Ações</h3><p>Aqui ficam as ações especiais, separadas do TOP 40 (ex.: ação noturna, mutirão, passeio). Cada ação tem sua lista de OS, com <b>importação da planilha de Execuções</b> (mesmo molde da produtividade) e <b>inclusão manual</b>. Tem gráficos, mapa e localização dos endereços.</p><button class="btn blue" data-acact="new">＋ Criar a primeira ação</button></div>`; return; }
+  const all = a.rows, rows = fRows(), s = stat(rows), f = F();
+  const servs = [...new Set(all.map(servName))].sort(), fams = [...new Set(all.map(r => clean(r.fam)).filter(Boolean))].sort();
+  const eqs = [...new Set(all.map(eqName))].sort(), bairros = [...new Set(all.map(r => titleCase(clean(r.bairro))).filter(Boolean))].sort();
+  const geoPend = new Set(rows.filter(r => r.end && !geoOf(r)?.lat).map(akey)).size;
+  const nf = ['st', 'serv', 'fam', 'eq', 'bairro', 'rep', 'de', 'ate', 'q'].filter(k => f[k]).length;
+  const opt = (k, L, l) => `<select class="ax-sel ${f[k] ? 'on' : ''}" data-axf="${k}"><option value="">${l}</option>${L.map(x => `<option ${f[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+  M.innerHTML = `<div class="card ax-head" style="--c:${a.cor}">
+      <div class="ax-title"><div><span class="ax-eb">Ação${a.tipo ? ' · ' + esc(a.tipo) : ''}</span><h2>${esc(a.nome)}</h2><span class="sub2">${a.ini ? fmtD(a.ini) + (a.fim ? ' a ' + fmtD(a.fim) : '') : 'sem período definido'}${a.desc ? ' · ' + esc(a.desc) : ''} · ${intf(all.length)} OS na ação</span></div>
+        <div class="ac-acts"><button class="btn sm ax-pri" data-acact="imp">⬆ Importar Execuções</button><button class="btn sm" data-acact="add">＋ OS manual</button><button class="btn ghost sm" data-acact="tpl">Planilha modelo</button><button class="btn ghost sm" data-acact="exp">⬇ Excel</button><button class="btn ghost sm" data-acact="edit">✎</button></div></div>
+      <div class="ax-tabs">${[['visao', 'Visão geral'], ['ordens', 'Ordens', rows.length], ['mapa', 'Mapa'], ['loc', 'Localização', geoPend || '']].map(([k, l, n]) => `<button class="${UI.acTab === k ? 'on' : ''}" data-actab="${k}">${l}${n !== undefined && n !== '' ? ` <span>${intf(n)}</span>` : ''}</button>`).join('')}</div>
     </div>
-    <div class="ac-tools"><div class="seg" id="acSeg">${[['', 'Todas', s.n], ['pendente', 'Pendentes', s.pen], ['executada', 'Executadas', s.ex], ['nao', 'Não exec.', s.nao]].map(([k, l, n]) => `<button class="${UI.acSt === k ? 'on' : ''}" data-acst="${k}">${l} <span class="n">${n}</span></button>`).join('')}</div>
-      <input class="ps" id="acQ" placeholder="Buscar OS, PDE, equipe, serviço…" value="${esc(UI.acQ)}" autocomplete="off">${UI.acEq ? `<button class="btn soft sm" data-aceq="">✕ ${esc(UI.acEq)}</button>` : ''}</div>
-    <div class="card ac-tbl" id="acTbl"></div>`;
-  renderAcTbl();
+    <div class="ax-filters">
+      <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
+      ${opt('serv', servs, 'Todos os serviços')}${fams.length > 1 ? opt('fam', fams, 'Todas as famílias') : ''}${opt('eq', eqs, 'Todas as equipes')}${bairros.length > 1 ? opt('bairro', bairros, 'Todos os bairros') : ''}
+      <select class="ax-sel ${f.st ? 'on' : ''}" data-axf="st"><option value="">Todos os resultados</option>${AORD.map(k => `<option value="${k}" ${f.st === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select>
+      <span class="ax-per"><input type="date" data-axf="de" value="${f.de || ''}" title="De"><em>a</em><input type="date" data-axf="ate" value="${f.ate || ''}" title="Até"></span>
+      <button class="ax-chip ${f.rep ? 'on' : ''}" data-axrep>↻ Reprogramáveis <b>${intf(all.filter(isRep).length)}</b></button>
+      ${nf ? `<button class="ax-chip clr" data-axclr>✕ Limpar filtros (${nf})</button>` : ''}
+    </div>
+    <div id="acBody"></div>`;
+  renderAcBody(rows, s);
 }
-function acRows(){
-  const a = cur(); if(!a) return [];
-  const q = norm(UI.acQ);
-  return (a.rows || []).filter(r => (!UI.acSt || r.st === UI.acSt) && (!UI.acEq || (r.equipe || 'Sem equipe') === UI.acEq)
-    && (!q || norm([r.os, r.pde, r.equipe, r.servico, r.resultado, r.obs].join(' ')).includes(q)));
+function renderAcBody(rows, s){
+  rows ||= fRows(); s ||= stat(rows);
+  const B = $('acBody'); if(!B) return;
+  if(!cur().rows.length){ B.innerHTML = `<div class="card ax-empty big"><b>Ação vazia</b><span>Use <b>⬆ Importar Execuções</b> com a planilha de Execuções (aba Execução) ou <b>＋ OS manual</b>.</span><button class="btn sm ax-pri" data-acact="imp">⬆ Importar Execuções</button></div>`; return; }
+  if(UI.acTab === 'ordens') return renderOrdens(B, rows);
+  if(UI.acTab === 'mapa') return renderMapaAc(B, rows);
+  if(UI.acTab === 'loc') return renderLoc(B, rows);
+  const kp = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, 'var(--ink)'], ['Arrecadadas', intf(s.arrecadada), s.vArr ? brl(s.vArr) + ' lançado' : `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c],
+    ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c], ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c],
+    ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#0284C7'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', 'var(--ax1)']];
+  const eqG = countBy(fRows('eq'), eqName), dias = new Set(rows.map(dDay).filter(Boolean)).size;
+  const tm = rows.map(r => tefMin(r.tEf)).filter(v => v != null && v < 600), tmed = tm.length ? Math.round(tm.reduce((a, b) => a + b, 0) / tm.length) : null;
+  B.innerHTML = `<div class="ax-kpis">${kp.map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
+    <div class="ax-grid">
+      <div class="card ax-c4"><div class="ax-ch"><h3>Resultado das OS</h3><span class="sub2">clique para filtrar</span></div>${donut(stat(fRows('st')))}</div>
+      <div class="card ax-c8"><div class="ax-ch"><h3>Execuções por dia</h3><span class="sub2">${dias} dia(s) · média ${dias ? Math.round(rows.filter(dDay).length / dias) : 0} OS/dia${tmed != null ? ` · tempo médio na OS ${tmed} min` : ''}</span></div>${daysChart(rows)}</div>
+      <div class="card ax-c6"><div class="ax-ch"><h3>Por equipe</h3><span class="sub2">OS · efetividade</span></div>${hbars(eqG, {attr:'data-axeq', sel:F().eq, ef:1, max:20})}</div>
+      <div class="card ax-c6"><div class="ax-ch"><h3>Principais resultados</h3><span class="sub2">clique para buscar</span></div>${resChart(rows)}</div>
+      <div class="card ax-c4"><div class="ax-ch"><h3>Por serviço</h3></div>${hbars(countBy(rows, servName), {attr:'data-axserv', sel:F().serv, max:8, tc:1})}</div>
+      <div class="card ax-c4"><div class="ax-ch"><h3>Por bairro</h3><span class="sub2">top 10</span></div>${hbars(countBy(rows.filter(r => r.bairro), r => titleCase(clean(r.bairro))), {attr:'data-axbai', sel:F().bairro, max:10})}</div>
+      <div class="card ax-c4"><div class="ax-ch"><h3>Horário de execução</h3></div>${hourChart(rows)}</div>
+    </div>`;
 }
-function renderAcTbl(){
-  const T = $('acTbl'); if(!T) return;
-  const all = acRows(), rows = all.slice(0, UI.acShow);
-  if(!all.length){ T.innerHTML = `<div class="ac-empty">${(cur()?.rows || []).length ? 'Nenhuma OS neste filtro.' : 'Lista vazia. Use <b>＋ Adicionar OS</b> ou <b>⬆ Importar Excel</b>.'}</div>`; return; }
-  T.innerHTML = `<div class="du-tblw"><table class="du-tbl ac-t"><thead><tr><th>OS</th><th>PDE</th><th>Equipe</th><th class="hc">Serviço</th><th>Resultado</th><th>Situação</th><th style="text-align:right">Arrecadado</th><th class="hc">Data</th><th></th></tr></thead><tbody>${rows.map(r => `<tr data-acrow="${r.id}">
-    <td><b>${esc(osD(r.os))}</b></td><td>${esc(r.pde || '')}</td><td>${esc(r.equipe || '')}</td><td class="hc">${esc(r.servico || '')}</td>
-    <td class="ac-res">${esc(r.resultado || '')}${r.obs ? `<small class="flt">${esc(r.obs)}</small>` : ''}</td>
-    <td><select class="mini-sel ac-sel ${r.st}" data-acstset="${r.id}">${Object.entries(STA).map(([k, v]) => `<option value="${k}" ${r.st === k ? 'selected' : ''}>${v.l}</option>`).join('')}</select></td>
-    <td style="text-align:right;font-weight:600">${r.arrec ? brl2(r.arrec) : ''}</td><td class="hc">${fmtD(r.data)}</td>
-    <td class="rowact"><button data-acedit="${r.id}" title="Editar">✎</button><button data-acdel="${r.id}" title="Excluir">✕</button></td></tr>`).join('')}</tbody></table></div>
-    ${all.length > rows.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${all.length - rows.length})</button>` : ''}
-    <div class="sub2" style="margin-top:8px">${all.length} OS${all.length !== (cur().rows || []).length ? ' no filtro' : ''}</div>`;
+function renderOrdens(B, rows){
+  const L = rows.slice().sort((a, b) => (b.dtFim || '').localeCompare(a.dtFim || '')), show = L.slice(0, UI.acShow);
+  B.innerHTML = `<div class="card ax-tblc">${L.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>OS</th><th>Fornecimento</th><th>Endereço</th><th class="hc">Serviço</th><th>Equipe</th><th>Resultado</th><th>Fim da execução</th><th></th></tr></thead><tbody>${show.map(r => { const g = geoOf(r);
+    return `<tr class="row" data-acrow="${r.id}"><td><b>${esc(osD(r.os))}</b>${isRep(r) ? '<span class="ax-rep" title="Reprogramável">↻</span>' : ''}${(r.prev || []).length ? `<span class="ax-vis" title="${r.prev.length + 1} visitas">${r.prev.length + 1}×</span>` : ''}</td>
+      <td>${esc(r.pde || '')}</td><td class="ax-ad">${esc(addrTxt(r))}<small>${esc(titleCase(clean(r.bairro)))}${g?.lat != null ? ' · <span class="ax-loc">● no mapa</span>' : ''}</small></td>
+      <td class="hc"><span class="ax-sv">${esc(titleCase(servName(r)))}</span></td><td>${esc(eqName(r))}</td>
+      <td>${pill(r)}<small class="flt">${esc(titleCase(clean(r.res)))}</small></td><td class="nw">${dtTxt(r.dtFim)}${r.tEf ? `<small>${esc(tefTxt(r.tEf))}</small>` : ''}</td>
+      <td class="rowact"><button data-acedit="${r.id}" title="Editar">✎</button></td></tr>`; }).join('')}</tbody></table></div>
+    ${L.length > show.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${intf(L.length - show.length)})</button>` : ''}` : '<div class="ax-empty">Nenhuma OS neste filtro.</div>'}
+    <div class="sub2" style="margin-top:8px">${intf(L.length)} OS${L.length !== cur().rows.length ? ' no filtro' : ''} · clique numa linha para ver tudo da OS</div></div>`;
+}
+
+/* ---------- mapa ---------- */
+let AXM = null, AXK = '';
+function renderMapaAc(B, rows){
+  const pts = rows.map(r => [r, geoOf(r)]).filter(([, g]) => g && g.lat != null), miss = rows.length - pts.length, c = countBy(pts.map(x => x[0]), stOf);
+  B.innerHTML = `<div class="card ax-mapc"><div class="ax-ch"><h3>Mapa das OS</h3><span class="sub2">${intf(pts.length)} no mapa${miss ? ` · <a href="#" data-actab="loc">${intf(miss)} sem localização</a>` : ''}${UI.acPick ? ` · <b style="color:#C2410C">clique no mapa para posicionar a OS ${esc(osD(UI.acPick))}</b> <a href="#" data-axpickx>cancelar</a>` : ''}</span></div>
+    <div class="ax-mapw ${UI.acPick ? 'pick' : ''}"><div id="acMap"></div><div class="ax-mleg">${AORD.filter(k => c[k]).map(k => `<span><i style="background:${AST[k].c}"></i>${AST[k].l} · ${c[k].length}</span>`).join('')}</div></div></div>`;
+  if(!window.L){ $('acMap').innerHTML = '<div class="ax-empty">Mapa indisponível sem internet.</div>'; return; }
+  const map = L.map('acMap', {preferCanvas:true, attributionControl:false}).setView([-23.55, -46.63], 12); addBaseLayer(map);
+  AXM = map; const layer = L.layerGroup().addTo(map);
+  pts.forEach(([r, g]) => { const st = AST[stOf(r)];
+    L.circleMarker([g.lat, g.lon], {radius:6.5, color:'#fff', weight:1.4, fillColor:st.c, fillOpacity:.92}).bindPopup(`<div class="pop"><h4>OS ${esc(osD(r.os))}</h4><div class="sub2">${esc(addrTxt(r))} · ${esc(titleCase(clean(r.bairro)))}</div><div style="margin:6px 0">${pill(r)}</div><div class="sub2">${esc(titleCase(clean(r.res)))}<br>${esc(eqName(r))} · ${dtTxt(r.dtFim)}</div><button class="btn sm" style="margin-top:8px" data-acrow="${r.id}">Abrir OS</button></div>`).addTo(layer); });
+  if(pts.length){ const b = L.latLngBounds(pts.map(([, g]) => [g.lat, g.lon])); map.fitBounds(b.pad(.08), {maxZoom:16}); }
+  map.on('click', e => { if(!UI.acPick) return; const r = cur().rows.find(x => x.os === UI.acPick); UI.acPick = ''; if(!r) return;
+    G()[akey(r)] = {lat:e.latlng.lat, lon:e.latlng.lng, prec:'manual', src:'manual', fail:false}; save(); toast(`OS ${osD(r.os)} posicionada no mapa`); renderAcMain(); });
+  setTimeout(() => map.invalidateSize(), 60);
+}
+
+/* ---------- localização (geocodificação) ---------- */
+const AXQ = {running:false, paused:false, done:0, total:0, ok:0, msg:''};
+function addrGroups(rows){
+  const m = {}; rows.filter(r => r.end).forEach(r => { const k = akey(r); (m[k] ||= {k, r, rows:[]}).rows.push(r); }); return Object.values(m);
+}
+function renderLoc(B, rows){
+  const gs = addrGroups(rows), ok = gs.filter(x => geoOf(x.r)?.lat != null), fail = gs.filter(x => !(geoOf(x.r)?.lat != null) && G()[x.k]?.fail), pend = gs.length - ok.length - fail.length;
+  const semEnd = rows.filter(r => !r.end).length, p = gs.length ? Math.round(ok.length / gs.length * 100) : 0;
+  const prov = typeof GEO_PROV !== 'undefined' ? GEO_PROV[GEO.prov]?.l : '';
+  const list = gs.filter(x => !(geoOf(x.r)?.lat != null)).slice(0, 200);
+  B.innerHTML = `<div class="ax-grid"><div class="card ax-c12">
+      <div class="ax-ch"><h3>Localização dos endereços</h3><span class="sub2">o mesmo serviço de mapas do TOP 40 (${esc(prov || '')}) · troque em Localização do TOP 40</span></div>
+      <div class="ax-locbar"><div class="ax-prog"><i style="width:${p}%"></i></div><b>${p}%</b></div>
+      <div class="ax-locn"><span><b>${intf(gs.length)}</b> endereços diferentes</span><span style="color:${AST.arrecadada.fg}"><b>${intf(ok.length)}</b> localizados</span><span><b>${intf(pend)}</b> na fila</span><span style="color:${AST.nao_executada.fg}"><b>${intf(fail.length)}</b> não encontrados</span>${semEnd ? `<span><b>${intf(semEnd)}</b> OS sem endereço</span>` : ''}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${AXQ.running ? `<button class="btn sm" data-axgeo="pause">⏸ Pausar (${AXQ.done}/${AXQ.total})</button>` : `<button class="btn sm ax-pri" data-axgeo="go" ${pend || fail.length ? '' : 'disabled'}>📍 Localizar ${intf(pend)} endereços</button>${fail.length ? '<button class="btn ghost sm" data-axgeo="retry">Tentar de novo os não encontrados</button>' : ''}`}</div>
+      ${AXQ.msg ? `<div class="sub2" style="color:#B42318;margin-top:8px">${esc(AXQ.msg)}</div>` : ''}
+      ${pend > 300 && GEO.prov === 'nominatim' ? `<div class="sub2" style="margin-top:8px">Com o OpenStreetMap grátis são ~1 endereço por segundo (${Math.ceil(pend * 1.3 / 60)} min). Pode deixar rodando e usar o painel normalmente.</div>` : ''}
+    </div>
+    <div class="card ax-c12"><div class="ax-ch"><h3>Sem localização</h3><span class="sub2">${intf(gs.length - ok.length)} endereços · ajuste à mão clicando no mapa</span></div>
+      ${list.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>Endereço</th><th>Bairro</th><th>OS</th><th>Situação</th><th></th></tr></thead><tbody>${list.map(x => `<tr><td>${esc(addrTxt(x.r))}</td><td>${esc(titleCase(clean(x.r.bairro)))}</td><td>${x.rows.map(r => esc(osD(r.os))).slice(0, 3).join(', ')}${x.rows.length > 3 ? ' +' + (x.rows.length - 3) : ''}</td><td>${G()[x.k]?.fail ? '<span style="color:#C2410C">não encontrado</span>' : 'na fila'}</td><td class="rowact"><button class="btn ghost sm" data-axpick="${esc(x.r.os)}">📍 Marcar no mapa</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="ax-empty">Todos os endereços deste filtro estão no mapa.</div>'}
+    </div></div>`;
+}
+async function geoRun(retry){
+  if(AXQ.running) return;
+  if(typeof geocodeOne !== 'function'){ toast('Serviço de mapas indisponível'); return; }
+  if(GEO_PROV[GEO.prov].key && !GEO.key){ AXQ.msg = 'Informe a chave da API em Localização do TOP 40.'; renderAcMain(); return; }
+  const a = cur(); if(!a) return;
+  if(retry) addrGroups(a.rows).forEach(x => { if(G()[x.k]?.fail) delete G()[x.k]; });
+  const q = addrGroups(a.rows).filter(x => !(geoOf(x.r)?.lat != null) && !G()[x.k]?.fail);
+  if(!q.length){ toast('Nada para localizar'); return; }
+  Object.assign(AXQ, {running:true, paused:false, done:0, total:q.length, ok:0, msg:''}); renderAcMain();
+  const delay = GEO_PROV[GEO.prov].delay; let err = 0;
+  for(const x of q){
+    if(AXQ.paused) break;
+    const r = x.r, ad = {end:clean(r.end), num:clean(r.num), bairro:clean(r.bairro), mun:clean(r.mun) || 'SAO PAULO', cep:''};
+    let hit = null, prec = '';
+    try{ for(const t of geoQueries(ad)){ const g = await geocodeOne(t.q); await new Promise(z => setTimeout(z, delay)); if(g && inSP(g[0], g[1])){ hit = g; prec = t.prec; break; } } err = 0; }
+    catch(e){ err++; if(err >= 3 || /chave|recus/i.test(e.message)){ AXQ.msg = /chave|recus/i.test(e.message) ? e.message : 'Sem conexão com o serviço de mapas. Tente mais tarde.'; break; } continue; }
+    G()[x.k] = hit ? {lat:hit[0], lon:hit[1], prec, src:'geo', fail:false} : {fail:true};
+    AXQ.done++; if(hit) AXQ.ok++;
+    if(AXQ.done % 10 === 0){ save(); if(UI.view === 'acoes' && UI.acTab === 'loc') renderAcBody(); }
+  }
+  AXQ.running = false; save(); if(UI.view === 'acoes') renderAcMain();
+  if(!AXQ.paused && !AXQ.msg) toast(`Localização: ${AXQ.ok} de ${AXQ.done} endereços encontrados`);
+}
+
+/* ---------- detalhe da OS ---------- */
+function openOS(id){
+  const a = cur(), r = a?.rows.find(x => x.id === id); if(!r) return;
+  const st = stOf(r), g = geoOf(r), t = S.rows?.[r.os];
+  const kv = L => `<div class="ax-kv">${L.filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+  openModal(`<div class="ax-dh" style="--c:${AST[st].c}"><div><span class="ax-eb">${esc(a.nome)}</span><h3>OS ${esc(osD(r.os))} ${pill(r)}${isRep(r) ? ' <span class="ax-pill" style="--bg:#E0F2FE;--fg:#0369A1">↻ Reprogramável</span>' : ''}</h3><div class="sub2">${esc(titleCase(servName(r)))}${r.tss ? ' · TSS ' + esc(r.tss) : ''}</div></div><button class="btn soft sm" id="mCancel">Fechar</button></div>
+    <div class="ax-sec"><h4>Resultado</h4>${kv([['Resultado', esc(titleCase(clean(r.res))) + (r.codRes ? ` <em>(${esc(r.codRes)})</em>` : '')], ['Equipe', esc(eqName(r))], ['Status da OS', esc(r.stOS || '')], ['Mobile', esc(r.mob || '')]])}${r.nota ? `<div class="ax-nota">“${esc(clean(r.nota))}”</div>` : ''}</div>
+    <div class="ax-sec"><h4>Fornecimento e endereço</h4>${kv([['PDE / Fornecimento', esc(r.pde || '')], ['Endereço', esc(addrTxt(r))], ['Bairro', esc(titleCase(clean(r.bairro)))], ['Município', esc(titleCase(clean(r.mun)))], ['Unidade', esc(r.uni ? uniAbbr(r.uni) + ' · ' + uniName(r.uni) : '')], ['ATC · SF · ATO · AS', [r.atc, r.sf, r.ato, r.as].filter(Boolean).map(esc).join(' · ')], ['Localização', g?.lat != null ? `<span style="color:${AST.arrecadada.fg}">● no mapa (${esc(g.prec || g.src || '')})</span>` : 'sem localização']])}
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${g?.lat != null ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${g.lat},${g.lon}">Abrir no Google Maps</a>` : ''}<button class="btn ghost sm" data-axpick="${esc(r.os)}">📍 ${g?.lat != null ? 'Reposicionar' : 'Marcar'} no mapa</button></div></div>
+    <div class="ax-sec"><h4>Datas</h4>${kv([['Competência', dtTxt(r.dtComp)], ['Agendada', dtTxt(r.dtAg)], ['Planejamento', dtTxt(r.dtPlan)], ['Início', dtTxt(r.dtIni)], ['Fim', dtTxt(r.dtFim)], ['Tempo efetivo', esc(tefTxt(r.tEf))], ['Tempo desde a competência', esc(clean(r.tExec))]])}</div>
+    <div class="ax-sec"><h4>Serviço</h4>${kv([['Descrição TSS', esc(titleCase(servName(r)))], ['Família', esc(titleCase(clean(r.fam)))], ['Iniciativa', esc(titleCase(clean(r.inic)))], ['Solicitante', esc(r.solic || '')]])}${r.acat ? `<div class="ax-nota">Acatamento: ${esc(clean(r.acat))}</div>` : ''}</div>
+    ${(r.prev || []).length ? `<div class="ax-sec"><h4>Visitas anteriores</h4>${r.prev.map(p => `<div class="ax-prevv"><span>${dtTxt(p.dtFim)}</span><b>${esc(titleCase(clean(p.res)))}</b><span>${esc(p.eq ? titleCase(p.eq) : '')}</span></div>`).join('')}</div>` : ''}
+    ${t ? `<div class="ax-sec"><h4>Também está no TOP 40</h4>${kv([['Titular', esc(t.titular || '')], ['Débito', brl2(t.debTotal)], ['Status no TOP 40', esc(ST[t._st]?.l || '')]])}</div>` : ''}
+    <div class="ax-sec"><h4>Ajustes manuais</h4>
+      <div class="ax-form">
+        <label>Situação<select id="axStMan"><option value="">Automática (pelo resultado) — ${AST[clsOf(r.res, r.stOS)].l}</option>${AORD.filter(k => k !== 'arrecadada').map(k => `<option value="${k}" ${r.stMan === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select></label>
+        <label>Valor arrecadado (R$)<input id="axArr" inputmode="decimal" placeholder="vazio = sem arrecadação manual" value="${r.arrMan ? String(r.arrMan.valor).replace('.', ',') : ''}"></label>
+        <label style="grid-column:1/-1">Observação<input id="axObs" value="${esc(r.obs || '')}"></label>
+      </div></div>
+    <div class="mfoot"><button class="btn danger" id="axDel" style="margin-right:auto">Excluir OS da ação</button><button class="btn ghost" data-acedit2="${r.id}">✎ Editar dados</button><button class="btn blue" id="axSave">Salvar ajustes</button></div>`);
+  $('modal').classList.add('wide');
+  $('mCancel').onclick = closeModal;
+  $('axDel').onclick = () => { if(!confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; a.rows = a.rows.filter(x => x !== r); save(); closeModal(); renderAcoes(); toast('OS excluída da ação'); };
+  $('axSave').onclick = () => {
+    r.stMan = $('axStMan').value || undefined; if(!r.stMan) delete r.stMan;
+    const v = toNum($('axArr').value); if(v > 0) r.arrMan = {valor:v, data:r.arrMan?.data || dDay(r) || todayISO(), forma:r.arrMan?.forma || '', at:Date.now()}; else delete r.arrMan;
+    r.obs = $('axObs').value.trim(); if(!r.obs) delete r.obs;
+    save(); closeModal(); renderAcoes(); toast('OS atualizada');
+  };
 }
 
 /* ---------- ação: criar / editar ---------- */
 function modalAcao(a){
   const nova = !a, cor = a?.cor || COR[acList().length % COR.length];
   openModal(`<h3>${nova ? 'Nova ação' : 'Editar ação'}</h3><div class="msub">Uma ação é uma lista de OS à parte do TOP 40, com resultados próprios.</div>
-    <div class="field" style="margin-top:12px"><label>Nome da ação</label><input id="acNome" value="${esc(a?.nome || '')}" placeholder="Ex.: Ação Noturna dezembro"></div>
-    <div class="field" style="margin-top:10px"><label>Tipo (opcional)</label><input id="acTipo" value="${esc(a?.tipo || '')}" placeholder="Ex.: Noturna, MI, Mutirão"></div>
+    <div class="field" style="margin-top:12px"><label>Nome da ação</label><input id="acNome" value="${esc(a?.nome || '')}" placeholder="Ex.: Passeio Ipiranga dezembro"></div>
+    <div class="field" style="margin-top:10px"><label>Tipo (opcional)</label><input id="acTipo" value="${esc(a?.tipo || '')}" placeholder="Ex.: Passeio, Noturna, MI, Mutirão"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div class="field"><label>Início</label><input type="date" id="acIni" value="${a?.ini || ''}"></div><div class="field"><label>Fim</label><input type="date" id="acFim" value="${a?.fim || ''}"></div></div>
     <div class="field" style="margin-top:10px"><label>Descrição (opcional)</label><input id="acDesc" value="${esc(a?.desc || '')}"></div>
     <div class="field" style="margin-top:10px"><label>Cor</label><div class="ac-cores">${COR.map(c => `<label><input type="radio" name="acCor" value="${c}" ${c === cor ? 'checked' : ''}><i style="background:${c}"></i></label>`).join('')}</div></div>
     <div class="mfoot">${nova ? '' : '<button class="btn danger" id="acDelA" style="margin-right:auto">Excluir ação</button>'}<button class="btn soft" id="mCancel">Cancelar</button><button class="btn blue" id="mOk">${nova ? 'Criar ação' : 'Salvar'}</button></div>`);
   setTimeout(() => $('acNome').focus(), 50);
   $('mCancel').onclick = closeModal;
-  if(!nova) $('acDelA').onclick = () => { if(!confirm(`Excluir a ação "${a.nome}" e as ${(a.rows || []).length} OS dela?`)) return; delete A()[a.id]; UI.acId = ''; save(); closeModal(); renderAcoes(); toast('Ação excluída'); };
+  if(!nova) $('acDelA').onclick = () => { if(!confirm(`Excluir a ação "${a.nome}" e as ${a.rows.length} OS dela?`)) return; delete A()[a.id]; UI.acId = ''; save(); closeModal(); renderAcoes(); toast('Ação excluída'); };
   $('mOk').onclick = () => {
     const nome = $('acNome').value.trim(); if(!nome){ $('acNome').focus(); return; }
     const o = a || {id:'a' + uidP(), criada:Date.now(), rows:[]};
     Object.assign(o, {nome, tipo:$('acTipo').value.trim(), ini:$('acIni').value, fim:$('acFim').value, desc:$('acDesc').value.trim(), cor:document.querySelector('input[name=acCor]:checked')?.value || cor});
-    A()[o.id] = o; UI.acId = o.id; UI.acSt = ''; UI.acEq = ''; UI.acQ = ''; save(); closeModal(); renderAcoes(); toast(nova ? 'Ação criada' : 'Ação atualizada');
+    A()[o.id] = o; if(nova){ UI.acId = o.id; UI.acF = {}; UI.acTab = 'visao'; } save(); closeModal(); renderAcoes(); toast(nova ? 'Ação criada' : 'Ação atualizada');
   };
 }
 
-/* ---------- OS: inclusão manual / edição ---------- */
+/* ---------- OS manual ---------- */
 function modalOS(r, keep){
   const a = cur(); if(!a) return;
-  const novo = !r; r = r || {st:'pendente', data:keep?.data || todayISO(), equipe:keep?.equipe || ''};
-  openModal(`<h3>${novo ? 'Adicionar OS' : 'Editar OS ' + esc(osD(r.os))}</h3><div class="msub">${esc(a.nome)}${novo ? ' · se a OS existir no TOP 40, o PDE e o serviço são preenchidos sozinhos' : ''}</div>
-    <datalist id="acEqL">${eqNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-      <div class="field"><label>OS *</label><input id="acfOs" inputmode="numeric" value="${esc(r.os || '')}" ${novo ? '' : 'readonly'}></div>
-      <div class="field"><label>PDE</label><input id="acfPde" value="${esc(r.pde || '')}"></div>
-      <div class="field"><label>Equipe / colaborador</label><input id="acfEq" list="acEqL" value="${esc(r.equipe || '')}"></div>
-      <div class="field"><label>Data</label><input type="date" id="acfData" value="${r.data || ''}"></div>
-      <div class="field"><label>Serviço</label><input id="acfServ" value="${esc(r.servico || '')}"></div>
-      <div class="field"><label>Situação</label><select id="acfSt">${Object.entries(STA).map(([k, v]) => `<option value="${k}" ${r.st === k ? 'selected' : ''}>${v.l}</option>`).join('')}</select></div>
-      <div class="field"><label>Resultado</label><input id="acfRes" value="${esc(r.resultado || '')}"></div>
-      <div class="field"><label>Arrecadado (R$)</label><input id="acfArr" inputmode="decimal" value="${r.arrec ? String(r.arrec).replace('.', ',') : ''}" placeholder="0,00"></div>
+  const novo = !r; r = r || {dtFim:keep?.dtFim || '', eq:keep?.eq || '', mun:'SÃO PAULO', stOS:'Fechada', serv:keep?.serv || ''};
+  const dl = (id, L) => `<datalist id="${id}">${[...new Set(L.filter(Boolean))].sort().slice(0, 300).map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
+  const fld = (id, l, v, ex = '') => `<div class="field"><label>${l}</label><input id="${id}" value="${esc(v || '')}" ${ex}></div>`;
+  openModal(`<h3>${novo ? 'Adicionar OS' : 'Editar OS ' + esc(osD(r.os))}</h3><div class="msub">${esc(a.nome)}${novo ? ' · se a OS estiver no TOP 40, PDE, endereço e serviço vêm sozinhos' : ''}</div>
+    ${dl('axEqL', [...a.rows.map(x => x.eq), ...peopleArr().map(p => p.nome || p.name)])}${dl('axSvL', a.rows.map(x => x.serv))}${dl('axResL', a.rows.map(x => x.res))}${dl('axBaL', a.rows.map(x => x.bairro))}
+    <div class="ax-form3" style="margin-top:12px">
+      ${fld('afOs', 'OS *', r.os, `inputmode="numeric" ${novo ? '' : 'readonly'}`)}${fld('afPde', 'PDE / Fornecimento', r.pde)}${fld('afServ', 'Serviço (Descrição TSS)', r.serv, 'list="axSvL"')}
+      ${fld('afEnd', 'Endereço', r.end)}${fld('afNum', 'Número', r.num)}${fld('afComp', 'Complemento', r.comp)}
+      ${fld('afBai', 'Bairro', r.bairro, 'list="axBaL"')}${fld('afMun', 'Município', r.mun)}${fld('afEq', 'Equipe', r.eq, 'list="axEqL"')}
+      ${fld('afRes', 'Resultado', r.res, 'list="axResL" placeholder="vazio = pendente"')}<div class="field"><label>Fim da execução</label><input type="datetime-local" id="afFim" value="${esc((r.dtFim || '').length === 10 ? r.dtFim + 'T00:00' : r.dtFim || '')}"></div>
+      <div class="field"><label>Status da OS</label><select id="afSt">${['Fechada', 'Reprogramável', 'Cancelada', 'Aberta'].map(v => `<option ${norm(r.stOS) === norm(v) ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
     </div>
-    <div class="field" style="margin-top:10px"><label>Observação</label><input id="acfObs" value="${esc(r.obs || '')}"></div>
-    <div class="mfoot"><button class="btn soft" id="mCancel">Cancelar</button>${novo ? '<button class="btn" id="acSaveMore">Salvar e adicionar outra</button>' : ''}<button class="btn blue" id="mOk">Salvar</button></div>`);
-  setTimeout(() => $(novo ? 'acfOs' : 'acfRes').focus(), 50);
+    <div class="field" style="margin-top:10px"><label>Nota de execução</label><input id="afNota" value="${esc(r.nota || '')}"></div>
+    <div class="mfoot"><button class="btn soft" id="mCancel">Cancelar</button>${novo ? '<button class="btn" id="afMore">Salvar e adicionar outra</button>' : ''}<button class="btn blue" id="mOk">Salvar</button></div>`);
+  $('modal').classList.add('wide');
+  setTimeout(() => $(novo ? 'afOs' : 'afRes').focus(), 50);
   $('mCancel').onclick = closeModal;
-  if(novo) $('acfOs').addEventListener('change', () => { const t = S.rows[normOS($('acfOs').value)]; if(!t) return; if(!$('acfPde').value) $('acfPde').value = t.forn || ''; if(!$('acfServ').value) $('acfServ').value = t.servico || t.tipoCorte || ''; });
+  if(novo) $('afOs').addEventListener('change', () => { const os = normOS($('afOs').value), t = S.rows?.[os], ad = S.addr?.[k10(os)];
+    if(t){ if(!$('afPde').value) $('afPde').value = t.forn || ''; if(!$('afServ').value) $('afServ').value = t.servico || ''; }
+    if(ad){ if(!$('afEnd').value) $('afEnd').value = ad.end || ''; if(!$('afNum').value) $('afNum').value = ad.num || ''; if(!$('afComp').value) $('afComp').value = ad.comp || ''; if(!$('afBai').value) $('afBai').value = ad.bairro || ''; if(ad.mun) $('afMun').value = ad.mun; } });
   const grab = () => {
-    const os = normOS($('acfOs').value.trim()); if(!os){ $('acfOs').focus(); toast('Informe o número da OS'); return null; }
-    const o = {os, pde:$('acfPde').value.trim(), equipe:$('acfEq').value.trim(), data:$('acfData').value, servico:$('acfServ').value.trim(), st:$('acfSt').value, resultado:$('acfRes').value.trim(), arrec:toNum($('acfArr').value) || 0, obs:$('acfObs').value.trim()};
-    if(novo && a.rows.some(x => x.os === os)){ toast('Essa OS já está nesta ação — edite-a na lista'); return null; }
-    return o;
+    const os = normOS(String($('afOs').value).replace(/\D/g, '')); if(!os){ $('afOs').focus(); toast('Informe o número da OS'); return null; }
+    if(novo && a.rows.some(x => x.os === os)){ toast('Essa OS já está nesta ação — abra e edite na lista'); return null; }
+    return {os, pde:$('afPde').value.trim(), serv:$('afServ').value.trim().toUpperCase(), end:$('afEnd').value.trim().toUpperCase(), num:$('afNum').value.trim(), comp:$('afComp').value.trim(), bairro:$('afBai').value.trim().toUpperCase(),
+      mun:$('afMun').value.trim().toUpperCase(), eq:$('afEq').value.trim(), res:$('afRes').value.trim().toUpperCase(), dtFim:$('afFim').value || '', stOS:$('afSt').value, nota:$('afNota').value.trim()};
   };
-  const put = o => { if(novo){ o.id = uidP(); a.rows.push(o); } else Object.assign(r, o); };
+  const put = o => { if(novo){ Object.assign(o, {id:uidP(), _v:22, man:1}); a.rows.push(o); } else Object.assign(r, o); };
   $('mOk').onclick = () => { const o = grab(); if(!o) return; put(o); save(); closeModal(); renderAcoes(); toast(novo ? 'OS adicionada' : 'OS atualizada'); };
-  if(novo) $('acSaveMore').onclick = () => { const o = grab(); if(!o) return; put(o); save(); renderAcoes(); modalOS(null, {data:o.data, equipe:o.equipe}); toast('OS ' + osD(o.os) + ' adicionada'); };
+  if(novo) $('afMore').onclick = () => { const o = grab(); if(!o) return; put(o); save(); renderAcoes(); modalOS(null, {dtFim:o.dtFim, eq:o.eq, serv:o.serv}); toast('OS ' + osD(o.os) + ' adicionada'); };
 }
 
-/* ---------- importação de Excel ---------- */
-const guessField = h => { const k = normKey(h); if(!k) return ''; for(const [f, al] of Object.entries(ALIAS)) if(al.includes(k)) return f; return ''; };
-async function importFile(file){
-  const a = cur(); if(!a) return;
-  let sheets; try{ sheets = await readAnySheet(file); }catch(e){ toast(e.message || 'Não consegui ler o arquivo'); return; }
-  const sh = [...sheets].sort((x, y) => y.rows.length - x.rows.length)[0];
-  if(!sh || sh.rows.length < 2){ toast('Planilha vazia'); return; }
-  let hi = 0, best = -1;
-  sh.rows.slice(0, 15).forEach((r, i) => { const n = new Set((r || []).map(guessField).filter(Boolean)).size; if(n > best){ best = n; hi = i; } });
-  const heads = (sh.rows[hi] || []).map(c => String(c ?? '').trim());
-  const body = sh.rows.slice(hi + 1).filter(r => r && r.some(c => c !== null && c !== ''));
-  const map = {}; FIELDS.forEach(([f]) => { const i = heads.findIndex(h => guessField(h) === f); map[f] = i; });
-  const opt = f => `<option value="-1">— não importar —</option>` + heads.map((h, i) => `<option value="${i}" ${map[f] === i ? 'selected' : ''}>${esc(h || 'Coluna ' + colL(i))}</option>`).join('');
-  openModal(`<h3>Importar para “${esc(a.nome)}”</h3><div class="msub">${esc(file.name)} · aba “${esc(sh.name)}” · ${body.length} linhas. Confira quais colunas correspondem a cada campo.</div>
-    <div class="ac-map">${FIELDS.map(([f, l, req]) => `<div class="field"><label>${l}${req ? ' *' : ''}</label><select data-acmap="${f}">${opt(f)}</select></div>`).join('')}</div>
-    <div class="field" style="margin-top:10px"><label>Prévia</label><div class="ac-prev" id="acPrev"></div></div>
-    <label class="pm-opt" style="margin-top:8px"><input type="checkbox" id="acUpd" checked> OS que já existem na ação são atualizadas (sem duplicar)</label>
-    <label class="pm-opt"><input type="checkbox" id="acClr"> Apagar as OS atuais da ação antes de importar</label>
+/* ---------- importação (molde Execuções) ---------- */
+const fieldOf = h => { const k = normKey(h); if(!k) return ''; for(const [f, al] of Object.entries(HEAD)) if(al.includes(k)) return f; return ''; };
+function findHeader(rows){
+  let hi = -1, best = 0;
+  rows.slice(0, 15).forEach((r, i) => { const fs = new Set((r || []).map(fieldOf).filter(Boolean)); if(fs.has('os') && fs.size > best){ best = fs.size; hi = i; } });
+  return {hi, best};
+}
+function parseSheet(sh){
+  const {hi, best} = findHeader(sh.rows); if(hi < 0) return null;
+  const heads = sh.rows[hi].map(c => String(c ?? '').trim()), map = {};
+  heads.forEach((h, i) => { const f = fieldOf(h); if(f && map[f] === undefined) map[f] = i; });
+  const out = [];
+  for(const row of sh.rows.slice(hi + 1)){
+    if(!row || !row.some(c => c !== null && c !== '')) continue;
+    const os = normOS(toId(row[map.os])); if(!os || !/\d{5,}/.test(os)) continue;
+    const r = {os};
+    for(const [f, i] of Object.entries(map)){ if(f === 'os') continue; let v = row[i];
+      if(DT_F.includes(f)) v = toDT(v); else if(f === 'pde') v = toId(v); else v = clean(typeof v === 'number' && f !== 'tss' && f !== 'codRes' ? toId(v) : v);
+      if(v !== '') r[f] = v; }
+    out.push(r);
+  }
+  return {recs:out, best, molde:best >= 8};
+}
+function mergeInto(a, recs){
+  const idx = new Map(a.rows.map(x => [x.os, x])); let add = 0, upd = 0, vis = 0;
+  const by = countBy(recs, r => r.os);
+  for(const [os, L] of Object.entries(by)){
+    L.sort((x, y) => (x.dtFim || '').localeCompare(y.dtFim || ''));
+    for(const n of L){
+      const ex = idx.get(os);
+      if(!ex){ const t = S.rows?.[os]; if(t){ n.pde ||= t.forn || ''; } Object.assign(n, {id:uidP(), _v:22}); a.rows.push(n); idx.set(os, n); add++; continue; }
+      if(ex.dtFim === n.dtFim && norm(ex.res) === norm(n.res)){ Object.keys(n).forEach(k => { if(n[k] !== '' && n[k] != null) ex[k] = n[k]; }); upd++; continue; }
+      const older = (n.dtFim || '') < (ex.dtFim || '');
+      const snap = o => ({dtFim:o.dtFim || '', res:o.res || '', eq:o.eq || ''});
+      ex.prev ||= [];
+      if(older){ if(!ex.prev.some(p => p.dtFim === n.dtFim && norm(p.res) === norm(n.res))) { ex.prev.push(snap(n)); vis++; } }
+      else { if(ex.res || ex.dtFim) ex.prev.push(snap(ex)); const keep = {id:ex.id, arrMan:ex.arrMan, stMan:ex.stMan, obs:ex.obs, prev:ex.prev, _v:22};
+        Object.keys(ex).forEach(k => delete ex[k]); Object.assign(ex, n, keep); if(!keep.arrMan) delete ex.arrMan; if(!keep.stMan) delete ex.stMan; if(!keep.obs) delete ex.obs; vis++; }
+      ex.prev.sort((x, y) => (y.dtFim || '').localeCompare(x.dtFim || '')); if(ex.prev.length > 8) ex.prev.length = 8;
+      upd++;
+    }
+  }
+  return {add, upd, vis};
+}
+async function importFiles(files){
+  const a = cur(); if(!a) return; files = [...files]; if(!files.length) return;
+  const lines = [], other = []; let tAdd = 0, tUpd = 0;
+  for(const [i, file] of files.entries()){
+    toast(`Lendo ${file.name}${files.length > 1 ? ` (${i + 1} de ${files.length})` : ''}…`);
+    let sheets; try{ sheets = await readAnySheet(file); }catch(e){ lines.push(`⚠ ${file.name}: ${e.message || 'não consegui ler'}`); continue; }
+    const parsed = sheets.map(sh => ({sh, p:parseSheet(sh)})).filter(x => x.p && x.p.recs.length).sort((x, y) => y.p.best - x.p.best || y.p.recs.length - x.p.recs.length);
+    const best = parsed[0];
+    if(!best){ lines.push(`⚠ ${file.name}: não achei a coluna "Número OS"`); continue; }
+    if(!best.p.molde){ other.push({file, sh:best.sh}); continue; }
+    const res = mergeInto(a, best.p.recs); tAdd += res.add; tUpd += res.upd;
+    lines.push(`📄 ${file.name} (aba ${best.sh.name}): ${intf(best.p.recs.length)} linhas · <b>${intf(res.add)}</b> OS novas${res.upd ? ` · ${intf(res.upd)} atualizadas` : ''}${res.vis ? ` · ${intf(res.vis)} visitas repetidas guardadas no histórico` : ''}`);
+  }
+  save(); UI.acF = {}; UI.acTab = 'visao'; renderAcoes();
+  if(lines.length) openModal(`<h3>Importação · ${esc(a.nome)}</h3><div class="msub">Molde: planilha de Execuções</div><div class="ax-implog">${lines.map(l => `<div class="${l.startsWith('⚠') ? 'bad' : ''}">${l}</div>`).join('')}</div>
+    <div class="sub2" style="margin-top:8px">Total na ação: <b>${intf(a.rows.length)}</b> OS. ${tAdd ? 'Vá em <b>Localização</b> para colocar os endereços no mapa.' : ''}</div><div class="mfoot">${tAdd ? '<button class="btn ghost" data-actab="loc" id="axGoLoc">Localizar endereços</button>' : ''}<button class="btn blue" id="mCancel">OK</button></div>`);
+  if($('mCancel')) $('mCancel').onclick = () => { closeModal(); if(other.length) mapImport(other[0].file, other[0].sh); };
+  if($('axGoLoc')) $('axGoLoc').onclick = () => { closeModal(); UI.acTab = 'loc'; renderAcMain(); };
+  if(!lines.length && other.length) mapImport(other[0].file, other[0].sh);
+}
+// planilha fora do molde: escolher as colunas
+function mapImport(file, sh){
+  const a = cur(); const {hi} = findHeader(sh.rows);
+  const heads = (sh.rows[hi] || []).map(c => String(c ?? '').trim()), body = sh.rows.slice(hi + 1).filter(r => r && r.some(c => c !== null && c !== ''));
+  const FL = [['os', 'OS *'], ['pde', 'PDE / Fornecimento'], ['serv', 'Serviço'], ['eq', 'Equipe'], ['res', 'Resultado'], ['dtFim', 'Data da execução'], ['end', 'Endereço'], ['num', 'Número'], ['bairro', 'Bairro'], ['nota', 'Nota / observação']];
+  const opt = f => `<option value="-1">— não importar —</option>` + heads.map((h, i) => `<option value="${i}" ${fieldOf(h) === f ? 'selected' : ''}>${esc(h || 'Coluna ' + colL(i))}</option>`).join('');
+  openModal(`<h3>Importar para “${esc(a.nome)}”</h3><div class="msub">${esc(file.name)} não está no molde de Execuções · ${body.length} linhas. Escolha as colunas.</div>
+    <div class="ac-map">${FL.map(([f, l]) => `<div class="field"><label>${l}</label><select data-acmap="${f}">${opt(f)}</select></div>`).join('')}</div>
     <div class="mfoot"><button class="btn soft" id="mCancel">Cancelar</button><button class="btn blue" id="mOk">Importar</button></div>`);
-  $('modal').classList.add('wide');
-  const read = () => { const m = {}; document.querySelectorAll('[data-acmap]').forEach(s => m[s.dataset.acmap] = +s.value); return m; };
-  const parse = m => { const g = (r, f) => m[f] >= 0 ? r[m[f]] : null; const out = [];
-    for(const r of body){ const os = normOS(toId(g(r, 'os'))); if(!os) continue;
-      const res = String(g(r, 'resultado') ?? '').trim(), arr = toNum(g(r, 'arrec')) || 0;
-      out.push({os, pde:toId(g(r, 'pde')), equipe:String(g(r, 'equipe') ?? '').trim(), servico:String(g(r, 'servico') ?? '').trim(), resultado:res, arrec:arr, data:toISO(g(r, 'data')), obs:String(g(r, 'obs') ?? '').trim(), st:guessSt(res) === 'pendente' && arr > 0 ? 'executada' : guessSt(res)}); }
-    return out; };
-  const prev = () => { const m = read(), p = parse(m);
-    $('acPrev').innerHTML = !(m.os >= 0) ? '<span style="color:#B42318">Escolha a coluna da OS.</span>' : `<b>${p.length}</b> OS reconhecidas` + (p.length ? `<table class="mini"><tbody>${p.slice(0, 3).map(x => `<tr><td>${esc(osD(x.os))}</td><td>${esc(x.pde)}</td><td>${esc(x.equipe)}</td><td>${esc(x.resultado)}</td><td>${x.arrec ? brl2(x.arrec) : ''}</td></tr>`).join('')}</tbody></table>` : ''); };
-  prev(); document.querySelectorAll('[data-acmap]').forEach(s => s.onchange = prev);
-  $('mCancel').onclick = closeModal;
+  $('modal').classList.add('wide'); $('mCancel').onclick = closeModal;
   $('mOk').onclick = () => {
-    const m = read(); if(!(m.os >= 0)){ toast('Escolha a coluna da OS'); return; }
-    const p = parse(m); if(!p.length){ toast('Nenhuma OS encontrada nessa coluna'); return; }
-    if($('acClr').checked) a.rows = [];
-    const idx = new Map(a.rows.map(x => [x.os, x])); let add = 0, upd = 0, skip = 0;
-    for(const x of p){ const ex = idx.get(x.os);
-      if(ex){ if(!$('acUpd').checked){ skip++; continue; } for(const [k, v] of Object.entries(x)) if(v !== '' && v !== null && !(k === 'st' && v === 'pendente' && ex.st !== 'pendente')) ex[k] = v; upd++; }
-      else { const t = S.rows[x.os]; if(t){ x.pde ||= t.forn || ''; x.servico ||= t.servico || ''; } x.id = uidP(); a.rows.push(x); idx.set(x.os, x); add++; } }
-    UI.acSt = ''; UI.acEq = ''; UI.acQ = ''; save(); closeModal(); renderAcoes();
-    toast(`Importado: ${add} novas${upd ? ' · ' + upd + ' atualizadas' : ''}${skip ? ' · ' + skip + ' ignoradas' : ''}`);
+    const m = {}; document.querySelectorAll('[data-acmap]').forEach(s => m[s.dataset.acmap] = +s.value);
+    if(!(m.os >= 0)){ toast('Escolha a coluna da OS'); return; }
+    const recs = []; for(const row of body){ const os = normOS(toId(row[m.os])); if(!os) continue; const r = {os};
+      FL.forEach(([f]) => { if(f === 'os' || !(m[f] >= 0)) return; let v = row[m[f]]; v = f === 'dtFim' ? toDT(v) : f === 'pde' ? toId(v) : clean(v); if(v !== '') r[f] = v; }); recs.push(r); }
+    const res = mergeInto(a, recs); save(); closeModal(); UI.acF = {}; renderAcoes(); toast(`Importado: ${res.add} novas${res.upd ? ' · ' + res.upd + ' atualizadas' : ''}`);
   };
 }
 
 /* ---------- Excel: modelo e exportação ---------- */
 function xlsxModelo(){
-  const B = new XlsxBook(), sh = B.addSheet('Modelo', {tab:'2F6BFF', grid:true});
-  const cols = [['OS', 16], ['PDE', 14], ['EQUIPE', 24], ['SERVIÇO', 26], ['RESULTADO', 28], ['ARRECADADO', 14], ['DATA', 12], ['OBSERVAÇÃO', 34]];
-  const sH = B.style({font:{b:1, sz:10, color:XC.white}, fill:XC.ink, align:{h:'center', v:'center'}});
-  cols.forEach(([h, w], i) => { sh.set(1, i, h, sH); sh.cols[i] = w; }); sh.heights[1] = 24;
-  const ex = [['0261000001', '1234567', 'Ana & Bruno', 'Corte', 'Corte executado', 0, '09/12/2026', 'Exemplo — apague esta linha'], ['0261000002', '7654321', 'Caio & Dani', 'Corte', 'Cliente pagou via POS', 350.5, '09/12/2026', '']];
-  ex.forEach((r, ri) => r.forEach((v, i) => sh.set(2 + ri, i, v, B.style({font:{sz:10, color:ri ? XC.ink : XC.gray}}))));
+  const B = new XlsxBook(), sh = B.addSheet('Execução', {tab:'7C3AED', grid:true});
+  const sH = B.style({font:{b:1, sz:10, color:XC.white}, fill:'7C3AED', align:{h:'center', v:'center', wrap:1}});
+  MOLDE.forEach((h, i) => { sh.set(1, i, h, sH); sh.cols[i] = /Endereço|Descrição|Resultado|Nota|Equipe|Unidade/.test(h) ? 26 : 14; }); sh.heights[1] = 30;
+  const ex = ['OCMI - DIV MANUT SERV OPER IPIRANGA', '2635391827', '', '4025', 'CORTAR LIGAÇÃO DE ÁGUA POR DEBITO OP', 'CORTE SUPRESSÃO ADM', 'INICIATIVA ADMINISTRATIVA', '', '', '0097428914', 'SÃO PAULO', 'RUA DO EXEMPLO', '74', '', 'BRAS', '915', '2', '48', '4817', '900750', 'CLIENTE EFETUOU PGTO VIA POS', 'exemplo — apague esta linha', '', '03/09/2026 04:03', '', '05/10/2026 00:55', '05/10/2026 11:37', '05/10/2026 11:41', '', '', '+00 00:04:00', '', '', 'NOME DO COLABORADOR', 'Fechada', 'Fechada', 'Sim'];
+  ex.forEach((v, i) => sh.set(2, i, v, B.style({font:{sz:10, color:XC.gray}})));
   sh.freeze = {row:1, col:0};
-  download(B.toBlob(), 'Modelo_Importacao_Acao.xlsx'); toast('Planilha modelo baixada');
+  download(B.toBlob(), 'Modelo_Execucoes_Acao.xlsx'); toast('Planilha modelo baixada (mesmo molde de Execuções)');
 }
 function xlsxExport(){
-  const a = cur(); if(!a || !(a.rows || []).length){ toast('Nenhuma OS para exportar'); return; }
-  const B = new XlsxBook(), s = sumA(a.rows), now = new Date();
+  const a = cur(), rows = fRows(); if(!a || !rows.length){ toast('Nenhuma OS para exportar'); return; }
+  const B = new XlsxBook(), s = stat(rows), now = new Date();
   const cols = [
-    {h:'OS', w:14, v:r => osD(r.os), b:1}, {h:'PDE', w:13, v:r => r.pde || '', c:1}, {h:'Equipe', w:24, v:r => r.equipe || ''},
-    {h:'Serviço', w:24, v:r => r.servico || ''}, {h:'Resultado', w:30, v:r => r.resultado || '', t:'wrap'},
-    {h:'Situação', w:15, v:r => STA[r.st]?.l || '', c:1}, {h:'Arrecadado', w:14, v:r => r.arrec || 0, t:'money'},
-    {h:'Data', w:12, v:r => fmtD(r.data), c:1}, {h:'Observação', w:34, v:r => r.obs || '', t:'wrap'}];
-  detailSheet(B, a.nome, (a.cor || '#2F6BFF').slice(1), a.nome, `${s.n} OS  ·  ${s.ex} executadas  ·  ${s.nao} não executadas  ·  ${s.pen} pendentes  ·  Arrecadado ${brl2(s.arr)}  ·  Gerado em ${now.toLocaleDateString('pt-BR')}`, cols, a.rows);
-  download(B.toBlob(), `Acao_${a.nome.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_')}_${todayISO()}.xlsx`); toast('Excel gerado');
+    {h:'OS', w:13, v:r => osD(r.os), b:1}, {h:'PDE', w:12, v:r => r.pde || '', c:1}, {h:'Serviço', w:28, v:r => servName(r)}, {h:'Endereço', w:30, v:r => addrTxt(r)},
+    {h:'Bairro', w:16, v:r => titleCase(clean(r.bairro))}, {h:'Equipe', w:26, v:r => eqName(r)}, {h:'Resultado', w:30, v:r => titleCase(clean(r.res)), t:'wrap'},
+    {h:'Situação', w:14, v:r => AST[stOf(r)].l, c:1}, {h:'Status da OS', w:13, v:r => r.stOS || '', c:1}, {h:'Fim da execução', w:15, v:r => dtTxt(r.dtFim), c:1},
+    {h:'Tempo efetivo', w:11, v:r => tefTxt(r.tEf), c:1}, {h:'Visitas', w:8, v:r => (r.prev || []).length + 1, c:1}, {h:'Arrecadado (manual)', w:14, v:r => arrV(r) || '', t:'money'},
+    {h:'Nota de execução', w:36, v:r => clean(r.nota), t:'wrap'}, {h:'Observação', w:24, v:r => r.obs || '', t:'wrap'}];
+  detailSheet(B, 'OS', (a.cor || '#7C3AED').slice(1), a.nome, `${s.n} OS  ·  ${s.arrecadada} arrecadadas  ·  ${s.executada} executadas  ·  ${s.nao_executada} não executadas  ·  efetividade ${s.ef}%  ·  Gerado em ${now.toLocaleDateString('pt-BR')}`, cols, rows);
+  download(B.toBlob(), `Acao_${a.nome.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_')}_${todayISO()}.xlsx`); toast('Excel gerado com os filtros atuais');
 }
 
 /* ---------- eventos ---------- */
 const root = document.querySelector('section[data-view="acoes"]');
+const setF = (k, v) => { UI.acF[k] = v; if(!v) delete UI.acF[k]; UI.acShow = 150; renderAcMain(); };
+document.addEventListener('click', e => {
+  if(UI.view !== 'acoes') return;
+  const t = e.target; let b;
+  if((b = t.closest('[data-acrow]')) && !t.closest('[data-acedit]')){ e.preventDefault(); if(AXM) AXM.closePopup(); openOS(b.dataset.acrow); return; }
+  if((b = t.closest('[data-acedit2]'))){ const r = cur()?.rows.find(x => x.id === b.dataset.acedit2); closeModal(); if(r) modalOS(r); return; }
+  if((b = t.closest('[data-axpick]'))){ e.preventDefault(); closeModal(); UI.acPick = b.dataset.axpick; UI.acTab = 'mapa'; renderAcMain(); return; }
+  if(t.closest('[data-axpickx]')){ e.preventDefault(); UI.acPick = ''; renderAcMain(); return; }
+}, true);
 root.addEventListener('click', e => {
   const t = e.target; let b;
   if(t.closest('#acNew')){ modalAcao(null); return; }
-  if((b = t.closest('[data-acsel]'))){ UI.acId = b.dataset.acsel; UI.acSt = ''; UI.acEq = ''; UI.acQ = ''; UI.acShow = 200; renderAcoes(); return; }
+  if((b = t.closest('[data-acsel]'))){ UI.acId = b.dataset.acsel; UI.acF = {}; UI.acShow = 150; UI.acPick = ''; renderAcoes(); return; }
   if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
     if(k === 'new') modalAcao(null); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
     else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport(); return; }
-  if((b = t.closest('[data-acst]'))){ UI.acSt = b.dataset.acst; UI.acShow = 200; renderAcMain(); return; }
-  if((b = t.closest('[data-aceq]'))){ UI.acEq = UI.acEq === b.dataset.aceq ? '' : b.dataset.aceq; UI.acShow = 200; renderAcMain(); return; }
-  if(t.closest('[data-acmore]')){ UI.acShow += 300; renderAcTbl(); return; }
+  if((b = t.closest('[data-actab]'))){ e.preventDefault(); UI.acTab = b.dataset.actab; UI.acShow = 150; renderAcMain(); return; }
+  if((b = t.closest('[data-axst]'))){ setF('st', F().st === b.dataset.axst ? '' : b.dataset.axst); return; }
+  if((b = t.closest('[data-axeq]'))){ setF('eq', F().eq === b.dataset.axeq ? '' : b.dataset.axeq); return; }
+  if((b = t.closest('[data-axserv]'))){ setF('serv', F().serv === b.dataset.axserv ? '' : b.dataset.axserv); return; }
+  if((b = t.closest('[data-axbai]'))){ setF('bairro', F().bairro === b.dataset.axbai ? '' : b.dataset.axbai); return; }
+  if((b = t.closest('[data-axres]'))){ UI.acTab = 'ordens'; setF('q', b.dataset.axres); return; }
+  if(t.closest('[data-axrep]')){ setF('rep', !F().rep); return; }
+  if(t.closest('[data-axclr]')){ UI.acF = {}; renderAcMain(); return; }
+  if(t.closest('[data-acmore]')){ UI.acShow += 300; renderAcBody(); return; }
   if((b = t.closest('[data-acedit]'))){ const r = cur()?.rows.find(x => x.id === b.dataset.acedit); if(r) modalOS(r); return; }
-  if((b = t.closest('[data-acdel]'))){ const a = cur(), r = a?.rows.find(x => x.id === b.dataset.acdel); if(!r || !confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; a.rows = a.rows.filter(x => x !== r); save(); renderAcoes(); return; }
+  if((b = t.closest('[data-axgeo]'))){ const k = b.dataset.axgeo; if(k === 'pause'){ AXQ.paused = true; } else geoRun(k === 'retry'); return; }
 });
-root.addEventListener('change', e => {
-  const s = e.target.closest('[data-acstset]'); if(!s) return;
-  const r = cur()?.rows.find(x => x.id === s.dataset.acstset); if(!r) return;
-  r.st = s.value; save(); renderAcoes();
-});
-let qT; root.addEventListener('input', e => { if(e.target.id !== 'acQ') return; clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { UI.acQ = v; UI.acShow = 200; renderAcTbl(); }, 150); });
-$('acFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if(f) importFile(f); });
+root.addEventListener('change', e => { const s = e.target.closest('[data-axf]'); if(s) setF(s.dataset.axf, s.value); });
+let qT; root.addEventListener('input', e => { if(e.target.id !== 'acQ') return; clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { UI.acF.q = v; if(!v) delete UI.acF.q; UI.acShow = 150; renderAcBody(); }, 220); });
+$('acFile').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if(f.length) importFiles(f); });
 
 /* ---------- integração: telas, abas do topo e menu ---------- */
-TITLES.acoes = ['Ações especiais · lista própria, importação e inclusão manual', 'Ações'];
+TITLES.acoes = ['Ações especiais · lista própria, importação de Execuções e inclusão manual', 'Ações'];
 window.renderAcoes = renderAcoes;
 const _shellAc = renderShell;
 renderShell = function(){
@@ -6617,6 +7009,7 @@ renderShell = function(){
   document.querySelectorAll('[data-top]').forEach(b => b.classList.toggle('active', (b.dataset.top === 'acoes') === on));
   $('regTabs').style.visibility = on ? 'hidden' : '';
   const hr = document.querySelector('.head-right'); if(hr) hr.style.display = on ? 'none' : '';
+  $('btnUpload').style.display = on ? 'none' : ''; const ex = document.querySelector('#btnUpload ~ [data-action="export"]'); if(ex) ex.style.display = on ? 'none' : '';
   if(on) $('eyebrow').textContent = TITLES.acoes[0];
   if(!on) UI.lastTop = UI.view;
   const nv = $('navAcoes'); if(nv) nv.textContent = acList().length || '';
@@ -6625,6 +7018,7 @@ const _allAc = renderAll;
 renderAll = function(){ _allAc(); if(UI.view === 'acoes') renderAcoes(); };
 document.querySelectorAll('[data-top]').forEach(b => b.addEventListener('click', () => setView(b.dataset.top === 'acoes' ? 'acoes' : (UI.lastTop && UI.lastTop !== 'acoes' ? UI.lastTop : 'overview'))));
 })();
+
 </script>
 </body>
 </html>
