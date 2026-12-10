@@ -1505,7 +1505,7 @@ body:not(.v-ordens) #navSub{display:none}
 .ax-pr .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ax-pr .b{height:10px;background:#F3F4F6;border-radius:3px;overflow:hidden}.ax-pr .b>span{display:flex;height:100%}.ax-pr .b i{display:block}
 .ax-pr>b{text-align:right}.ax-pr em{font-style:normal;font-size:11px;font-weight:650;text-align:center;border-radius:5px;padding:1px 4px;background:#F3F4F6;color:#4B5563}
-.ax-pr em.g{background:#EEF2FF;color:#4338CA}.ax-pr em.r{background:#FFFBEB;color:#B45309}.ax-pr small{color:#9CA3AF;font-size:11px;text-align:right}
+.ax-pr em.g{background:#EEF2FF;color:#4338CA}.ax-pr em.r{background:#FEF2F2;color:#B91C1C}.ax-pr small{color:#9CA3AF;font-size:11px;text-align:right}
 .ax-route{display:flex;flex-direction:column;gap:14px;max-height:520px;overflow:auto}
 .ax-rday .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid #F1F2F4;padding-bottom:6px;margin-bottom:6px}.ax-rday .h span{color:#6B7280}
 .ax-rday ol{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid #E5E7EB;display:flex;flex-direction:column;gap:4px}
@@ -1520,7 +1520,7 @@ body:not(.v-ordens) #navSub{display:none}
 .ax-pcr .t{display:flex;flex-direction:column;min-width:0}.ax-pcr .t b{font-size:13px;font-weight:550}.ax-pcr .t span{font-size:11.5px;color:#9CA3AF}.ax-pcr em{font-style:normal;color:#4338CA}
 .ax-tog{display:flex;border:1px solid #E5E7EB;border-radius:9px;overflow:hidden;flex:0 0 auto}
 .ax-tog button{border:none;background:#fff;padding:6px 11px;font-size:12px;color:#6B7280;display:grid;place-items:center}.ax-tog button+button{border-left:1px solid #E5E7EB}
-.ax-tog button.on.p{background:#4F46E5;color:#fff}.ax-tog button.on.n{background:#E8A33D;color:#fff}
+.ax-tog button.on.p{background:#4F46E5;color:#fff}.ax-tog button.on.n{background:#DC2626;color:#fff}
 .ax-qmb{display:inline-flex;gap:4px}
 .ax-qmb button{width:30px;height:28px;border-radius:8px;border:1px solid #E5E7EB;background:#fff;color:#9CA3AF;display:grid;place-items:center;cursor:pointer}
 .ax-qmb button:hover{border-color:#9CA3AF;color:#111827}
@@ -1536,6 +1536,16 @@ body:not(.v-ordens) #navSub{display:none}
 .ax-arrl{margin-top:10px;max-height:340px;overflow:auto;border:1px solid #F1F2F4;border-radius:10px}
 .ax-mresp{cursor:pointer}.ax-mresp em{color:#9CA3AF;display:inline-grid}
 @media (max-width:760px){.ax-arrf{grid-template-columns:1fr 1fr}.ax-pr{grid-template-columns:1fr 1fr 34px 42px}.ax-pr small{display:none}}
+
+/* v25.1 · excluir OS */
+.ax-ck{width:30px;text-align:center}.ax-ck input{width:15px;height:15px;cursor:pointer;accent-color:#111827}
+.ax-t tr.sel td,.ax-ot tr.sel td{background:#F5F3FF!important}
+.ax-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border-radius:10px;border:1px dashed #E5E7EB}
+.ax-selbar.on{border:1px solid #111827;background:#F9FAFB;position:sticky;bottom:10px;z-index:5;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.axb.danger{background:#B91C1C;border-color:#B91C1C;color:#fff}.axb.danger:hover{background:#991B1B}
+.rowact button[data-acdel1]:hover{color:#B91C1C}
+#axUndo{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#111827;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:14px;font-size:13.5px;z-index:3000;transition:transform .2s;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+#axUndo.show{transform:translate(-50%,0)}#axUndo button{border:none;background:#fff;color:#111827;border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1572,7 +1582,7 @@ body:not(.v-ordens) #navSub{display:none}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 10/12/2026 · v25.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 10/12/2026 · v25.2</span></div>
     </div>
   </aside>
 
@@ -6791,7 +6801,7 @@ const COR = ['#7C3AED','#0EA5A4','#F97316','#DB2777','#0284C7','#65A30D','#CA8A0
 const AST = {
   arrecadada:    {l:'Arrecadada',    c:'#0D9488', bg:'#F0FDFA', fg:'#0F766E'},
   executada:     {l:'Executada',     c:'#4F46E5', bg:'#EEF2FF', fg:'#4338CA'},
-  nao_executada: {l:'Não executada', c:'#E8A33D', bg:'#FFFBEB', fg:'#B45309'},
+  nao_executada: {l:'Não executada', c:'#DC2626', bg:'#FEF2F2', fg:'#B91C1C'},
   pendente:      {l:'Pendente',      c:'#CBD5E1', bg:'#F8FAFC', fg:'#64748B'},
   cancelada:     {l:'Cancelada',     c:'#94A3B8', bg:'#F1F5F9', fg:'#64748B'},
 };
@@ -6854,7 +6864,7 @@ function clsOf(res, stOS){
   return 'nao_executada';
 }
 const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || clsOf(r.res, r.stOS));
-const PST = {p:{l:'Produtiva', c:'#4F46E5'}, n:{l:'Não produtiva', c:'#E8A33D'}, x:{l:'Sem visita', c:'#E5E7EB'}};
+const PST = {p:{l:'Produtiva', c:'#4F46E5'}, n:{l:'Não produtiva', c:'#DC2626'}, x:{l:'Sem visita', c:'#E5E7EB'}};
 const isRep = r => /REPROGRAM/.test(norm(r.stOS));
 // produtivo x não produtivo — classificação por resultado (S.acProd = {RESULTADO_NORMALIZADO: true|false})
 const PRODK = r => norm(r.res) || '(SEM RESULTADO)';
@@ -6981,7 +6991,7 @@ const ICO = {
   pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
   pause:'<path d="M9 5v14M15 5v14"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>',
   rep:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>', cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>', cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 18M8 15.5 20 6"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', bar:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', hbar:'<path d="M4 6h12M4 12h16M4 18h8"/>', donut:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5"/>', kpi:'<path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-6"/>', table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>', map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', filter:'<path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z"/>', up2:'<path d="m6 15 6-6 6 6"/>', dn2:'<path d="m6 9 6 6 6-6"/>', size:'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>', cols:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>', txt:'<path d="M5 6h14M12 6v13"/>', hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
+  plus:'<path d="M12 5v14M5 12h14"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>', cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>', cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 18M8 15.5 20 6"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', bar:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', hbar:'<path d="M4 6h12M4 12h16M4 18h8"/>', donut:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5"/>', kpi:'<path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-6"/>', table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>', map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', filter:'<path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z"/>', up2:'<path d="m6 15 6-6 6 6"/>', dn2:'<path d="m6 9 6 6 6-6"/>', size:'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>', cols:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>', txt:'<path d="M5 6h14M12 6v13"/>', hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
 };
 const ico = (k, sz = 15) => `<svg class="axi" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const IC = {
@@ -6998,6 +7008,7 @@ const IC = {
   add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>',
   tpl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>',
+  lix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
   resp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/></svg>',
   cfg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
   clr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
@@ -7076,14 +7087,14 @@ function renderAcBody(rows, s){
 function renderOrdens(B, rows){
   const a0 = cur(); if(a0.ordCols && a0.ordCols.length) return renderOrdensCols(B, rows, a0);
   const L = rows.slice().sort((a, b) => (b.dtFim || '').localeCompare(a.dtFim || '')), show = L.slice(0, UI.acShow);
-  B.innerHTML = `<div class="card ax-tblc">${L.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>OS</th><th>Fornecimento</th><th>Endereço</th><th class="hc">Serviço</th><th>Equipe</th><th>Resultado</th><th>Fim da execução</th><th>Marcar</th><th></th></tr></thead><tbody>${show.map(r => { const g = geoOf(r);
-    return `<tr class="row" data-acrow="${r.id}"><td><b>${esc(osD(r.os))}</b>${isRep(r) ? '<span class="ax-rep" title="Reprogramável">' + ico('rep', 11) + '</span>' : ''}${(r.prev || []).length ? `<span class="ax-vis" title="${r.prev.length + 1} visitas">${r.prev.length + 1}×</span>` : ''}</td>
+  B.innerHTML = `<div class="card ax-tblc">${L.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th class="ax-ck"><input type="checkbox" data-acsall title="Selecionar todas desta página"></th><th>OS</th><th>Fornecimento</th><th>Endereço</th><th class="hc">Serviço</th><th>Equipe</th><th>Resultado</th><th>Fim da execução</th><th>Marcar</th><th></th></tr></thead><tbody>${show.map(r => { const g = geoOf(r);
+    return `<tr class="row ${UI.acSel?.has(r.id) ? 'sel' : ''}" data-acrow="${r.id}"><td class="ax-ck"><input type="checkbox" data-acsel1="${r.id}" ${UI.acSel?.has(r.id) ? 'checked' : ''}></td><td><b>${esc(osD(r.os))}</b>${isRep(r) ? '<span class="ax-rep" title="Reprogramável">' + ico('rep', 11) + '</span>' : ''}${(r.prev || []).length ? `<span class="ax-vis" title="${r.prev.length + 1} visitas">${r.prev.length + 1}×</span>` : ''}</td>
       <td>${esc(r.pde || '')}</td><td class="ax-ad">${esc(addrTxt(r))}<small>${esc(titleCase(clean(r.bairro)))}${g?.lat != null ? ' · <span class="ax-loc">no mapa</span>' : ''}</small></td>
       <td class="hc"><span class="ax-sv">${esc(titleCase(servName(r)))}</span></td><td>${esc(eqName(r))}</td>
       <td>${pill(r)}<small class="flt">${esc(titleCase(clean(r.res)))}</small></td><td class="nw">${dtTxt(r.dtFim)}${r.tEf ? `<small>${esc(tefTxt(r.tEf))}</small>` : ''}</td>
-      <td class="ax-qm">${quickMark(r)}</td><td class="rowact"><button data-acedit="${r.id}" title="Editar">${ico('edit', 14)}</button></td></tr>`; }).join('')}</tbody></table></div>
+      <td class="ax-qm">${quickMark(r)}</td><td class="rowact"><button data-acedit="${r.id}" title="Editar">${ico('edit', 14)}</button><button data-acdel1="${r.id}" title="Excluir OS">${ico('trash', 14)}</button></td></tr>`; }).join('')}</tbody></table></div>
     ${L.length > show.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${intf(L.length - show.length)})</button>` : ''}` : '<div class="ax-empty">Nenhuma OS neste filtro.</div>'}
-    <div class="ax-tfoot"><span class="sub2">${intf(L.length)} OS${L.length !== allRows(cur()).length ? ' no filtro' : ''} · clique numa linha para ver tudo da OS</span><button class="axb sm" data-acordcols>${ico('cols', 14)}Escolher colunas</button></div></div>`;
+    ${selBar(L)}<div class="ax-tfoot"><span class="sub2">${intf(L.length)} OS${L.length !== allRows(cur()).length ? ' no filtro' : ''} · clique numa linha para ver tudo da OS</span><button class="axb sm" data-acordcols>${ico('cols', 14)}Escolher colunas</button></div></div>`;
 }
 
 /* ---------- mapa ---------- */
@@ -7138,6 +7149,7 @@ function renderCfg(B){
       ${it('edit', 'Editar ação', 'Nome, tipo, período, responsável, descrição completa e cor.')}
       ${it('resp', 'Responsáveis', 'Cadastrar, renomear ou excluir os nomes que podem ser responsáveis pelas ações.')}
       ${isTop ? it('micro', 'Nova micro-ação', 'Uma ação dentro desta ação, com OS, descrição e resultados próprios. A ação principal soma todas.') : ''}
+      ${it('lix', 'OS excluídas', `Recuperar OS apagadas por engano (${intf((S.acLixeira || []).filter(x => x.a === a.id || kids(a).some(k => k.id === x.a)).length)}).`)}
       ${it('clr', 'Limpar OS da ação', 'Apaga todas as OS desta ação e mantém a ação.', 'warn')}
       ${it('delA', isTop ? 'Excluir ação' : 'Excluir micro-ação', isTop ? 'Remove a ação, as micro-ações e todas as OS.' : 'Remove a micro-ação e as OS dela.', 'warn')}
     </div></div>`;
@@ -7191,7 +7203,7 @@ function openOS(id){
     <div class="mfoot"><button class="btn danger" id="axDel" style="margin-right:auto">Excluir OS da ação</button><button class="btn ghost" data-acedit2="${r.id}">Editar dados</button><button class="btn blue" id="axSave">Salvar ajustes</button></div>`);
   $('modal').classList.add('wide');
   $('mCancel').onclick = closeModal;
-  $('axDel').onclick = () => { if(!confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; a.rows = a.rows.filter(x => x !== r); save(); closeModal(); renderAcoes(); toast('OS excluída da ação'); };
+  $('axDel').onclick = () => { if(!confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; closeModal(); delRows([r.id]); showUndo(1); };
   let stSel = r.arrMan ? 'arrecadada' : (r.stMan || '');
   $('axStSeg').onclick = e => { const b = e.target.closest('[data-stv]'); if(!b) return; stSel = b.dataset.stv; document.querySelectorAll('#axStSeg button').forEach(x => x.classList.toggle('on', x === b)); if(stSel === 'arrecadada') $('axArr').focus(); };
   $('axSave').onclick = () => {
@@ -7743,9 +7755,9 @@ function biClick(e){
 /* ---------- Ordens com colunas escolhidas ---------- */
 function renderOrdensCols(B, rows, a){
   const cols = a.ordCols.map(k => fld(topOf(a), k)), L = rows.slice().sort((x, y) => (y.dtFim || '').localeCompare(x.dtFim || '')), show = L.slice(0, UI.acShow);
-  B.innerHTML = `<div class="card ax-tblc"><div class="du-tblw"><table class="bi-t ax-ot"><thead><tr><th>OS</th>${cols.map(f => `<th>${esc(f.l)}</th>`).join('')}</tr></thead><tbody>${show.map(r => `<tr data-acrow="${r.id}"><td><b>${esc(osD(r.os))}</b></td>${cols.map(f => `<td>${f.k === '@st' ? pill(r) : esc(fmtVal(val(r, f.k), f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  B.innerHTML = `<div class="card ax-tblc"><div class="du-tblw"><table class="bi-t ax-ot"><thead><tr><th class="ax-ck"><input type="checkbox" data-acsall title="Selecionar todas desta página"></th><th>OS</th>${cols.map(f => `<th>${esc(f.l)}</th>`).join('')}</tr></thead><tbody>${show.map(r => `<tr class="${UI.acSel?.has(r.id) ? 'sel' : ''}" data-acrow="${r.id}"><td class="ax-ck"><input type="checkbox" data-acsel1="${r.id}" ${UI.acSel?.has(r.id) ? 'checked' : ''}></td><td><b>${esc(osD(r.os))}</b></td>${cols.map(f => `<td>${f.k === '@st' ? pill(r) : esc(fmtVal(val(r, f.k), f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     ${L.length > show.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${intf(L.length - show.length)})</button>` : ''}
-    <div class="ax-tfoot"><span class="sub2">${intf(L.length)} OS · ${cols.length} colunas</span><button class="axb sm" data-acordcols>${ico('cols', 14)}Escolher colunas</button></div></div>`;
+    ${selBar(L)}<div class="ax-tfoot"><span class="sub2">${intf(L.length)} OS · ${cols.length} colunas</span><button class="axb sm" data-acordcols>${ico('cols', 14)}Escolher colunas</button></div></div>`;
 }
 function colsModal(){
   const a = cur(), FL = fieldsOf(topOf(a)).filter(f => f.k !== 'os'), sel = new Set(a.ordCols || []);
@@ -7850,13 +7862,52 @@ function respPickModal(){
   $('mOk').onclick = () => { if($('acRNew').value.trim()) $('acRAdd').click(); a.resp = sel.slice(); save(); closeModal(); renderAcoes(); toast('Responsáveis salvos'); };
 }
 
+
+/* ---------- excluir OS (uma, várias ou o filtro inteiro) ---------- */
+UI.acSel ||= new Set();
+function selBar(L){
+  const n = [...UI.acSel].filter(id => findRow(id).r).length; if(n !== UI.acSel.size) UI.acSel = new Set([...UI.acSel].filter(id => findRow(id).r));
+  const fil = L.length !== allRows(cur()).length;
+  return `<div class="ax-selbar ${n ? 'on' : ''}">${n ? `<b>${intf(n)} OS selecionadas</b><button class="axb sm" data-acsnone>Limpar seleção</button><button class="axb sm" data-acsfil>Selecionar as ${intf(L.length)} ${fil ? 'do filtro' : 'da lista'}</button><span style="flex:1"></span><button class="axb sm danger" data-acdelsel>${ico('trash', 13)}Excluir ${intf(n)} OS</button>` : `<span class="sub2">Marque as caixinhas para excluir várias OS de uma vez${fil ? ' — ou' : '.'}</span>${fil ? `<button class="axb sm" data-acsfil>selecionar as ${intf(L.length)} do filtro</button>` : ''}`}</div>`;
+}
+function delRows(ids){
+  ids = [...new Set(ids)]; let n = 0;
+  ids.forEach(id => { const {r, a} = findRow(id); if(!r) return; a.rows = a.rows.filter(x => x !== r); (S.acLixeira ||= []).unshift({r, a:a.id, at:Date.now()}); n++; });
+  if(S.acLixeira && S.acLixeira.length > 3000) S.acLixeira.length = 3000;
+  ids.forEach(id => UI.acSel.delete(id)); save(); renderAcoes();
+  return n;
+}
+function lixModal(){
+  const a = cur(), ids = new Set([a.id, ...kids(a).map(k => k.id)]);
+  const L = (S.acLixeira || []).filter(x => ids.has(x.a));
+  openModal(`<h3>OS excluídas · ${esc(a.nome)}</h3><div class="msub">${L.length} OS na lixeira. Marque e clique em Recuperar.</div>
+    ${L.length ? `<div class="bi-vals" style="max-height:420px">${L.slice(0, 1500).map((x, i) => `<label><input type="checkbox" value="${i}"><span><b>${esc(osD(x.r.os))}</b> · ${esc(rua(x.r) || '')} · ${esc(titleCase(clean(x.r.res)))}</span><em>${new Date(x.at).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</em></label>`).join('')}</div>` : '<div class="ax-empty">Nada na lixeira.</div>'}
+    <div class="mfoot">${L.length ? '<button class="btn danger" id="lxEmpty" style="margin-right:auto">Esvaziar lixeira</button><button class="btn ghost" id="lxAll">Marcar todas</button>' : ''}<button class="btn soft" id="mCancel">Fechar</button>${L.length ? '<button class="btn blue" id="mOk">Recuperar</button>' : ''}</div>`);
+  $('mCancel').onclick = closeModal; if(!L.length) return;
+  $('lxAll').onclick = () => document.querySelectorAll('.bi-vals input').forEach(i => i.checked = true);
+  $('lxEmpty').onclick = () => { if(!confirm(`Apagar de vez as ${L.length} OS da lixeira? Não dá para desfazer.`)) return; S.acLixeira = (S.acLixeira || []).filter(x => !ids.has(x.a)); save(); closeModal(); toast('Lixeira esvaziada'); };
+  $('mOk').onclick = () => { const sel = new Set([...document.querySelectorAll('.bi-vals input:checked')].map(i => L[+i.value])); let k = 0;
+    sel.forEach(x => { const ac = A()[x.a]; if(ac && !ac.rows.some(y => y.id === x.r.id)){ ac.rows.push(x.r); k++; } });
+    S.acLixeira = (S.acLixeira || []).filter(x => !sel.has(x)); save(); closeModal(); renderAcoes(); toast(`${k} OS recuperadas`); };
+}
+function showUndo(n){
+  let u = $('axUndo'); if(!u){ u = document.createElement('div'); u.id = 'axUndo'; document.body.appendChild(u); }
+  u.innerHTML = `<span>${intf(n)} OS excluída${n > 1 ? 's' : ''}</span><button>Desfazer</button>`; u.className = 'show';
+  clearTimeout(u._t); u._t = setTimeout(() => u.className = '', 9000);
+  u.querySelector('button').onclick = () => { u.className = ''; undoDel(n); };
+}
+function undoDel(n){
+  const L = (S.acLixeira || []).splice(0, n); let k = 0;
+  L.forEach(x => { const a = A()[x.a]; if(a && !a.rows.some(y => y.id === x.r.id)){ a.rows.push(x.r); k++; } });
+  save(); renderAcoes(); toast(`${k} OS restaurada${k > 1 ? 's' : ''}`);
+}
 /* ---------- eventos ---------- */
 const root = document.querySelector('section[data-view="acoes"]');
 const setF = (k, v) => { UI.acF[k] = v; if(!v) delete UI.acF[k]; UI.acShow = 150; renderAcMain(); };
 document.addEventListener('click', e => {
   if(UI.view !== 'acoes') return;
   const t = e.target; let b;
-  if((b = t.closest('[data-acrow]')) && !t.closest('[data-acedit]') && !t.closest('[data-qm]')){ e.preventDefault(); if(AXM) AXM.closePopup(); openOS(b.dataset.acrow); return; }
+  if((b = t.closest('[data-acrow]')) && !t.closest('[data-acedit]') && !t.closest('[data-qm]') && !t.closest('.ax-ck') && !t.closest('[data-acdel1]')){ e.preventDefault(); if(AXM) AXM.closePopup(); openOS(b.dataset.acrow); return; }
   if((b = t.closest('[data-acedit2]'))){ const {r} = findRow(b.dataset.acedit2); closeModal(); if(r) modalOS(r); return; }
   if((b = t.closest('[data-axpick]'))){ e.preventDefault(); closeModal(); UI.acPick = b.dataset.axpick; UI.acTab = 'mapa'; renderAcMain(); return; }
   if(t.closest('[data-axpickx]')){ e.preventDefault(); UI.acPick = ''; renderAcMain(); return; }
@@ -7868,7 +7919,7 @@ const onClick = e => {
   if(t.closest('[data-axdcancel]')){ UI.acDescEdit = ''; renderAcBody(); return; }
   if(t.closest('[data-axdsave]')){ const a = cur(); a.desc = $('axDescEd').value.replace(/\s+$/, ''); UI.acDescEdit = ''; save(); renderAcMain(); toast(a.desc ? 'Descrição salva' : 'Descrição apagada'); return; }
   if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
-    if(k === 'arr') arrModal(); else if(k === 'respPick') respPickModal(); else if(k === 'resp') respModal(); else if(k === 'new') modalAcao(null); else if(k === 'micro') modalAcao(null, topOf(cur()).id); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
+    if(k === 'lix') lixModal(); else if(k === 'arr') arrModal(); else if(k === 'respPick') respPickModal(); else if(k === 'resp') respModal(); else if(k === 'new') modalAcao(null); else if(k === 'micro') modalAcao(null, topOf(cur()).id); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
     else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport();
     else if(k === 'clr'){ const a = cur(); if(a && confirm(`Apagar as ${a.rows.length} OS da ação "${a.nome}"? A ação continua existindo.`)){ a.rows = []; save(); UI.acF = {}; UI.acTab = 'visao'; renderAcoes(); toast('OS da ação apagadas'); } }
     else if(k === 'delA'){ const a = cur(); if(a && confirm(`Excluir "${a.nome}"${kids(a).length ? `, as ${kids(a).length} micro-ações` : ''} e as ${allRows(a).length} OS?`)){ kids(a).forEach(x => delete A()[x.id]); delete A()[a.id]; UI.acId = a.parent || ''; UI.acTab = 'visao'; save(); renderAcoes(); toast('Excluída'); } }
@@ -7885,6 +7936,12 @@ const onClick = e => {
   if((b = t.closest('[data-acedit]'))){ const {r} = findRow(b.dataset.acedit); if(r) modalOS(r); return; }
   if(t.closest('[data-acordcols]')){ colsModal(); return; }
   if(biClick(e)) return;
+  if((b = t.closest('[data-acsel1]'))){ const id = b.dataset.acsel1; if(b.checked) UI.acSel.add(id); else UI.acSel.delete(id); b.closest('tr')?.classList.toggle('sel', b.checked); const bar = document.querySelector('.ax-selbar'); if(bar) bar.outerHTML = selBar(fRows()); return; }
+  if((b = t.closest('[data-acsall]'))){ document.querySelectorAll('[data-acsel1]').forEach(c => { c.checked = b.checked; if(b.checked) UI.acSel.add(c.dataset.acsel1); else UI.acSel.delete(c.dataset.acsel1); c.closest('tr')?.classList.toggle('sel', b.checked); }); const bar = document.querySelector('.ax-selbar'); if(bar) bar.outerHTML = selBar(fRows()); return; }
+  if(t.closest('[data-acsnone]')){ UI.acSel.clear(); renderAcBody(); return; }
+  if(t.closest('[data-acsfil]')){ fRows().forEach(r => UI.acSel.add(r.id)); renderAcBody(); return; }
+  if(t.closest('[data-acdelsel]')){ const ids = [...UI.acSel]; if(!ids.length) return; if(!confirm(`Excluir ${ids.length} OS desta ação? Dá para desfazer logo em seguida.`)) return; const n = delRows(ids); showUndo(n); return; }
+  if((b = t.closest('[data-acdel1]'))){ const {r} = findRow(b.dataset.acdel1); if(!r || !confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; delRows([r.id]); showUndo(1); return; }
   if((b = t.closest('[data-qm]'))){ e.stopPropagation(); const {r} = findRow(b.dataset.qr); if(!r) return; const v = b.dataset.qm, c0 = r.arrMan ? 'arrecadada' : r.stMan;
     if(c0 === v){ if(r.arrMan && !confirm(`Tirar a arrecadação de ${brl2(r.arrMan.valor)} da OS ${osD(r.os)}?`)) return; delete r.stMan; delete r.arrMan; }
     else { if(r.arrMan && v !== 'arrecadada' && !confirm(`A OS ${osD(r.os)} tem ${brl2(r.arrMan.valor)} lançado. Trocar para cortada e tirar o valor?`)) return; r.stMan = v; if(v !== 'arrecadada') delete r.arrMan; } save(); renderAcBody(); renderAcSide(); return; }
