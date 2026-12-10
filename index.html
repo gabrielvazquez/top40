@@ -1470,6 +1470,72 @@ body:not(.v-ordens) #navSub{display:none}
 .ax-dmic{text-align:left;border:1px solid #E5E7EB;background:#fff;border-radius:10px;padding:9px 11px;display:grid;grid-template-columns:10px 1fr;gap:2px 8px;align-items:center;cursor:pointer}
 .ax-dmic:hover{border-color:#9CA3AF}.ax-dmic .dt{width:8px;height:8px;border-radius:2px;background:var(--c)}.ax-dmic b{font-size:13px}.ax-dmic small{grid-column:2;font-size:12px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.ax-sobre{grid-template-columns:1fr}}
+
+/* v24.2 · responsáveis */
+.ax-av{display:inline-grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700;border:1.5px solid #fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);flex:0 0 auto;letter-spacing:0}
+.ax-av.more{--c:#6B7280;width:22px;height:22px;font-size:9px}
+.ax-avs{display:inline-flex}.ax-avs .ax-av+.ax-av{margin-left:-6px}
+.ax-mresp{color:#111827!important;font-weight:550;gap:7px!important}
+.ax-mcard .t .ax-avs{margin-left:auto}.ax-mcard .t em+.ax-avs{margin-left:6px}
+#acSide .ax-act .ax-av{margin-right:2px}
+.ax-rp{border:1px solid var(--line2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#FCFCFD}
+.ax-rchips{display:flex;flex-wrap:wrap;gap:6px}
+.ax-rchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #E5E7EB;border-radius:999px;padding:3px 4px 3px 4px;font-size:12.5px}
+.ax-rchip em{font-style:normal;color:#9CA3AF;font-size:11.5px}
+.ax-rchip button{border:none;background:none;color:#9CA3AF;display:grid;place-items:center;padding:3px;border-radius:50%}.ax-rchip button:hover{background:#FEE2E2;color:#B91C1C}
+.ax-radd{display:flex;gap:6px;flex-wrap:wrap}.ax-radd select,.ax-radd input{flex:1 1 160px;border:1px solid #E5E7EB;border-radius:9px;padding:7px 10px;font-size:13px;background:#fff;outline:none;min-width:0}
+.ax-rlist{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:380px;overflow:auto}
+.ax-rrow{display:grid;grid-template-columns:30px 1fr 1fr auto auto;gap:8px;align-items:center}
+.ax-rrow input,.ax-rnew input{border:1px solid #E5E7EB;border-radius:9px;padding:7px 10px;font-size:13px;outline:none;min-width:0}
+.ax-rrow input:focus,.ax-rnew input:focus{border-color:#111827}
+.ax-rnew{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #F1F2F4}
+.ax-dresp{flex-direction:column;align-items:flex-start!important;gap:6px}.ax-dresp>div{display:flex;flex-direction:column;gap:6px;width:100%}
+.ax-rline{display:flex;align-items:center;gap:8px;font-size:13px}.ax-rline em{font-style:normal;color:#9CA3AF;font-size:12px;margin-left:auto}
+.ax-dmic b i{font-style:normal;font-weight:400;color:#6B7280}
+@media (max-width:640px){.ax-rrow{grid-template-columns:30px 1fr auto}.ax-rrow input[data-rc],.ax-rrow .sub2{display:none}}
+
+/* v25 · produtividade, arrecadação, marcação rápida */
+.ax-ptabs{display:flex;gap:6px;margin-bottom:12px}
+.ax-ptabs button{display:inline-flex;align-items:center;gap:7px;border:1px solid #E5E7EB;background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:550;color:#4B5563}
+.ax-ptabs button.on{background:#111827;border-color:#111827;color:#fff}
+.ax-pleg{display:flex;gap:16px;font-size:12px;color:#6B7280;margin-top:6px}.ax-pleg span{display:flex;align-items:center;gap:6px}.ax-pleg i{width:10px;height:10px;border-radius:2px}
+.ax-prk{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}
+.ax-pr{display:grid;grid-template-columns:minmax(100px,36%) 1fr 34px 42px 56px;gap:8px;align-items:center;font-size:12.5px;padding:4px 6px;border-radius:8px;cursor:pointer}
+.ax-pr:hover{background:#F9FAFB}.ax-pr.on{background:#EEF2FF}
+.ax-pr .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-pr .b{height:10px;background:#F3F4F6;border-radius:3px;overflow:hidden}.ax-pr .b>span{display:flex;height:100%}.ax-pr .b i{display:block}
+.ax-pr>b{text-align:right}.ax-pr em{font-style:normal;font-size:11px;font-weight:650;text-align:center;border-radius:5px;padding:1px 4px;background:#F3F4F6;color:#4B5563}
+.ax-pr em.g{background:#EEF2FF;color:#4338CA}.ax-pr em.r{background:#FFFBEB;color:#B45309}.ax-pr small{color:#9CA3AF;font-size:11px;text-align:right}
+.ax-route{display:flex;flex-direction:column;gap:14px;max-height:520px;overflow:auto}
+.ax-rday .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid #F1F2F4;padding-bottom:6px;margin-bottom:6px}.ax-rday .h span{color:#6B7280}
+.ax-rday ol{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid #E5E7EB;display:flex;flex-direction:column;gap:4px}
+.ax-rday li{display:grid;grid-template-columns:42px 1fr auto auto;gap:4px 8px;align-items:center;font-size:12.5px;position:relative}
+.ax-rday li::before{content:'';position:absolute;left:-17px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #9CA3AF}
+.ax-rday .hr{color:#9CA3AF;font-size:11.5px}.ax-rday .nm{font-weight:550}.ax-rday .br{grid-column:2;font-size:11px;color:#9CA3AF;margin-top:-3px}.ax-rday .ct{color:#6B7280;font-size:11.5px}
+.ax-rday .dots{display:flex;gap:2px}.ax-rday .dots i{width:8px;height:8px;border-radius:2px;display:block}
+.ax-ruas{display:flex;flex-direction:column}.ax-ruas>div{display:grid;grid-template-columns:1fr auto 40px 40px;gap:8px;align-items:center;font-size:12.5px;padding:6px 2px;border-bottom:1px solid #F3F4F6}
+.ax-ruas .nm{font-weight:550}.ax-ruas .eq{color:#9CA3AF;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}.ax-ruas b{text-align:right}.ax-ruas em{font-style:normal;color:#4338CA;font-size:11.5px;text-align:right}
+.ax-pcl{display:flex;flex-direction:column;border:1px solid #F1F2F4;border-radius:10px;max-height:560px;overflow:auto}
+.ax-pcr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid #F3F4F6}
+.ax-pcr .t{display:flex;flex-direction:column;min-width:0}.ax-pcr .t b{font-size:13px;font-weight:550}.ax-pcr .t span{font-size:11.5px;color:#9CA3AF}.ax-pcr em{font-style:normal;color:#4338CA}
+.ax-tog{display:flex;border:1px solid #E5E7EB;border-radius:9px;overflow:hidden;flex:0 0 auto}
+.ax-tog button{border:none;background:#fff;padding:6px 11px;font-size:12px;color:#6B7280;display:grid;place-items:center}.ax-tog button+button{border-left:1px solid #E5E7EB}
+.ax-tog button.on.p{background:#4F46E5;color:#fff}.ax-tog button.on.n{background:#E8A33D;color:#fff}
+.ax-qmb{display:inline-flex;gap:4px}
+.ax-qmb button{width:30px;height:28px;border-radius:8px;border:1px solid #E5E7EB;background:#fff;color:#9CA3AF;display:grid;place-items:center;cursor:pointer}
+.ax-qmb button:hover{border-color:#9CA3AF;color:#111827}
+.ax-qmb button.on.a{background:#0D9488;border-color:#0D9488;color:#fff}.ax-qmb button.on.c{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.ax-lb{display:block;font-size:12px;color:#9CA3AF;margin-bottom:6px}
+.ax-seg{display:flex;flex-wrap:wrap;gap:6px}
+.ax-seg button{display:inline-flex;align-items:center;gap:6px;border:1px solid #E5E7EB;background:#fff;border-radius:9px;padding:7px 11px;font-size:12.5px;color:#374151}
+.ax-seg button.on{background:var(--c,#111827);border-color:var(--c,#111827);color:#fff;font-weight:600}
+.ax-arrf{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr auto;gap:8px;align-items:end;margin-top:12px}
+.ax-arrf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B7280}
+.ax-arrf input,.ax-arrf select{border:1px solid #E5E7EB;border-radius:9px;padding:8px 10px;font-size:13px;outline:none;background:#fff}
+.ax-arrf input:focus{border-color:#111827}
+.ax-arrl{margin-top:10px;max-height:340px;overflow:auto;border:1px solid #F1F2F4;border-radius:10px}
+.ax-mresp{cursor:pointer}.ax-mresp em{color:#9CA3AF;display:inline-grid}
+@media (max-width:760px){.ax-arrf{grid-template-columns:1fr 1fr}.ax-pr{grid-template-columns:1fr 1fr 34px 42px}.ax-pr small{display:none}}
 </style>
 </head>
 <body>
@@ -1506,7 +1572,7 @@ body:not(.v-ordens) #navSub{display:none}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 10/12/2026 · v24.1</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 10/12/2026 · v25.0</span></div>
     </div>
   </aside>
 
@@ -6788,7 +6854,14 @@ function clsOf(res, stOS){
   return 'nao_executada';
 }
 const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || clsOf(r.res, r.stOS));
+const PST = {p:{l:'Produtiva', c:'#4F46E5'}, n:{l:'Não produtiva', c:'#E8A33D'}, x:{l:'Sem visita', c:'#E5E7EB'}};
 const isRep = r => /REPROGRAM/.test(norm(r.stOS));
+// produtivo x não produtivo — classificação por resultado (S.acProd = {RESULTADO_NORMALIZADO: true|false})
+const PRODK = r => norm(r.res) || '(SEM RESULTADO)';
+const prodDefault = k => { if(k === '(SEM RESULTADO)') return null; const c = clsOf(k, ''); return c === 'arrecadada' || c === 'executada'; };
+const prodOfKey = k => { const m = S.acProd || {}; return k in m ? m[k] : prodDefault(k); };
+function isProd(r){ if(r.arrMan || r.stMan === 'arrecadada' || r.stMan === 'executada') return true; if(r.stMan === 'nao_executada') return false; if(r.stMan === 'pendente' || stOf(r) === 'pendente' || stOf(r) === 'cancelada') return null; return prodOfKey(PRODK(r)); }
+const rua = r => r.end ? titleCase(clean(r.end).replace(/^(R|AV|AL|TV|PC|EST|ROD)\.?\s+/i, m => m)) : '';
 const arrV = r => +r.arrMan?.valor || 0;
 const pill = r => { const s = AST[stOf(r)]; return `<span class="ax-pill" style="--c:${s.c};--bg:${s.bg};--fg:${s.fg}">${s.l}${r.stMan || r.arrMan ? '<sup title="ajuste manual">m</sup>' : ''}</span>`; };
 const eqName = r => r.eq ? titleCase(r.eq) : 'Sem equipe';
@@ -6908,11 +6981,12 @@ const ICO = {
   pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
   pause:'<path d="M9 5v14M15 5v14"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>',
   rep:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>', bar:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', hbar:'<path d="M4 6h12M4 12h16M4 18h8"/>', donut:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5"/>', kpi:'<path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-6"/>', table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>', map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', filter:'<path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z"/>', up2:'<path d="m6 15 6-6 6 6"/>', dn2:'<path d="m6 9 6 6 6-6"/>', size:'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>', cols:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>', txt:'<path d="M5 6h14M12 6v13"/>', hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
+  plus:'<path d="M12 5v14M5 12h14"/>', cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>', cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 18M8 15.5 20 6"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', bar:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', hbar:'<path d="M4 6h12M4 12h16M4 18h8"/>', donut:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5"/>', kpi:'<path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-6"/>', table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>', map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', filter:'<path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z"/>', up2:'<path d="m6 15 6-6 6 6"/>', dn2:'<path d="m6 9 6 6 6-6"/>', size:'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>', cols:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>', txt:'<path d="M5 6h14M12 6v13"/>', hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
 };
 const ico = (k, sz = 15) => `<svg class="axi" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const IC = {
   sobre:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>',
+  prod:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>',
   bi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   micro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
   desc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 6h14M5 11h14M5 16h9"/></svg>',
@@ -6924,6 +6998,7 @@ const IC = {
   add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>',
   tpl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>',
+  resp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/></svg>',
   cfg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
   clr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
   delA:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
@@ -6934,9 +7009,9 @@ function renderAcSide(){
   const N = $('acSide'); if(!N) return;
   const L = acList(), a = cur(), top = topOf(a), rows = a ? fRows() : [];
   const geoPend = a ? new Set(rows.filter(r => r.end && !geoOf(r)?.lat).map(akey)).size : 0;
-  const subs = () => `<div class="ax-subs">${[['visao', 'Visão geral'], ['sobre', 'Descrição'], ['bi', 'Análise'], ['ordens', 'Ordens', rows.length], ['mapa', 'Mapa'], ['loc', 'Localização', geoPend || '']].map(([k, l, n]) => `<button class="nav-item ${UI.acTab === k ? 'active' : ''}" data-actab="${k}">${IC[k]}${l}${n ? `<span>${intf(n)}</span>` : ''}</button>`).join('')}</div>`;
+  const subs = () => `<div class="ax-subs">${[['visao', 'Visão geral'], ['sobre', 'Descrição'], ['prod', 'Produtividade'], ['bi', 'Análise'], ['ordens', 'Ordens', rows.length], ['mapa', 'Mapa'], ['loc', 'Localização', geoPend || '']].map(([k, l, n]) => `<button class="nav-item ${UI.acTab === k ? 'active' : ''}" data-actab="${k}">${IC[k]}${l}${n ? `<span>${intf(n)}</span>` : ''}</button>`).join('')}</div>`;
   N.innerHTML = `<div class="grp">Ações</div>` + (L.length ? L.map(x => { const ks = kids(x), open = top && top.id === x.id;
-      return `<button class="nav-item ax-act ${x.id === UI.acId ? 'on' : ''}" data-acsel="${x.id}" style="--c:${x.cor}"><span class="dt"></span><span class="nm">${esc(x.nome)}</span><span class="ct">${intf(allRows(x).length)}</span></button>`
+      return `<button class="nav-item ax-act ${x.id === UI.acId ? 'on' : ''}" data-acsel="${x.id}" style="--c:${x.cor}"><span class="dt"></span><span class="nm">${esc(x.nome)}</span>${respNames(x).length ? avatar(respNames(x)[0], 18) : ''}<span class="ct">${intf(allRows(x).length)}</span></button>`
         + (open ? (x.id === UI.acId ? subs() : '') + (ks.length || open ? `<div class="ax-micros">${ks.map(k => `<button class="nav-item ax-act ax-mic ${k.id === UI.acId ? 'on' : ''}" data-acsel="${k.id}" style="--c:${k.cor}"><span class="dt"></span><span class="nm">${esc(k.nome)}</span><span class="ct">${intf(k.rows.length)}</span></button>${k.id === UI.acId ? subs() : ''}`).join('')}<button class="nav-item ax-mic ax-new3" data-acact="micro">${IC.add}Micro-ação</button></div>` : '') : ''); }).join('')
       + `<button class="nav-item ax-new2" data-acact="new">${IC.add}Nova ação</button>` : '<div class="sub2" style="padding:4px 12px">Nenhuma ação ainda</div>')
     + (a ? `<div class="grp">Ajustes</div><button class="nav-item ${UI.acTab === 'config' ? 'active' : ''}" data-actab="config">${IC.cfg}Configurações</button>` : '');
@@ -6952,14 +7027,14 @@ function renderAcMain(){
   const opt = (k, L, l) => `<select class="ax-sel ${f[k] ? 'on' : ''}" data-axf="${k}"><option value="">${l}</option>${L.map(x => `<option ${f[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
   const dts = all.map(dDay).filter(Boolean).sort();
   const per = a.ini ? fmtD(a.ini) + (a.fim && a.fim !== a.ini ? ' a ' + fmtD(a.fim) : '') : dts.length ? fmtD(dts[0]) + (dts[dts.length - 1] !== dts[0] ? ' a ' + fmtD(dts[dts.length - 1]) : '') : 'sem data';
-  const tabN = {visao:'Visão geral', sobre:'Descrição', bi:'Análise', ordens:'Ordens', mapa:'Mapa', loc:'Localização', config:'Configurações'}[UI.acTab];
+  const tabN = {visao:'Visão geral', sobre:'Descrição', prod:'Produtividade', bi:'Análise', ordens:'Ordens', mapa:'Mapa', loc:'Localização', config:'Configurações'}[UI.acTab];
   M.innerHTML = `<div class="ax-top">
       <div><div class="ax-crumbs"><span>Ações</span><i>/</i>${par ? `<span class="lnk" data-acsel="${par.id}"><b class="ax-dot" style="background:${par.cor}"></b>${esc(par.nome)}</span><i>/</i>` : ''}<span><b class="ax-dot" style="background:${a.cor}"></b>${esc(a.nome)}</span><i>/</i><span class="cur">${tabN}</span></div>
         <h1 class="ax-name">${par ? `<span class="ax-mtag">${ico('layers', 13)}Micro-ação</span>` : ''}${esc(a.nome)}</h1>
-        <div class="ax-meta">${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>${ico('cal', 13)}${per}</span><span>${intf(all.length)} OS</span>${kids(a).length ? `<span>${ico('layers', 13)}${kids(a).length} micro-ações</span>` : ''}<span class="ax-dlink" data-actab="sobre">${ico('info', 13)}${a.desc ? 'Ver descrição' : 'Adicionar descrição'}</span></div></div>
-      <div class="ax-topact"><button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
+        <div class="ax-meta">${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>${ico('cal', 13)}${per}</span>${respNames(a).length ? `<span class="ax-mresp" data-acact="respPick" title="Trocar responsáveis">${avatars(a)}${esc(respNames(a).join(', '))}<em>${ico('edit', 12)}</em></span>` : `<span class="ax-dlink" data-acact="respPick">${ico('user', 13)}Escolher responsáveis</span>`}<span>${intf(all.length)} OS</span>${kids(a).length ? `<span>${ico('layers', 13)}${kids(a).length} micro-ações</span>` : ''}<span class="ax-dlink" data-actab="sobre">${ico('info', 13)}${a.desc ? 'Ver descrição' : 'Adicionar descrição'}</span></div></div>
+      <div class="ax-topact"><button class="axb" data-acact="arr">${ico('cash')}Arrecadação manual</button><button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
     </div>
-    <div class="ax-filters" ${['config', 'bi', 'sobre'].includes(UI.acTab) ? 'style="display:none"' : ''}>
+    <div class="ax-filters" ${['config', 'bi', 'sobre'].includes(UI.acTab) || (UI.acTab === 'prod' && UI.prodTab === 'cls') ? 'style="display:none"' : ''}>
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
       ${opt('serv', servs, 'Todos os serviços')}${fams.length > 1 ? opt('fam', fams, 'Todas as famílias') : ''}${opt('eq', eqs, 'Todas as equipes')}${bairros.length > 1 ? opt('bairro', bairros, 'Todos os bairros') : ''}
       <select class="ax-sel ${f.st ? 'on' : ''}" data-axf="st"><option value="">Todos os resultados</option>${AORD.map(k => `<option value="${k}" ${f.st === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select>
@@ -6980,9 +7055,10 @@ function renderAcBody(rows, s){
   if(UI.acTab === 'mapa') return renderMapaAc(B, rows);
   if(UI.acTab === 'loc') return renderLoc(B, rows);
   if(UI.acTab === 'bi') return renderBI(B);
+  if(UI.acTab === 'prod') return renderProd(B, rows);
   const kp = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, 'var(--ink)'], ['Arrecadadas', intf(s.arrecadada), s.vArr ? brl(s.vArr) + ' lançado' : `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c],
     ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c], ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c],
-    ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#64748B'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#111827']];
+    ['Produtividade', prodStat(rows).pct + '%', `${intf(prodStat(rows).p)} produtivas de ${intf(prodStat(rows).v)}`, '#4F46E5'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#111827']];
   const eqG = countBy(fRows('eq'), eqName), dias = new Set(rows.map(dDay).filter(Boolean)).size;
   const tm = rows.map(r => tefMin(r.tEf)).filter(v => v != null && v < 600), tmed = tm.length ? Math.round(tm.reduce((a, b) => a + b, 0) / tm.length) : null;
   B.innerHTML = descCard(cur()) + microGrid(cur()) + `<div class="ax-kpis">${kp.map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
@@ -6994,17 +7070,18 @@ function renderAcBody(rows, s){
       <div class="card ax-c4"><div class="ax-ch"><h3>Por serviço</h3></div>${hbars(countBy(rows, servName), {attr:'data-axserv', sel:F().serv, max:8, tc:1})}</div>
       <div class="card ax-c4"><div class="ax-ch"><h3>Por bairro</h3><span class="sub2">top 10</span></div>${hbars(countBy(rows.filter(r => r.bairro), r => titleCase(clean(r.bairro))), {attr:'data-axbai', sel:F().bairro, max:10})}</div>
       <div class="card ax-c4"><div class="ax-ch"><h3>Horário de execução</h3></div>${hourChart(rows)}</div>
+      <div class="card ax-c12"><div class="ax-ch"><h3>Produção por dia</h3><span class="sub2">produtivas × não produtivas · <a href="#" data-actab="prod">ver produtividade</a></span></div>${prodDays(rows)}</div>
     </div>`;
 }
 function renderOrdens(B, rows){
   const a0 = cur(); if(a0.ordCols && a0.ordCols.length) return renderOrdensCols(B, rows, a0);
   const L = rows.slice().sort((a, b) => (b.dtFim || '').localeCompare(a.dtFim || '')), show = L.slice(0, UI.acShow);
-  B.innerHTML = `<div class="card ax-tblc">${L.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>OS</th><th>Fornecimento</th><th>Endereço</th><th class="hc">Serviço</th><th>Equipe</th><th>Resultado</th><th>Fim da execução</th><th></th></tr></thead><tbody>${show.map(r => { const g = geoOf(r);
+  B.innerHTML = `<div class="card ax-tblc">${L.length ? `<div class="du-tblw"><table class="du-tbl ax-t"><thead><tr><th>OS</th><th>Fornecimento</th><th>Endereço</th><th class="hc">Serviço</th><th>Equipe</th><th>Resultado</th><th>Fim da execução</th><th>Marcar</th><th></th></tr></thead><tbody>${show.map(r => { const g = geoOf(r);
     return `<tr class="row" data-acrow="${r.id}"><td><b>${esc(osD(r.os))}</b>${isRep(r) ? '<span class="ax-rep" title="Reprogramável">' + ico('rep', 11) + '</span>' : ''}${(r.prev || []).length ? `<span class="ax-vis" title="${r.prev.length + 1} visitas">${r.prev.length + 1}×</span>` : ''}</td>
       <td>${esc(r.pde || '')}</td><td class="ax-ad">${esc(addrTxt(r))}<small>${esc(titleCase(clean(r.bairro)))}${g?.lat != null ? ' · <span class="ax-loc">no mapa</span>' : ''}</small></td>
       <td class="hc"><span class="ax-sv">${esc(titleCase(servName(r)))}</span></td><td>${esc(eqName(r))}</td>
       <td>${pill(r)}<small class="flt">${esc(titleCase(clean(r.res)))}</small></td><td class="nw">${dtTxt(r.dtFim)}${r.tEf ? `<small>${esc(tefTxt(r.tEf))}</small>` : ''}</td>
-      <td class="rowact"><button data-acedit="${r.id}" title="Editar">${ico('edit', 14)}</button></td></tr>`; }).join('')}</tbody></table></div>
+      <td class="ax-qm">${quickMark(r)}</td><td class="rowact"><button data-acedit="${r.id}" title="Editar">${ico('edit', 14)}</button></td></tr>`; }).join('')}</tbody></table></div>
     ${L.length > show.length ? `<button class="btn ghost sm" data-acmore style="margin:10px auto 0;display:block">Mostrar mais (${intf(L.length - show.length)})</button>` : ''}` : '<div class="ax-empty">Nenhuma OS neste filtro.</div>'}
     <div class="ax-tfoot"><span class="sub2">${intf(L.length)} OS${L.length !== allRows(cur()).length ? ' no filtro' : ''} · clique numa linha para ver tudo da OS</span><button class="axb sm" data-acordcols>${ico('cols', 14)}Escolher colunas</button></div></div>`;
 }
@@ -7058,7 +7135,8 @@ function renderCfg(B){
       ${it('add', 'Adicionar OS manual', 'Lançar uma OS que não veio na planilha.')}
       ${it('exp', 'Exportar Excel', 'Baixa as OS com os filtros aplicados, já formatado.')}
       ${it('tpl', 'Planilha modelo', 'Modelo vazio com as 37 colunas da planilha de Execuções.')}
-      ${it('edit', 'Editar ação', 'Nome, tipo, período, descrição completa e cor.')}
+      ${it('edit', 'Editar ação', 'Nome, tipo, período, responsável, descrição completa e cor.')}
+      ${it('resp', 'Responsáveis', 'Cadastrar, renomear ou excluir os nomes que podem ser responsáveis pelas ações.')}
       ${isTop ? it('micro', 'Nova micro-ação', 'Uma ação dentro desta ação, com OS, descrição e resultados próprios. A ação principal soma todas.') : ''}
       ${it('clr', 'Limpar OS da ação', 'Apaga todas as OS desta ação e mantém a ação.', 'warn')}
       ${it('delA', isTop ? 'Excluir ação' : 'Excluir micro-ação', isTop ? 'Remove a ação, as micro-ações e todas as OS.' : 'Remove a micro-ação e as OS dela.', 'warn')}
@@ -7103,17 +7181,23 @@ function openOS(id){
     ${(r.prev || []).length ? `<div class="ax-sec"><h4>Visitas anteriores</h4>${r.prev.map(p => `<div class="ax-prevv"><span>${dtTxt(p.dtFim)}</span><b>${esc(titleCase(clean(p.res)))}</b><span>${esc(p.eq ? titleCase(p.eq) : '')}</span></div>`).join('')}</div>` : ''}
     <div class="ax-sec"><h4>Ajustes manuais</h4>
       <div class="ax-form">
-        <label>Situação<select id="axStMan"><option value="">Automática (pelo resultado) — ${AST[clsOf(r.res, r.stOS)].l}</option>${AORD.filter(k => k !== 'arrecadada').map(k => `<option value="${k}" ${r.stMan === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select></label>
-        <label>Valor arrecadado (R$)<input id="axArr" inputmode="decimal" placeholder="vazio = sem arrecadação manual" value="${r.arrMan ? String(r.arrMan.valor).replace('.', ',') : ''}"></label>
+        <div style="grid-column:1/-1"><small class="ax-lb">O que aconteceu com a OS</small><div class="ax-seg" id="axStSeg">${[['', 'Automático · ' + AST[clsOf(r.res, r.stOS)].l], ['arrecadada', 'Arrecadada'], ['executada', 'Cortada'], ['nao_executada', 'Não executada'], ['pendente', 'Pendente'], ['cancelada', 'Cancelada']].map(([k, l]) => `<button type="button" data-stv="${k}" class="${(r.arrMan ? 'arrecadada' : (r.stMan || '')) === k ? 'on' : ''}" ${k ? `style="--c:${AST[k].c}"` : ''}>${k === 'arrecadada' ? ico('cash', 13) : k === 'executada' ? ico('cut', 13) : ''}${l}</button>`).join('')}</div>
+          <div class="sub2" style="margin-top:4px">Produtividade: <b>${isProd(r) === true ? 'produtiva' : isProd(r) === false ? 'não produtiva' : 'sem visita'}</b></div></div>
+        <label>Valor arrecadado (R$)<input id="axArr" inputmode="decimal" placeholder="vazio = sem valor" value="${r.arrMan ? String(r.arrMan.valor).replace('.', ',') : ''}"></label>
+        <label>Data da arrecadação<input id="axArrD" type="date" value="${r.arrMan?.data || dDay(r) || todayISO()}"></label>
+        <label>Forma<select id="axArrF">${['', 'Faturas pagas', 'Pagamento via POS', 'PIX', 'Negociação / parcelamento', 'Outro'].map(f => `<option ${(r.arrMan?.forma || '') === f ? 'selected' : ''} value="${f}">${f || '—'}</option>`).join('')}</select></label>
         <label style="grid-column:1/-1">Observação<input id="axObs" value="${esc(r.obs || '')}"></label>
       </div></div>
     <div class="mfoot"><button class="btn danger" id="axDel" style="margin-right:auto">Excluir OS da ação</button><button class="btn ghost" data-acedit2="${r.id}">Editar dados</button><button class="btn blue" id="axSave">Salvar ajustes</button></div>`);
   $('modal').classList.add('wide');
   $('mCancel').onclick = closeModal;
   $('axDel').onclick = () => { if(!confirm(`Excluir a OS ${osD(r.os)} desta ação?`)) return; a.rows = a.rows.filter(x => x !== r); save(); closeModal(); renderAcoes(); toast('OS excluída da ação'); };
+  let stSel = r.arrMan ? 'arrecadada' : (r.stMan || '');
+  $('axStSeg').onclick = e => { const b = e.target.closest('[data-stv]'); if(!b) return; stSel = b.dataset.stv; document.querySelectorAll('#axStSeg button').forEach(x => x.classList.toggle('on', x === b)); if(stSel === 'arrecadada') $('axArr').focus(); };
   $('axSave').onclick = () => {
-    r.stMan = $('axStMan').value || undefined; if(!r.stMan) delete r.stMan;
-    const v = toNum($('axArr').value); if(v > 0) r.arrMan = {valor:v, data:r.arrMan?.data || dDay(r) || todayISO(), forma:r.arrMan?.forma || '', at:Date.now()}; else delete r.arrMan;
+    const v = toNum($('axArr').value);
+    if(stSel === 'arrecadada' || (v > 0 && !stSel)){ r.stMan = 'arrecadada'; if(v > 0) r.arrMan = {valor:v, data:$('axArrD').value || dDay(r) || todayISO(), forma:$('axArrF').value, at:Date.now()}; else delete r.arrMan; }
+    else { delete r.arrMan; if(stSel) r.stMan = stSel; else delete r.stMan; }
     r.obs = $('axObs').value.trim(); if(!r.obs) delete r.obs;
     save(); closeModal(); renderAcoes(); toast('OS atualizada');
   };
@@ -7127,16 +7211,19 @@ function modalAcao(a, parentId){
     <div class="field" style="margin-top:12px"><label>Nome da ação</label><input id="acNome" value="${esc(a?.nome || '')}" placeholder="Ex.: Passeio Ipiranga dezembro"></div>
     <div class="field" style="margin-top:10px"><label>Tipo (opcional)</label><input id="acTipo" value="${esc(a?.tipo || '')}" placeholder="Ex.: Passeio, Noturna, MI, Mutirão"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div class="field"><label>Início</label><input type="date" id="acIni" value="${a?.ini || ''}"></div><div class="field"><label>Fim</label><input type="date" id="acFim" value="${a?.fim || ''}"></div></div>
+    ${respPicker()}
     <div class="field" style="margin-top:10px"><label>Descrição completa</label><textarea id="acDesc" rows="7" placeholder="Objetivo, regras, área, equipes envolvidas, como medir o resultado…">${esc(a?.desc || '')}</textarea></div>
     <div class="field" style="margin-top:10px"><label>Cor</label><div class="ac-cores">${COR.map(c => `<label><input type="radio" name="acCor" value="${c}" ${c === cor ? 'checked' : ''}><i style="background:${c}"></i></label>`).join('')}</div></div>
     <div class="mfoot">${nova ? '' : '<button class="btn danger" id="acDelA" style="margin-right:auto">Excluir ação</button>'}<button class="btn soft" id="mCancel">Cancelar</button><button class="btn blue" id="mOk">${nova ? 'Criar ação' : 'Salvar'}</button></div>`);
+  const rsel = (a?.resp || []).filter(respOf); wireResp(rsel);
   setTimeout(() => $('acNome').focus(), 50);
   $('mCancel').onclick = closeModal;
   if(!nova) $('acDelA').onclick = () => { if(!confirm(`Excluir "${a.nome}"${kids(a).length ? `, as ${kids(a).length} micro-ações` : ''} e as ${allRows(a).length} OS?`)) return; kids(a).forEach(k => delete A()[k.id]); delete A()[a.id]; UI.acId = a.parent || ''; save(); closeModal(); renderAcoes(); toast('Excluída'); };
   $('mOk').onclick = () => {
     const nome = $('acNome').value.trim(); if(!nome){ $('acNome').focus(); return; }
     const o = a || {id:'a' + uidP(), criada:Date.now(), rows:[], ...(pid ? {parent:pid} : {})};
-    Object.assign(o, {nome, tipo:$('acTipo').value.trim(), ini:$('acIni').value, fim:$('acFim').value, desc:$('acDesc').value.trim(), cor:document.querySelector('input[name=acCor]:checked')?.value || cor});
+    Object.assign(o, {nome, tipo:$('acTipo').value.trim(), ini:$('acIni').value, fim:$('acFim').value, desc:$('acDesc').value.trim(), resp:rsel.slice(), cor:document.querySelector('input[name=acCor]:checked')?.value || cor});
+    if($('acRNew').value.trim()){ $('acRAdd').click(); o.resp = rsel.slice(); }
     A()[o.id] = o; if(nova){ UI.acId = o.id; UI.acF = {}; UI.acTab = 'visao'; } save(); closeModal(); renderAcoes(); toast(nova ? (pid ? 'Micro-ação criada' : 'Ação criada') : 'Salvo');
   };
 }
@@ -7277,11 +7364,11 @@ function xlsxExport(){
   const cols = [
     {h:'OS', w:13, v:r => osD(r.os), b:1}, {h:'PDE', w:12, v:r => r.pde || '', c:1}, {h:'Serviço', w:28, v:r => servName(r)}, {h:'Endereço', w:30, v:r => addrTxt(r)},
     {h:'Bairro', w:16, v:r => titleCase(clean(r.bairro))}, {h:'Equipe', w:26, v:r => eqName(r)}, {h:'Resultado', w:30, v:r => titleCase(clean(r.res)), t:'wrap'},
-    {h:'Situação', w:14, v:r => AST[stOf(r)].l, c:1}, {h:'Status da OS', w:13, v:r => r.stOS || '', c:1}, {h:'Fim da execução', w:15, v:r => dtTxt(r.dtFim), c:1},
+    {h:'Situação', w:14, v:r => AST[stOf(r)].l, c:1}, {h:'Produtiva', w:11, v:r => isProd(r) === true ? 'Sim' : isProd(r) === false ? 'Não' : '', c:1}, {h:'Status da OS', w:13, v:r => r.stOS || '', c:1}, {h:'Fim da execução', w:15, v:r => dtTxt(r.dtFim), c:1},
     {h:'Tempo efetivo', w:11, v:r => tefTxt(r.tEf), c:1}, {h:'Visitas', w:8, v:r => (r.prev || []).length + 1, c:1}, {h:'Arrecadado (manual)', w:14, v:r => arrV(r) || '', t:'money'},
     {h:'Nota de execução', w:36, v:r => clean(r.nota), t:'wrap'}, {h:'Observação', w:24, v:r => r.obs || '', t:'wrap'}];
   if(kids(a).length) cols.splice(1, 0, {h:'Micro-ação', w:20, v:r => (OWN.get(r) || a).nome});
-  detailSheet(B, 'OS', (a.cor || '#7C3AED').slice(1), a.nome, `${s.n} OS  ·  ${s.arrecadada} arrecadadas  ·  ${s.executada} executadas  ·  ${s.nao_executada} não executadas  ·  efetividade ${s.ef}%  ·  Gerado em ${now.toLocaleDateString('pt-BR')}`, cols, rows);
+  detailSheet(B, 'OS', (a.cor || '#7C3AED').slice(1), a.nome, `${respNames(a).length ? 'Responsável: ' + respNames(a).join(', ') + '  ·  ' : ''}${s.n} OS  ·  ${s.arrecadada} arrecadadas  ·  ${s.executada} executadas  ·  ${s.nao_executada} não executadas  ·  efetividade ${s.ef}%  ·  Gerado em ${now.toLocaleDateString('pt-BR')}`, cols, rows);
   download(B.toBlob(), `Acao_${a.nome.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_')}_${todayISO()}.xlsx`); toast('Excel gerado com os filtros atuais');
 }
 
@@ -7294,6 +7381,48 @@ function fmtDesc(t){
     if(ul){ html += '</ul>'; ul = false; }
     html += l ? `<p>${inl(l)}</p>` : '<p class="sp"></p>'; }
   if(ul) html += '</ul>'; return html;
+}
+/* ---------- responsáveis ---------- */
+const RESP = () => (S.acResp ||= []);
+const respOf = id => RESP().find(p => p.id === id);
+const respNames = a => (a?.resp || []).map(respOf).filter(Boolean).map(p => p.nome);
+const RCOL = ['#4F46E5','#0D9488','#DB2777','#0284C7','#B45309','#65A30D','#9333EA','#475569'];
+const rCol = n => { let h = 0; for(const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return RCOL[h % RCOL.length]; };
+const ini2 = n => String(n).trim().split(/\s+/).filter(Boolean).map((w, i, L) => i === 0 || i === L.length - 1 ? w[0] : '').join('').slice(0, 2).toUpperCase();
+const avatar = (n, sz = 22) => `<span class="ax-av" style="--c:${rCol(n)};width:${sz}px;height:${sz}px;font-size:${Math.round(sz * .42)}px" title="${esc(n)}">${esc(ini2(n))}</span>`;
+const avatars = a => { const L = respNames(a); return L.length ? `<span class="ax-avs">${L.slice(0, 3).map(n => avatar(n)).join('')}${L.length > 3 ? `<span class="ax-av more">+${L.length - 3}</span>` : ''}</span>` : ''; };
+function respPicker(sel){
+  return `<div class="field" style="margin-top:10px"><label>Responsável</label>
+    <div class="ax-rp"><div class="ax-rchips" id="acRChips"></div>
+      <div class="ax-radd"><select id="acRSel"></select><input id="acRNew" placeholder="ou digite um nome novo" autocomplete="off"><button type="button" class="axb sm" id="acRAdd">${ico('plus', 13)}Adicionar</button></div></div></div>`;
+}
+function wireResp(sel){
+  const draw = () => {
+    $('acRChips').innerHTML = sel.length ? sel.map(id => { const p = respOf(id); return p ? `<span class="ax-rchip">${avatar(p.nome, 20)}<b>${esc(p.nome)}</b>${p.cargo ? `<em>${esc(p.cargo)}</em>` : ''}<button type="button" data-rdel="${id}" title="Tirar">${ico('x', 12)}</button></span>` : ''; }).join('') : '<span class="sub2">Ninguém ainda</span>';
+    $('acRSel').innerHTML = `<option value="">Escolher da lista…</option>` + RESP().filter(p => !sel.includes(p.id)).sort((x, y) => x.nome.localeCompare(y.nome)).map(p => `<option value="${p.id}">${esc(p.nome)}${p.cargo ? ' · ' + esc(p.cargo) : ''}</option>`).join('');
+  };
+  draw();
+  $('acRSel').onchange = e => { if(e.target.value){ sel.push(e.target.value); draw(); } };
+  const addNew = () => { const n = $('acRNew').value.trim(); if(!n) return; let p = RESP().find(x => norm(x.nome) === norm(n)); if(!p){ p = {id:'r' + uidP(), nome:n}; RESP().push(p); } if(!sel.includes(p.id)) sel.push(p.id); $('acRNew').value = ''; draw(); };
+  $('acRAdd').onclick = addNew; $('acRNew').onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); addNew(); } };
+  $('acRChips').onclick = e => { const b = e.target.closest('[data-rdel]'); if(b){ sel.splice(sel.indexOf(b.dataset.rdel), 1); draw(); } };
+}
+function respModal(){
+  const used = id => Object.values(A()).filter(a => (a.resp || []).includes(id));
+  const draw = () => {
+    openModal(`<h3>Responsáveis</h3><div class="msub">Pessoas que podem ser responsáveis pelas ações e micro-ações.</div>
+      <div class="ax-rlist">${RESP().length ? RESP().slice().sort((x, y) => x.nome.localeCompare(y.nome)).map(p => { const u = used(p.id); return `<div class="ax-rrow">${avatar(p.nome, 30)}<input data-rn="${p.id}" value="${esc(p.nome)}"><input data-rc="${p.id}" value="${esc(p.cargo || '')}" placeholder="Cargo / área (opcional)"><span class="sub2">${u.length ? u.length + (u.length > 1 ? ' ações' : ' ação') : 'sem ação'}</span><button class="axb sm" data-rx="${p.id}" title="Excluir">${ico('x', 13)}</button></div>`; }).join('') : '<div class="ax-empty">Nenhum nome cadastrado.</div>'}</div>
+      <div class="ax-rnew"><input id="rnNome" placeholder="Nome"><input id="rnCargo" placeholder="Cargo / área (opcional)"><button class="axb sm pri" id="rnAdd">${ico('plus', 13)}Cadastrar</button></div>
+      <div class="mfoot"><button class="btn blue" id="mCancel">Pronto</button></div>`);
+    $('modal').classList.add('wide');
+    $('mCancel').onclick = () => { closeModal(); renderAcoes(); };
+    const add = () => { const n = $('rnNome').value.trim(); if(!n){ $('rnNome').focus(); return; } if(RESP().some(x => norm(x.nome) === norm(n))){ toast('Esse nome já existe'); return; } RESP().push({id:'r' + uidP(), nome:n, cargo:$('rnCargo').value.trim()}); save(); draw(); setTimeout(() => $('rnNome').focus(), 20); };
+    $('rnAdd').onclick = add; $('rnNome').onkeydown = $('rnCargo').onkeydown = e => { if(e.key === 'Enter') add(); };
+    document.querySelectorAll('[data-rn]').forEach(i => i.onchange = () => { const p = respOf(i.dataset.rn); if(p && i.value.trim()){ p.nome = i.value.trim(); save(); } });
+    document.querySelectorAll('[data-rc]').forEach(i => i.onchange = () => { const p = respOf(i.dataset.rc); if(p){ p.cargo = i.value.trim(); save(); } });
+    document.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => { const id = b.dataset.rx, u = used(id); if(u.length && !confirm(`${respOf(id).nome} é responsável por ${u.map(a => a.nome).join(', ')}. Excluir mesmo assim?`)) return; u.forEach(a => a.resp = a.resp.filter(x => x !== id)); S.acResp = RESP().filter(p => p.id !== id); save(); draw(); });
+  };
+  draw();
 }
 function descCard(a){
   if(!a.desc) return `<div class="card ax-dc empty"><div class="ax-dch">${ico('info', 15)}<b>Descrição</b><span class="sub2">${a.parent ? 'Esta micro-ação' : 'Esta ação'} ainda não tem descrição.</span><button class="axb sm" data-actab="sobre" style="margin-left:auto">${ico('plus', 13)}Escrever descrição</button></div></div>`;
@@ -7313,11 +7442,11 @@ function renderSobre(B){
     </div>
     <div class="ax-dside">
       <div class="card ax-dinfo"><h4>Resumo</h4>
-        <div><span>Tipo</span><b>${esc(a.tipo || '—')}</b></div><div><span>Período</span><b>${per}</b></div>
+        <div class="ax-dresp"><span>Responsável</span>${respNames(a).length ? `<div>${(a.resp || []).map(respOf).filter(Boolean).map(p => `<span class="ax-rline">${avatar(p.nome, 22)}<b>${esc(p.nome)}</b>${p.cargo ? `<em>${esc(p.cargo)}</em>` : ''}</span>`).join('')}</div>` : `<button class="axb sm" data-acact="edit">${ico('plus', 13)}Definir</button>`}</div><div><span>Tipo</span><b>${esc(a.tipo || '—')}</b></div><div><span>Período</span><b>${per}</b></div>
         <div><span>OS</span><b>${intf(s.n)}</b></div><div><span>Efetividade</span><b>${s.ef}%</b></div>
         <div><span>Criada em</span><b>${a.criada ? new Date(a.criada).toLocaleDateString('pt-BR') : '—'}</b></div>
         <button class="axb sm" data-acact="edit" style="margin-top:6px">${ico('edit', 13)}Nome, tipo, período e cor</button></div>
-      ${!par ? `<div class="card ax-dinfo"><h4>Micro-ações</h4>${ks.length ? ks.map(k => `<button class="ax-dmic" data-acsel="${k.id}" data-gotab="sobre" style="--c:${k.cor}"><span class="dt"></span><b>${esc(k.nome)}</b><small>${k.desc ? esc(k.desc.split('\n')[0].slice(0, 90)) : 'sem descrição'}</small></button>`).join('') : '<span class="sub2">Nenhuma ainda.</span>'}<button class="axb sm" data-acact="micro" style="margin-top:6px">${ico('plus', 13)}Nova micro-ação</button></div>`
+      ${!par ? `<div class="card ax-dinfo"><h4>Micro-ações</h4>${ks.length ? ks.map(k => `<button class="ax-dmic" data-acsel="${k.id}" data-gotab="sobre" style="--c:${k.cor}"><span class="dt"></span><b>${esc(k.nome)}${respNames(k).length ? ` <i>· ${esc(respNames(k).join(', '))}</i>` : ''}</b><small>${k.desc ? esc(k.desc.split('\n')[0].slice(0, 90)) : 'sem descrição'}</small></button>`).join('') : '<span class="sub2">Nenhuma ainda.</span>'}<button class="axb sm" data-acact="micro" style="margin-top:6px">${ico('plus', 13)}Nova micro-ação</button></div>`
         : `<div class="card ax-dinfo"><h4>Ação principal</h4><button class="ax-dmic" data-acsel="${par.id}" data-gotab="sobre" style="--c:${par.cor}"><span class="dt"></span><b>${esc(par.nome)}</b><small>${par.desc ? esc(par.desc.split('\n')[0].slice(0, 90)) : 'sem descrição'}</small></button></div>`}
     </div></div>`;
   if(ed) setTimeout(() => $('axDescEd')?.focus(), 30);
@@ -7328,7 +7457,7 @@ function microGrid(a){
   const own = a.rows.length;
   return `<div class="ax-mgrid-h"><h3>${ico('layers', 15)}Micro-ações</h3><span class="sub2">${ks.length} micro-ações${own ? ` · ${intf(own)} OS direto na ação` : ''}</span><button class="axb sm" data-acact="micro" style="margin-left:auto">${ico('plus', 14)}Nova micro-ação</button></div>
     <div class="ax-mgrid">${ks.map(k => { const s = stat(k.rows), d = (k.desc || '').split('\n')[0];
-      return `<button class="ax-mcard" data-acsel="${k.id}" style="--c:${k.cor}"><div class="t"><span class="dt"></span><b>${esc(k.nome)}</b>${k.tipo ? `<em>${esc(k.tipo)}</em>` : ''}</div>
+      return `<button class="ax-mcard" data-acsel="${k.id}" style="--c:${k.cor}"><div class="t"><span class="dt"></span><b>${esc(k.nome)}</b>${avatars(k)}${k.tipo ? `<em>${esc(k.tipo)}</em>` : ''}</div>
         ${d ? `<p>${esc(d)}</p>` : '<p class="muted">Sem descrição</p>'}
         <div class="n"><span><b>${intf(s.n)}</b> OS</span><span><b>${s.ef}%</b> efetividade</span><span><b>${intf(s.arrecadada)}</b> arrec.</span></div>
         <div class="bar">${AORD.filter(x => s[x]).map(x => `<i style="flex:${s[x]};background:${AST[x].c}"></i>`).join('') || '<i style="flex:1;background:var(--soft)"></i>'}</div></button>`; }).join('')}</div>`;
@@ -7342,7 +7471,7 @@ function allDataSec(r, a){
 
 /* ---------- campos (todas as colunas lidas) ---------- */
 const PAL = ['#4F46E5','#0D9488','#E8A33D','#DB2777','#0284C7','#65A30D','#9333EA','#EA580C','#0891B2','#B45309','#64748B'];
-const DERIV = {'@st':['Situação', 'cat'], '@dia':['Dia da execução', 'date'], '@hora':['Hora da execução', 'cat'], '@mes':['Mês da execução', 'cat'], '@micro':['Micro-ação', 'cat'], '@rep':['Reprogramável', 'cat'], '@vis':['Visitas', 'num'], '@arr':['Valor arrecadado (manual)', 'num'], '@tef':['Tempo efetivo (min)', 'num'], '@loc':['Tem localização', 'cat']};
+const DERIV = {'@st':['Situação', 'cat'], '@dia':['Dia da execução', 'date'], '@hora':['Hora da execução', 'cat'], '@mes':['Mês da execução', 'cat'], '@micro':['Micro-ação', 'cat'], '@rep':['Reprogramável', 'cat'], '@vis':['Visitas', 'num'], '@arr':['Valor arrecadado (manual)', 'num'], '@tef':['Tempo efetivo (min)', 'num'], '@loc':['Tem localização', 'cat'], '@resp':['Responsável', 'cat'], '@prod':['Produtiva', 'cat'], '@rua':['Logradouro', 'cat']};
 const IDLIKE = /(^|_)(OS|PDE|COD|CODIGO|NUMERO|NUM|NR|ATC|SF|ATO|AS|CEP|MATRICULA|ID|FORNECIMENTO|TSS|SOLICITANTE|CONTRATO|LIGACAO|INSCRICAO|HIDROMETRO)(_|$)/;
 const FCACHE = new WeakMap();
 function fieldsOf(a){
@@ -7354,7 +7483,7 @@ function fieldsOf(a){
   Object.keys(LBL).forEach(k => { if(!has(k)) return; const l = (a.cols || {})[k] || LBL[k]; out.push({k, l, t:typeOfField(rows, k, l)}); });
   rows.forEach(r => r.x && Object.keys(r.x).forEach(h => seenX.add(h)));
   [...seenX].forEach(h => out.push({k:'x:' + h, l:h, t:typeOfField(rows, 'x:' + h, h), x:1}));
-  Object.entries(DERIV).forEach(([k, [l, t]]) => { if(k === '@micro' && !kids(a).length) return; if(k === '@arr' && !rows.some(r => r.arrMan)) return; if(k === '@tef' && !has('tEf')) return; out.push({k, l, t, d:1}); });
+  Object.entries(DERIV).forEach(([k, [l, t]]) => { if(k === '@micro' && !kids(a).length) return; if(k === '@arr' && !rows.some(r => r.arrMan)) return; if(k === '@tef' && !has('tEf')) return; if(k === '@resp' && ![a, ...kids(a)].some(x => (x.resp || []).length)) return; out.push({k, l, t, d:1}); });
   FCACHE.set(a, {sig, f:out}); return out;
 }
 function typeOfField(rows, k, l){
@@ -7383,6 +7512,9 @@ function val(r, k){
     if(k === '@arr') return arrV(r);
     if(k === '@tef') return tefMin(r.tEf);
     if(k === '@loc') return geoOf(r)?.lat != null ? 'Sim' : 'Não';
+    if(k === '@prod'){ const p = isProd(r); return p === true ? 'Produtiva' : p === false ? 'Não produtiva' : 'Sem visita'; }
+    if(k === '@rua') return rua(r);
+    if(k === '@resp'){ const o = OWN.get(r); const n = respNames(o); return n.length ? n.join(', ') : (o && o.parent ? respNames(A()[o.parent]).join(', ') : ''); }
   }
   if(k.startsWith('x:')) return r.x ? r.x[k.slice(2)] : undefined;
   return r[k];
@@ -7628,13 +7760,103 @@ function colsModal(){
 }
 
 
+
+/* ---------- produtividade ---------- */
+function prodStat(rows){ let p = 0, n = 0; rows.forEach(r => { const x = isProd(r); if(x === true) p++; else if(x === false) n++; }); return {p, n, v:p + n, pct:p + n ? Math.round(p / (p + n) * 100) : 0}; }
+function quickMark(r){
+  const st = r.arrMan ? 'arrecadada' : r.stMan;
+  return `<span class="ax-qmb"><button data-qm="arrecadada" data-qr="${r.id}" class="${st === 'arrecadada' ? 'on a' : ''}" title="Marcar como arrecadada">${ico('cash', 13)}</button><button data-qm="executada" data-qr="${r.id}" class="${st === 'executada' ? 'on c' : ''}" title="Marcar como cortada">${ico('cut', 13)}</button></span>`;
+}
+function prodDays(rows){
+  const by = countBy(rows.filter(dDay), dDay), ds = Object.keys(by).sort(); if(!ds.length) return '<div class="ax-empty">Sem datas de execução</div>';
+  let days = ds.length === 1 ? ds : []; if(ds.length > 1) for(let d = ds[0]; d <= ds[ds.length - 1] && days.length < 62; d = addDays(d, 1)) days.push(d);
+  const W = Math.max(days.length * 30, 720), H = 190, cw = W / days.length, bw = Math.min(40, cw * .6), mx = Math.max(1, ...days.map(d => (by[d] || []).length));
+  return `<div class="ax-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;min-width:${Math.min(W, days.length * 22)}px">${days.map((d, i) => { const L = by[d] || [], ps = prodStat(L), x = i * cw + (cw - bw) / 2; let y = H - 24;
+    const hp = ps.p / mx * (H - 44), hn = ps.n / mx * (H - 44), ho = (L.length - ps.v) / mx * (H - 44);
+    const seg = `<rect x="${x}" y="${y - hp}" width="${bw}" height="${Math.max(hp - .8, 0)}" fill="${PST.p.c}" rx="2"/><rect x="${x}" y="${y - hp - hn}" width="${bw}" height="${Math.max(hn - .8, 0)}" fill="${PST.n.c}" rx="2"/><rect x="${x}" y="${y - hp - hn - ho}" width="${bw}" height="${Math.max(ho - .8, 0)}" fill="${PST.x.c}" rx="2"/>`;
+    const top = y - hp - hn - ho;
+    return `<g data-tip="${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)}<br><b>${ps.p}</b> produtivas · <b>${ps.n}</b> não produtivas${L.length - ps.v ? ` · ${L.length - ps.v} sem visita` : ''}<br>Produtividade <b>${ps.pct}%</b>"><rect x="${i * cw}" y="0" width="${cw}" height="${H - 24}" fill="transparent"/>${seg}${L.length ? `<text x="${x + bw / 2}" y="${top - 5}" text-anchor="middle" font-size="9.5" fill="#4F46E5" font-weight="600">${ps.pct}%</text>` : ''}${days.length <= 20 || i % Math.ceil(days.length / 14) === 0 ? `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#9CA3AF">${fmtDs(d)}</text>` : ''}</g>`; }).join('')}</svg></div>
+    <div class="ax-pleg"><span><i style="background:${PST.p.c}"></i>Produtiva</span><span><i style="background:${PST.n.c}"></i>Não produtiva</span><span><i style="background:${PST.x.c}"></i>Sem visita / cancelada</span></div>`;
+}
+function renderProd(B, rows){
+  UI.prodTab ||= 'prod';
+  const tabs = `<div class="ax-ptabs"><button class="${UI.prodTab === 'prod' ? 'on' : ''}" data-prodtab="prod">${ico('kpi', 14)}Produção</button><button class="${UI.prodTab === 'cls' ? 'on' : ''}" data-prodtab="cls">${ico('filter', 14)}O que é produtivo</button></div>`;
+  if(UI.prodTab === 'cls') return renderProdCls(B, tabs);
+  const ps = prodStat(rows), dias = new Set(rows.map(dDay).filter(Boolean)), eqs = countBy(rows.filter(r => r.eq), eqName);
+  const eqDays = Object.values(eqs).reduce((t, L) => t + new Set(L.map(dDay).filter(Boolean)).size, 0);
+  const media = eqDays ? (ps.p / eqDays) : 0;
+  const rk = Object.entries(eqs).map(([k, L]) => ({k, L, s:prodStat(L), d:new Set(L.map(dDay).filter(Boolean)).size})).sort((a, b) => b.s.p - a.s.p);
+  const mx = Math.max(1, ...rk.map(x => x.s.v));
+  const sel = UI.prodEq && eqs[UI.prodEq] ? UI.prodEq : '';
+  B.innerHTML = tabs + `<div class="ax-kpis">${[['Visitadas', intf(ps.v), 'com resultado', '#111827'], ['Produtivas', intf(ps.p), ps.pct + '% das visitadas', PST.p.c], ['Não produtivas', intf(ps.n), (100 - ps.pct) + '% das visitadas', PST.n.c], ['Produtividade', ps.pct + '%', 'produtivas ÷ visitadas', '#111827'], ['Equipes', intf(rk.length), `${dias.size} dia(s) de campo`, '#64748B'], ['Média por equipe/dia', media.toLocaleString('pt-BR', {maximumFractionDigits:1}), 'OS produtivas', PST.p.c]].map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
+    <div class="ax-grid">
+      <div class="card ax-c12"><div class="ax-ch"><h3>Produção por dia</h3><span class="sub2">percentual em cima de cada coluna</span></div>${prodDays(rows)}</div>
+      <div class="card ax-c6"><div class="ax-ch"><h3>Produção por equipe</h3><span class="sub2">clique para ver por onde passou</span></div>
+        <div class="ax-prk">${rk.map(x => `<div class="ax-pr ${sel === x.k ? 'on' : ''}" data-peq="${esc(x.k)}"><span class="t">${esc(x.k)}</span><span class="b"><span style="width:${x.s.v / mx * 100}%"><i style="flex:${x.s.p};background:${PST.p.c}"></i><i style="flex:${x.s.n};background:${PST.n.c}"></i></span></span><b>${intf(x.s.p)}</b><em class="${x.s.pct >= 60 ? 'g' : x.s.pct < 35 ? 'r' : ''}">${x.s.pct}%</em><small>${x.d ? (x.s.p / x.d).toLocaleString('pt-BR', {maximumFractionDigits:1}) + '/dia' : ''}</small></div>`).join('') || '<div class="ax-empty">Sem equipes</div>'}</div></div>
+      <div class="card ax-c6"><div class="ax-ch"><h3>${sel ? 'Por onde passou · ' + esc(sel) : 'Por onde as equipes passaram'}</h3><span class="sub2">pelo logradouro de cada OS, na ordem do horário</span></div>${sel ? route(eqs[sel]) : ruasTop(rows)}</div>
+    </div>`;
+}
+function route(L){
+  const byD = countBy(L.filter(dDay), dDay);
+  return `<div class="ax-route">${Object.keys(byD).sort().reverse().map(d => { const rs = byD[d].slice().sort((a, b) => (a.dtFim || a.dtIni || '').localeCompare(b.dtFim || b.dtIni || '')), ps = prodStat(rs);
+    const seq = []; rs.forEach(r => { const n = rua(r) || 'Sem endereço'; const last = seq[seq.length - 1]; if(last && last.n === n) last.rs.push(r); else seq.push({n, rs:[r]}); });
+    const t0 = (rs[0].dtIni || rs[0].dtFim || '').slice(11, 16), t1 = (rs[rs.length - 1].dtFim || '').slice(11, 16);
+    return `<div class="ax-rday"><div class="h"><b>${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)}</b><span>${t0 ? t0 + ' – ' + t1 : ''} · ${rs.length} OS · <b style="color:${PST.p.c}">${ps.p} produtivas</b> · ${ps.pct}%</span></div>
+      <ol>${seq.map(x => { const p = prodStat(x.rs); return `<li><span class="hr">${(x.rs[0].dtFim || x.rs[0].dtIni || '').slice(11, 16)}</span><span class="nm">${esc(x.n)}</span>${x.rs[0].bairro ? `<span class="br">${esc(titleCase(clean(x.rs[0].bairro)))}</span>` : ''}<span class="ct">${x.rs.length > 1 ? x.rs.length + ' OS' : ''}</span><span class="dots">${x.rs.map(r => `<i style="background:${isProd(r) === true ? PST.p.c : isProd(r) === false ? PST.n.c : PST.x.c}" data-tip="OS ${esc(osD(r.os))}<br>${esc(titleCase(clean(r.res)))}"></i>`).join('')}</span></li>`; }).join('')}</ol></div>`; }).join('') || '<div class="ax-empty">Sem execuções com data</div>'}</div>`;
+}
+function ruasTop(rows){
+  const g = countBy(rows.filter(r => r.end), rua), L = Object.entries(g).map(([k, rs]) => ({k, rs, s:prodStat(rs), eq:[...new Set(rs.map(eqName))]})).sort((a, b) => b.rs.length - a.rs.length).slice(0, 15);
+  if(!L.length) return '<div class="ax-empty">Sem endereços</div>';
+  return `<div class="ax-ruas">${L.map(x => `<div><span class="nm">${esc(x.k)}</span><span class="eq">${esc(x.eq.slice(0, 2).join(', '))}${x.eq.length > 2 ? ' +' + (x.eq.length - 2) : ''}</span><b>${x.rs.length}</b><em>${x.s.pct}%</em></div>`).join('')}</div><div class="sub2" style="margin-top:8px">Clique numa equipe à esquerda para ver o caminho dela, dia a dia.</div>`;
+}
+function renderProdCls(B, tabs){
+  const a = cur(), all = allRows(topOf(a)), g = countBy(all, PRODK), q = norm(UI.pcQ || '');
+  const L = Object.entries(g).map(([k, rs]) => ({k, rs, v:prodOfKey(k), d:prodDefault(k), man:k in (S.acProd || {})})).sort((x, y) => y.rs.length - x.rs.length).filter(x => !q || x.k.includes(q));
+  const np = L.filter(x => x.v === true).reduce((t, x) => t + x.rs.length, 0), nn = L.filter(x => x.v === false).reduce((t, x) => t + x.rs.length, 0);
+  B.innerHTML = tabs + `<div class="card"><div class="ax-ch"><h3>O que é produtivo</h3><span class="sub2">vale para todas as ações · ${L.length} resultados diferentes · ${intf(np)} OS produtivas · ${intf(nn)} não produtivas</span><button class="axb sm" data-prodreset style="margin-left:auto">Restaurar padrão</button></div>
+    <input class="bi-q" id="pcQ" placeholder="Procurar resultado…" value="${esc(UI.pcQ || '')}" style="max-width:360px;margin-bottom:10px">
+    <div class="ax-pcl">${L.map(x => `<div class="ax-pcr"><div class="t"><b>${esc(x.k === '(SEM RESULTADO)' ? 'Sem resultado (não visitada)' : titleCase(clean(x.rs[0].res)))}</b><span>${intf(x.rs.length)} OS · ${AST[stOf(x.rs[0])].l}${x.man ? ' · <em>ajustado</em>' : ''}</span></div>
+      <div class="ax-tog"><button data-pk="${esc(x.k)}" data-pv="1" class="${x.v === true ? 'on p' : ''}">Produtiva</button><button data-pk="${esc(x.k)}" data-pv="0" class="${x.v === false ? 'on n' : ''}">Não produtiva</button>${x.man ? `<button data-pk="${esc(x.k)}" data-pv="def" title="Voltar ao padrão">${ico('rep', 12)}</button>` : ''}</div></div>`).join('')}</div>
+    <div class="sub2" style="margin-top:10px">Padrão: arrecadadas e executadas (cortes, supressões, religações) são produtivas. OS marcadas à mão como arrecadada ou cortada contam sempre como produtivas.</div></div>`;
+}
+
+/* ---------- arrecadação manual (lançamentos) ---------- */
+function arrModal(){
+  const a = cur(), all = allRows(a);
+  const draw = () => {
+    const L = all.filter(r => r.arrMan).sort((x, y) => (y.arrMan.data || '').localeCompare(x.arrMan.data || '')), tot = L.reduce((t, r) => t + (+r.arrMan.valor || 0), 0);
+    openModal(`<h3>${ico('cash', 18)} Arrecadação manual</h3><div class="msub">${esc(a.nome)} · lance o valor pago em cada OS. A OS passa a contar como <b>arrecadada</b> e produtiva.</div>
+      <datalist id="arrOsL">${all.map(r => `<option value="${esc(osD(r.os))}">${esc(rua(r))}</option>`).join('')}</datalist>
+      <div class="ax-arrf"><label>OS<input id="axArOs" list="arrOsL" placeholder="número da OS" autocomplete="off"></label><label>Valor (R$)<input id="axArV" inputmode="decimal" placeholder="0,00"></label><label>Data<input id="axArD" type="date" value="${todayISO()}"></label><label>Forma<select id="axArF">${['Faturas pagas', 'Pagamento via POS', 'PIX', 'Negociação / parcelamento', 'Outro'].map(f => `<option>${f}</option>`).join('')}</select></label><button class="axb pri" id="axArAdd">${ico('plus', 13)}Lançar</button></div>
+      <div id="axArInfo" class="sub2" style="min-height:18px;margin-top:6px"></div>
+      <div class="ax-arrl">${L.length ? `<table class="bi-t"><thead><tr><th>OS</th><th>Logradouro</th><th>Data</th><th>Forma</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody>${L.map(r => `<tr><td><b>${esc(osD(r.os))}</b></td><td>${esc(rua(r))}</td><td>${fmtD(r.arrMan.data)}</td><td>${esc(r.arrMan.forma || '')}</td><td style="text-align:right;font-weight:600">${brl2(r.arrMan.valor)}</td><td><button class="axb sm" data-arx="${r.id}" title="Remover">${ico('x', 12)}</button></td></tr>`).join('')}</tbody></table>` : '<div class="ax-empty">Nenhum lançamento ainda.</div>'}</div>
+      <div class="mfoot"><span class="sub2" style="margin-right:auto">${L.length} lançamentos · <b style="color:#0F766E">${brl2(tot)}</b></span><button class="btn blue" id="mCancel">Fechar</button></div>`);
+    $('modal').classList.add('wide');
+    $('mCancel').onclick = () => { closeModal(); renderAcoes(); };
+    const find = () => { const v = normOS(String($('axArOs').value).replace(/\D/g, '')); return all.find(r => r.os === v || osD(r.os) === $('axArOs').value.trim()); };
+    $('axArOs').oninput = () => { const r = find(); $('axArInfo').innerHTML = r ? `${esc(addrTxt(r))} · ${esc(eqName(r))} · ${esc(titleCase(clean(r.res)) || 'sem resultado')}${r.arrMan ? ` · <b>já tem ${brl2(r.arrMan.valor)}</b>` : ''}` : ($('axArOs').value.trim() ? '<span style="color:#B45309">OS não está nesta ação</span>' : ''); };
+    const add = () => { const r = find(), v = toNum($('axArV').value); if(!r){ toast('OS não encontrada nesta ação'); $('axArOs').focus(); return; } if(!(v > 0)){ toast('Informe o valor'); $('axArV').focus(); return; }
+      r.arrMan = {valor:v, data:$('axArD').value || todayISO(), forma:$('axArF').value, at:Date.now()}; r.stMan = 'arrecadada'; save(); toast(`OS ${osD(r.os)}: ${brl2(v)} lançado`); draw(); setTimeout(() => $('axArOs').focus(), 20); };
+    $('axArAdd').onclick = add; $('axArV').onkeydown = e => { if(e.key === 'Enter') add(); };
+    document.querySelectorAll('[data-arx]').forEach(b => b.onclick = () => { const {r} = findRow(b.dataset.arx); if(r){ delete r.arrMan; if(r.stMan === 'arrecadada') delete r.stMan; save(); draw(); } });
+  };
+  draw();
+}
+function respPickModal(){
+  const a = cur(); const sel = (a.resp || []).filter(respOf);
+  openModal(`<h3>Responsáveis · ${esc(a.nome)}</h3><div class="msub">Pode ter mais de um. Para renomear ou excluir nomes, use Configurações → Responsáveis.</div>${respPicker()}
+    <div class="mfoot"><button class="btn soft" id="mCancel">Cancelar</button><button class="btn blue" id="mOk">Salvar</button></div>`);
+  wireResp(sel); $('mCancel').onclick = closeModal;
+  $('mOk').onclick = () => { if($('acRNew').value.trim()) $('acRAdd').click(); a.resp = sel.slice(); save(); closeModal(); renderAcoes(); toast('Responsáveis salvos'); };
+}
+
 /* ---------- eventos ---------- */
 const root = document.querySelector('section[data-view="acoes"]');
 const setF = (k, v) => { UI.acF[k] = v; if(!v) delete UI.acF[k]; UI.acShow = 150; renderAcMain(); };
 document.addEventListener('click', e => {
   if(UI.view !== 'acoes') return;
   const t = e.target; let b;
-  if((b = t.closest('[data-acrow]')) && !t.closest('[data-acedit]')){ e.preventDefault(); if(AXM) AXM.closePopup(); openOS(b.dataset.acrow); return; }
+  if((b = t.closest('[data-acrow]')) && !t.closest('[data-acedit]') && !t.closest('[data-qm]')){ e.preventDefault(); if(AXM) AXM.closePopup(); openOS(b.dataset.acrow); return; }
   if((b = t.closest('[data-acedit2]'))){ const {r} = findRow(b.dataset.acedit2); closeModal(); if(r) modalOS(r); return; }
   if((b = t.closest('[data-axpick]'))){ e.preventDefault(); closeModal(); UI.acPick = b.dataset.axpick; UI.acTab = 'mapa'; renderAcMain(); return; }
   if(t.closest('[data-axpickx]')){ e.preventDefault(); UI.acPick = ''; renderAcMain(); return; }
@@ -7646,7 +7868,7 @@ const onClick = e => {
   if(t.closest('[data-axdcancel]')){ UI.acDescEdit = ''; renderAcBody(); return; }
   if(t.closest('[data-axdsave]')){ const a = cur(); a.desc = $('axDescEd').value.replace(/\s+$/, ''); UI.acDescEdit = ''; save(); renderAcMain(); toast(a.desc ? 'Descrição salva' : 'Descrição apagada'); return; }
   if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
-    if(k === 'new') modalAcao(null); else if(k === 'micro') modalAcao(null, topOf(cur()).id); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
+    if(k === 'arr') arrModal(); else if(k === 'respPick') respPickModal(); else if(k === 'resp') respModal(); else if(k === 'new') modalAcao(null); else if(k === 'micro') modalAcao(null, topOf(cur()).id); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
     else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport();
     else if(k === 'clr'){ const a = cur(); if(a && confirm(`Apagar as ${a.rows.length} OS da ação "${a.nome}"? A ação continua existindo.`)){ a.rows = []; save(); UI.acF = {}; UI.acTab = 'visao'; renderAcoes(); toast('OS da ação apagadas'); } }
     else if(k === 'delA'){ const a = cur(); if(a && confirm(`Excluir "${a.nome}"${kids(a).length ? `, as ${kids(a).length} micro-ações` : ''} e as ${allRows(a).length} OS?`)){ kids(a).forEach(x => delete A()[x.id]); delete A()[a.id]; UI.acId = a.parent || ''; UI.acTab = 'visao'; save(); renderAcoes(); toast('Excluída'); } }
@@ -7663,13 +7885,20 @@ const onClick = e => {
   if((b = t.closest('[data-acedit]'))){ const {r} = findRow(b.dataset.acedit); if(r) modalOS(r); return; }
   if(t.closest('[data-acordcols]')){ colsModal(); return; }
   if(biClick(e)) return;
+  if((b = t.closest('[data-qm]'))){ e.stopPropagation(); const {r} = findRow(b.dataset.qr); if(!r) return; const v = b.dataset.qm, c0 = r.arrMan ? 'arrecadada' : r.stMan;
+    if(c0 === v){ if(r.arrMan && !confirm(`Tirar a arrecadação de ${brl2(r.arrMan.valor)} da OS ${osD(r.os)}?`)) return; delete r.stMan; delete r.arrMan; }
+    else { if(r.arrMan && v !== 'arrecadada' && !confirm(`A OS ${osD(r.os)} tem ${brl2(r.arrMan.valor)} lançado. Trocar para cortada e tirar o valor?`)) return; r.stMan = v; if(v !== 'arrecadada') delete r.arrMan; } save(); renderAcBody(); renderAcSide(); return; }
+  if((b = t.closest('[data-prodtab]'))){ UI.prodTab = b.dataset.prodtab; renderAcMain(); return; }
+  if((b = t.closest('[data-pk]'))){ const k = b.dataset.pk, v = b.dataset.pv; S.acProd ||= {}; if(v === 'def') delete S.acProd[k]; else S.acProd[k] = v === '1'; save(); renderAcBody(); return; }
+  if(t.closest('[data-prodreset]')){ if(confirm('Voltar toda a classificação ao padrão (arrecadadas e executadas = produtivas)?')){ S.acProd = {}; save(); renderAcBody(); } return; }
+  if((b = t.closest('[data-peq]'))){ UI.prodEq = UI.prodEq === b.dataset.peq ? '' : b.dataset.peq; renderAcBody(); return; }
   if((b = t.closest('[data-axgeo]'))){ const k = b.dataset.axgeo; if(k === 'pause'){ AXQ.paused = true; } else geoRun(k === 'retry'); return; }
 };
 root.addEventListener('click', onClick); $('acSide').addEventListener('click', e => { onClick(e); if(e.target.closest('[data-actab],[data-acsel]')) $('side').classList.remove('open'); });
 root.addEventListener('change', async e => { const s = e.target.closest('[data-axf]'); if(s) return setF(s.dataset.axf, s.value);
   if(e.target.id === 'axProv'){ GEO.prov = e.target.value; await DB.set('geocfg', GEO); renderAcBody(); }
   if(e.target.id === 'axKey'){ GEO.key = e.target.value.trim(); await DB.set('geocfg', GEO); } });
-root.addEventListener('input', e => { if(e.target.id !== 'biQ') return; UI.biQ = e.target.value; const q = norm(UI.biQ); document.querySelectorAll('.bi-f').forEach(x => x.style.display = norm(x.textContent).includes(q) ? '' : 'none'); });
+root.addEventListener('input', e => { if(e.target.id === 'pcQ'){ UI.pcQ = e.target.value; const q = norm(UI.pcQ); document.querySelectorAll('.ax-pcr').forEach(x => x.style.display = norm(x.textContent).includes(q) ? '' : 'none'); return; } if(e.target.id !== 'biQ') return; UI.biQ = e.target.value; const q = norm(UI.biQ); document.querySelectorAll('.bi-f').forEach(x => x.style.display = norm(x.textContent).includes(q) ? '' : 'none'); });
 let qT; root.addEventListener('input', e => { if(e.target.id !== 'acQ') return; clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { UI.acF.q = v; if(!v) delete UI.acF.q; UI.acShow = 150; renderAcBody(); }, 220); });
 $('acFile').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if(f.length) importFiles(f); });
 
