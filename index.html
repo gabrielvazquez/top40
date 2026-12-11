@@ -1652,6 +1652,45 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 @media (max-width:1280px){.ax-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ax-kpis>div:nth-child(3n){border-right:none}.ax-kpis>div:nth-child(-n+3){border-bottom:1px solid var(--axl)}}
 @media (max-width:1100px){.ax-c5,.ax-c7{grid-column:span 12}.ax-hero3{grid-template-columns:1fr auto}.ax-hero3 .b{grid-column:1/-1}}
 @media (max-width:640px){.ax-hero3,.ax-hero3.empty{grid-template-columns:1fr}.ax-hero3 .d{display:none}}
+
+/* v29 · caixas organizadas, gráficos que preenchem o quadro */
+.ax-k8{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.ax-k8>div{border-right:1px solid var(--axl)!important;border-bottom:1px solid var(--axl)}
+.ax-k8>div:nth-child(4n){border-right:none!important}.ax-k8>div:nth-child(n+5){border-bottom:none}
+.ax-k8 b{font-size:28px!important}
+.ax-eq{align-items:stretch}
+.ax-fx{display:flex;flex-direction:column}
+.ax-fx .ax-fill{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.ax-fx .ax-fill.top{justify-content:flex-start}
+.ax-h1{min-height:340px}.ax-h2{min-height:330px}
+.ax-h1 .ax-fill>.axc,.ax-h2 .ax-fill>.axc{flex:1}
+.axc{display:flex;flex-direction:column;min-height:200px;height:100%}
+.axc-plot{flex:1;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #E2E8F0;padding-top:18px;background-image:linear-gradient(#F1F5F9 1px,transparent 1px);background-size:100% 25%;background-position:0 18px}
+.axc-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:default}
+.axc-col:hover .axc-bar{filter:brightness(1.06)}
+.axc-col .v{font-size:11.5px;font-weight:650;color:#334155;margin-bottom:4px;font-variant-numeric:tabular-nums;line-height:1}
+.axc-col .v.pcv{color:#4F46E5}
+.axc-bar{width:min(72%,44px);display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;gap:1.5px}
+.axc-bar i{display:block;min-height:0}
+.axc.thin .axc-bar{width:min(80%,26px);border-radius:5px 5px 2px 2px}
+.axc-x{display:flex;gap:6px;margin-top:7px}.axc-x span{flex:1;min-width:0;text-align:center;font-size:11px;color:#94A3B8;white-space:nowrap;overflow:hidden}
+.ax-foot{font-size:12px;color:#64748B;margin-top:8px}
+.ax-pleg{margin-top:10px}
+.ax-hrv .n{min-width:120px}.ax-hrv .n b{font-size:13px}
+.ax-hb{gap:10px}
+@media (max-width:1280px){.ax-k8 b{font-size:24px!important}}
+@media (max-width:1100px){.ax-k8{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ax-k8>div:nth-child(2n){border-right:none!important}.ax-k8>div{border-bottom:1px solid var(--axl)}.ax-h1{height:auto;min-height:300px}}
+
+.ax-lv{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t v" "bar e";gap:5px 12px;padding:6px 6px;border-radius:8px}
+.ax-lv[data-locf]{cursor:pointer}.ax-lv[data-locf]:hover{background:#F8FAFC}
+.ax-lv .t{grid-area:t;display:flex;align-items:center;gap:7px;font-size:13px;color:#334155;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ax-lv .t i{width:8px;height:8px;border-radius:2px;flex:0 0 8px}
+.ax-lv>b{grid-area:v;font-size:13.5px;font-weight:650;color:#0F172A;font-variant-numeric:tabular-nums;text-align:right}
+.ax-lv .bar{grid-area:bar;height:8px;background:#F1F5F9;border-radius:999px;overflow:hidden;align-self:center}.ax-lv .bar i{display:block;height:100%;border-radius:999px}
+.ax-lv em{grid-area:e;font-style:normal;font-size:11.5px;color:#94A3B8;text-align:right;min-width:34px}
+.ax-lvt{display:flex;justify-content:space-between;border-top:1px solid #F1F5F9;margin-top:4px;padding:10px 6px 0;font-size:13px;color:#64748B}.ax-lvt b{color:#0F172A;font-size:14px}
+
+.ax-fx{container-type:inline-size}
+@container (max-width:400px){.ax-donut{flex-direction:column;gap:10px}.ax-donut .ax-leg{width:100%}}
 </style>
 </head>
 <body>
@@ -1688,7 +1727,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v28.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v29.0</span></div>
     </div>
   </aside>
 
@@ -7031,11 +7070,18 @@ function stat(rows){
 }
 
 /* ---------- gráficos (estilo próprio das Ações) ---------- */
+// gráfico de colunas em HTML: ocupa toda a largura e altura do quadro, sem distorcer texto
+function colChart(items, opt = {}){
+  if(!items.length) return '<div class="ax-empty">Sem dados</div>';
+  const mx = Math.max(1, ...items.map(x => x.total)), n = items.length, step = Math.ceil(n / (opt.maxLbl || 14));
+  return `<div class="axc ${opt.cls || ''}"><div class="axc-plot">${items.map((x, i) => `<div class="axc-col" ${x.tip ? `data-tip="${x.tip}"` : ''} ${x.attr || ''}>${x.total && opt.values !== false ? `<span class="v ${x.vcls || ''}">${x.top ?? x.total}</span>` : ''}<div class="axc-bar" style="height:${x.total / mx * 100}%">${x.segs.filter(sg => sg.v).map(sg => `<i style="flex:${sg.v};background:${sg.c}"></i>`).join('')}</div></div>`).join('')}</div>
+    <div class="axc-x">${items.map((x, i) => `<span>${i % step === 0 ? x.label : ''}</span>`).join('')}</div></div>`;
+}
 function donut(s){
   const R = 52, C = 2 * Math.PI * R, tot = AORD.reduce((t, k) => t + s[k], 0) || 1; let off = 0;
   const segs = AORD.filter(k => s[k]).map(k => { const L = s[k] / tot * C, g = s[k] / tot > .02 ? 2 : 0;
     const el = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${AST[k].c}" stroke-width="16" stroke-linecap="butt" stroke-dasharray="${Math.max(0, L - g)} ${C}" stroke-dashoffset="${-off}" data-tip="${AST[k].l}: <b>${intf(s[k])}</b> (${pct(s[k], tot)}%)" data-axst="${k}" style="cursor:pointer"/>`; off += L; return el; }).join('');
-  return `<div class="ax-donut"><svg viewBox="0 0 140 140" width="150" height="150"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="#F1F5F9" stroke-width="16"/>${segs}</g>
+  return `<div class="ax-donut"><svg viewBox="0 0 140 140" width="168" height="168"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="#F1F5F9" stroke-width="16"/>${segs}</g>
     <text x="70" y="70" text-anchor="middle" font-size="25" font-weight="700" fill="#0F172A" letter-spacing="-0.5">${s.ef}%</text><text x="70" y="87" text-anchor="middle" font-size="9.5" font-weight="500" fill="#94A3B8" letter-spacing="0.6">EFETIVIDADE</text></svg>
     <div class="ax-leg">${AORD.map(k => `<button data-axst="${k}" class="${F().st === k ? 'on' : ''}" ${s[k] ? '' : 'disabled'}><i style="background:${AST[k].c}"></i>${AST[k].l}<b>${intf(s[k])}</b><em>${pct(s[k], s.n)}%</em></button>`).join('')}</div></div>`;
 }
@@ -7043,25 +7089,16 @@ function daysChart(rows){
   const by = countBy(rows.filter(dDay), dDay), ds = Object.keys(by).sort();
   if(!ds.length) return '<div class="ax-empty">Sem datas de execução</div>';
   if(ds.length === 1) return hourStack(rows, ds[0]);
-  let days = []; for(let d = ds[0]; d <= ds[ds.length - 1] && days.length < 62; d = addDays(d, 1)) days.push(d);
-  const mx = Math.max(1, ...days.map(d => (by[d] || []).length)), W = Math.max(days.length * 26, 540), H = 200, bw = Math.min(34, W / days.length * .62);
-  const bars = days.map((d, i) => { const L = by[d] || [], x = i * (W / days.length) + (W / days.length - bw) / 2; let y = H - 22;
-    const c = countBy(L, stOf); const tip = `${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)}<br><b>${L.length} OS</b>` + AORD.filter(k => c[k]).map(k => `<br>${AST[k].l}: ${c[k].length}`).join('');
-    const rs = AORD.filter(k => c[k]).map(k => { const h = c[k].length / mx * (H - 40); y -= h; return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h - 1, 0)}" fill="${AST[k].c}" rx="4"/>`; }).join('');
-    const lb = days.length <= 14 || i % Math.ceil(days.length / 12) === 0 ? `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#94A3B8">${fmtDs(d)}</text>` : '';
-    return `<g data-tip="${tip}"><rect x="${x - 2}" y="0" width="${bw + 4}" height="${H - 22}" fill="transparent"/>${rs}${L.length && days.length <= 31 ? `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${L.length}</text>` : ''}${lb}</g>`; }).join('');
-  return `<div class="ax-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H + 20}" preserveAspectRatio="xMidYMax meet" style="min-width:${Math.min(W, days.length * 22)}px;display:block">${[.25, .5, .75, 1].map(p => `<line x1="0" x2="${W}" y1="${(H - 24) - (H - 44) * p}" y2="${(H - 24) - (H - 44) * p}" stroke="#EEF2F6" stroke-dasharray="3 4"/>`).join('')}<line x1="0" x2="${W}" y1="${H - 24}" y2="${H - 24}" stroke="#E2E8F0"/>${bars}</svg></div>`;
+  const days = []; for(let d = ds[0]; d <= ds[ds.length - 1] && days.length < 62; d = addDays(d, 1)) days.push(d);
+  return colChart(days.map(d => { const L = by[d] || [], c = countBy(L, stOf);
+    return {label:fmtDs(d), total:L.length, segs:AORD.map(k => ({v:(c[k] || []).length, c:AST[k].c})), tip:`${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)}<br><b>${L.length} OS</b>` + AORD.filter(k => c[k]).map(k => `<br>${AST[k].l}: ${c[k].length}`).join('')}; }), {values:days.length <= 31});
 }
 function hourStack(rows, d){
   const by = {}; rows.forEach(r => { const t = r.dtFim || r.dtIni; if(t && t.length > 12) (by[+t.slice(11, 13)] ||= []).push(r); });
   const hs = Object.keys(by).map(Number); if(!hs.length) return '<div class="ax-empty">Sem horários</div>';
-  const h0 = Math.min(...hs, 7), h1 = Math.max(...hs, 18), L = []; for(let h = h0; h <= h1; h++) L.push(h);
-  const mx = Math.max(...L.map(h => (by[h] || []).length)), W = Math.max(L.length * 40, 520), H = 200, cw = W / L.length, bw = Math.min(30, cw * .62);
-  const bars = L.map((h, i) => { const rs = by[h] || [], c = countBy(rs, stOf), x = i * cw + (cw - bw) / 2; let y = H - 22;
-    const tip = `${String(h).padStart(2, '0')}h – ${String(h + 1).padStart(2, '0')}h<br><b>${rs.length} OS</b>` + AORD.filter(k => c[k]).map(k => `<br>${AST[k].l}: ${c[k].length}`).join('');
-    const seg = AORD.filter(k => c[k]).map(k => { const hh = c[k].length / mx * (H - 40); y -= hh; return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(hh - 1, 0)}" fill="${AST[k].c}" rx="4"/>`; }).join('');
-    return `<g data-tip="${tip}"><rect x="${i * cw}" y="0" width="${cw}" height="${H - 22}" fill="transparent"/>${seg}${rs.length ? `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${rs.length}</text>` : ''}<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#94A3B8">${String(h).padStart(2, '0')}h</text></g>`; }).join('');
-  return `<div class="sub2" style="margin:-6px 0 6px">Um dia só (${fmtD(d)}) — mostrando por hora</div><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H + 20}" preserveAspectRatio="xMidYMax meet" style="display:block">${[.25, .5, .75, 1].map(p => `<line x1="0" x2="${W}" y1="${(H - 24) - (H - 44) * p}" y2="${(H - 24) - (H - 44) * p}" stroke="#EEF2F6" stroke-dasharray="3 4"/>`).join('')}<line x1="0" x2="${W}" y1="${H - 24}" y2="${H - 24}" stroke="#E2E8F0"/>${bars}</svg>`;
+  const L = []; for(let h = Math.min(...hs, 7); h <= Math.max(...hs, 18); h++) L.push(h);
+  return colChart(L.map(h => { const rs = by[h] || [], c = countBy(rs, stOf);
+    return {label:String(h).padStart(2, '0') + 'h', total:rs.length, segs:AORD.map(k => ({v:(c[k] || []).length, c:AST[k].c})), tip:`${String(h).padStart(2, '0')}h – ${String(h + 1).padStart(2, '0')}h · ${fmtD(d)}<br><b>${rs.length} OS</b>` + AORD.filter(k => c[k]).map(k => `<br>${AST[k].l}: ${c[k].length}`).join('')}; }));
 }
 function hbars(groups, opt = {}){
   const L = Object.entries(groups).map(([k, rows]) => ({k, rows, s:stat(rows)})).sort((a, b) => b.s.n - a.s.n).slice(0, opt.max || 12);
@@ -7082,10 +7119,9 @@ function hourChart(rows){
   const h = Array(24).fill(0); rows.forEach(r => { const t = r.dtFim || r.dtIni; if(t && t.length > 12) h[+t.slice(11, 13)]++; });
   const tot = h.reduce((a, b) => a + b, 0); if(!tot) return '<div class="ax-empty">Sem horários de execução</div>';
   let a0 = h.findIndex(x => x), a1 = 23 - [...h].reverse().findIndex(x => x); a0 = Math.max(0, Math.min(a0, 7)); a1 = Math.min(23, Math.max(a1, 18));
-  const mx = Math.max(...h), pk = h.indexOf(mx);
-  return `<div class="ax-hours">${h.slice(a0, a1 + 1).map((v, i) => `<div data-tip="${String(a0 + i).padStart(2, '0')}h: <b>${v}</b> OS (${pct(v, tot)}%)"><i style="height:${v / mx * 100}%;${a0 + i === pk ? 'background:linear-gradient(180deg,#6366F1,#4F46E5)' : ''}"></i><span>${String(a0 + i).padStart(2, '0')}</span></div>`).join('')}</div><div class="sub2" style="margin-top:6px">Pico às <b>${String(pk).padStart(2, '0')}h</b> · ${pct(mx, tot)}% das OS</div>`;
+  const mx = Math.max(...h), pk = h.indexOf(mx), L = []; for(let i = a0; i <= a1; i++) L.push(i);
+  return colChart(L.map(i => ({label:String(i).padStart(2, '0'), total:h[i], segs:[{v:h[i] || 0, c:i === pk ? '#4F46E5' : '#A5B4FC'}], tip:`${String(i).padStart(2, '0')}h: <b>${h[i]}</b> OS (${pct(h[i], tot)}%)`})), {values:false, cls:'thin'}) + `<div class="ax-foot">Pico às <b>${String(pk).padStart(2, '0')}h</b> · ${pct(mx, tot)}% das OS</div>`;
 }
-
 /* ---------- render ---------- */
 function renderAcoes(){
   const L = acList();
@@ -7185,16 +7221,21 @@ function renderAcBody(rows, s){
     ['Produtividade', prodStat(rows).pct + '%', `${intf(prodStat(rows).p)} produtivas de ${intf(prodStat(rows).v)}`, '#4F46E5'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#111827']];
   const eqG = countBy(fRows('eq'), eqName), dias = new Set(rows.map(dDay).filter(Boolean)).size;
   const tm = rows.map(r => tefMin(r.tEf)).filter(v => v != null && v < 600), tmed = tm.length ? Math.round(tm.reduce((a, b) => a + b, 0) / tm.length) : null;
-  B.innerHTML = descCard(cur()) + microGrid(cur()) + arrHero(cur()) + `<div class="ax-kpis">${kp.map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
+  const kp8 = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, '#0F172A'], ['Valor arrecadado', brl2(arrTot(cur())), `${arrList(cur()).length} lançamento(s)`, '#0F172A'],
+    ['Arrecadadas', intf(s.arrecadada), `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c], ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c],
+    ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c], ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#64748B'],
+    ['Produtividade', prodStat(rows).pct + '%', `${intf(prodStat(rows).p)} produtivas`, PST.p.c], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#0F172A']];
+  B.innerHTML = descCard(cur()) + microGrid(cur()) + `<div class="ax-kpis ax-k8">${kp8.map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
     <div class="ax-grid ax-eq">
-      <div class="card ax-c5 ax-fx"><div class="ax-ch"><h3>Resultado das OS</h3><span class="sub2">clique para filtrar</span></div><div class="ax-fill">${donut(stat(fRows('st')))}</div></div>
-      <div class="card ax-c7 ax-fx"><div class="ax-ch"><h3>Execuções por dia</h3><span class="sub2">${dias} dia(s) · média ${dias ? Math.round(rows.filter(dDay).length / dias) : 0} OS/dia${tmed != null ? ` · ${tmed} min por OS` : ''}</span></div><div class="ax-fill">${daysChart(rows)}</div></div>
+      <div class="card ax-c5 ax-fx ax-h1"><div class="ax-ch"><h3>Resultado das OS</h3><span class="sub2">clique para filtrar</span></div><div class="ax-fill">${donut(stat(fRows('st')))}</div></div>
+      <div class="card ax-c7 ax-fx ax-h1"><div class="ax-ch"><h3>Execuções por dia</h3><span class="sub2">${dias > 1 ? `${dias} dias · média ${Math.round(rows.filter(dDay).length / dias)} OS/dia` : 'um dia só — por hora'}${tmed != null ? ` · ${tmed} min por OS` : ''}</span></div><div class="ax-fill">${daysChart(rows)}</div></div>
+      <div class="card ax-c7 ax-fx ax-h1"><div class="ax-ch"><h3>Produção</h3><span class="sub2">produtivas × não produtivas · <a href="#" data-actab="prod">ver produtividade</a></span></div><div class="ax-fill">${prodDays(rows)}</div></div>
+      <div class="card ax-c5 ax-fx ax-h1"><div class="ax-ch"><h3>Arrecadação por local</h3></div><div class="ax-fill top">${arrChart(cur())}</div></div>
       <div class="card ax-c6 ax-fx"><div class="ax-ch"><h3>Por equipe</h3><span class="sub2">OS · efetividade</span></div>${hbars(eqG, {attr:'data-axeq', sel:F().eq, ef:1, max:10})}</div>
       <div class="card ax-c6 ax-fx"><div class="ax-ch"><h3>Principais resultados</h3><span class="sub2">clique para buscar</span></div>${resChart(rows)}</div>
-      <div class="card ax-c4 ax-fx"><div class="ax-ch"><h3>Por serviço</h3></div>${hbars(countBy(rows, servName), {attr:'data-axserv', sel:F().serv, max:8, tc:1})}</div>
-      <div class="card ax-c4 ax-fx"><div class="ax-ch"><h3>Por bairro</h3><span class="sub2">top 8</span></div>${hbars(countBy(rows.filter(r => r.bairro), r => titleCase(clean(r.bairro))), {attr:'data-axbai', sel:F().bairro, max:8})}</div>
-      <div class="card ax-c4 ax-fx"><div class="ax-ch"><h3>Horário de execução</h3></div><div class="ax-fill">${hourChart(rows)}</div></div>
-      <div class="card ax-c12"><div class="ax-ch"><h3>Produção por dia</h3><span class="sub2">produtivas × não produtivas · <a href="#" data-actab="prod">ver produtividade</a></span></div>${prodDays(rows)}</div>
+      <div class="card ax-c4 ax-fx ax-h2"><div class="ax-ch"><h3>Por serviço</h3></div>${hbars(countBy(rows, servName), {attr:'data-axserv', sel:F().serv, max:8, tc:1})}</div>
+      <div class="card ax-c4 ax-fx ax-h2"><div class="ax-ch"><h3>Por bairro</h3></div>${hbars(countBy(rows.filter(r => r.bairro), r => titleCase(clean(r.bairro))), {attr:'data-axbai', sel:F().bairro, max:8})}</div>
+      <div class="card ax-c4 ax-fx ax-h2"><div class="ax-ch"><h3>Horário de execução</h3></div><div class="ax-fill">${hourChart(rows)}</div></div>
     </div>`;
 }
 function renderOrdens(B, rows){
@@ -7900,16 +7941,13 @@ function quickMark(r){
 }
 function prodDays(rows){
   let by = countBy(rows.filter(dDay), dDay), ds = Object.keys(by).sort(); if(!ds.length) return '<div class="ax-empty">Sem datas de execução</div>';
-  let hourMode = false;
-  if(ds.length === 1){ hourMode = true; by = {}; rows.forEach(r => { const t = r.dtFim || r.dtIni; if(t && t.length > 12) (by[t.slice(11, 13)] ||= []).push(r); }); ds = Object.keys(by).sort(); if(!ds.length) return '<div class="ax-empty">Sem horários</div>'; }
-  let days = hourMode || ds.length === 1 ? ds : []; if(!hourMode && ds.length > 1) for(let d = ds[0]; d <= ds[ds.length - 1] && days.length < 62; d = addDays(d, 1)) days.push(d);
-  const W = Math.max(days.length * 30, 720), H = 190, cw = W / days.length, bw = Math.min(40, cw * .6), mx = Math.max(1, ...days.map(d => (by[d] || []).length));
-  return `<div class="ax-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H + 20}" preserveAspectRatio="xMidYMax meet" style="display:block;min-width:${Math.min(W, days.length * 22)}px">${[.25, .5, .75, 1].map(p => `<line x1="0" x2="${W}" y1="${(H - 24) - (H - 44) * p}" y2="${(H - 24) - (H - 44) * p}" stroke="#EEF2F6" stroke-dasharray="3 4"/>`).join('')}<line x1="0" x2="${W}" y1="${H - 24}" y2="${H - 24}" stroke="#E2E8F0"/>${days.map((d, i) => { const L = by[d] || [], ps = prodStat(L), x = i * cw + (cw - bw) / 2; let y = H - 24;
-    const hp = ps.p / mx * (H - 44), hn = ps.n / mx * (H - 44), ho = (L.length - ps.v) / mx * (H - 44);
-    const seg = `<rect x="${x}" y="${y - hp}" width="${bw}" height="${Math.max(hp - .8, 0)}" fill="${PST.p.c}" rx="4"/><rect x="${x}" y="${y - hp - hn}" width="${bw}" height="${Math.max(hn - .8, 0)}" fill="${PST.n.c}" rx="4"/><rect x="${x}" y="${y - hp - hn - ho}" width="${bw}" height="${Math.max(ho - .8, 0)}" fill="${PST.x.c}" rx="4"/>`;
-    const top = y - hp - hn - ho;
-    return `<g data-tip="${hourMode ? d + 'h' : DOW[new Date(d + 'T12:00').getDay()] + ' ' + fmtD(d)}<br><b>${ps.p}</b> produtivas · <b>${ps.n}</b> não produtivas${L.length - ps.v ? ` · ${L.length - ps.v} sem visita` : ''}<br>Produtividade <b>${ps.pct}%</b>"><rect x="${i * cw}" y="0" width="${cw}" height="${H - 24}" fill="transparent"/>${seg}${L.length ? `<text x="${x + bw / 2}" y="${top - 5}" text-anchor="middle" font-size="11" fill="#4F46E5" font-weight="700">${ps.pct}%</text>` : ''}${days.length <= 20 || i % Math.ceil(days.length / 14) === 0 ? `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#94A3B8">${hourMode ? d + 'h' : fmtDs(d)}</text>` : ''}</g>`; }).join('')}</svg></div>
-    <div class="ax-pleg">${hourMode ? '<span>Um dia só — por hora</span>' : ''}<span><i style="background:${PST.p.c}"></i>Produtiva</span><span><i style="background:${PST.n.c}"></i>Não produtiva</span><span><i style="background:${PST.x.c}"></i>Sem visita / cancelada</span></div>`;
+  let hourMode = false, keys;
+  if(ds.length === 1){ hourMode = true; by = {}; rows.forEach(r => { const t = r.dtFim || r.dtIni; if(t && t.length > 12) (by[t.slice(11, 13)] ||= []).push(r); }); keys = Object.keys(by).sort(); if(!keys.length) return '<div class="ax-empty">Sem horários</div>'; }
+  else { keys = []; for(let d = ds[0]; d <= ds[ds.length - 1] && keys.length < 62; d = addDays(d, 1)) keys.push(d); }
+  return colChart(keys.map(k => { const L = by[k] || [], ps = prodStat(L);
+    return {label:hourMode ? k + 'h' : fmtDs(k), total:L.length, top:L.length ? ps.pct + '%' : '', vcls:'pcv', segs:[{v:ps.p, c:PST.p.c}, {v:ps.n, c:PST.n.c}, {v:L.length - ps.v, c:PST.x.c}],
+      tip:`${hourMode ? k + 'h' : DOW[new Date(k + 'T12:00').getDay()] + ' ' + fmtD(k)}<br><b>${ps.p}</b> produtivas · <b>${ps.n}</b> não produtivas${L.length - ps.v ? ` · ${L.length - ps.v} sem visita` : ''}<br>Produtividade <b>${ps.pct}%</b>`}; }), {values:keys.length <= 31})
+    + `<div class="ax-pleg">${hourMode ? '<span>Um dia só — por hora</span>' : ''}<span><i style="background:${PST.p.c}"></i>Produtiva</span><span><i style="background:${PST.n.c}"></i>Não produtiva</span><span><i style="background:${PST.x.c}"></i>Sem visita / cancelada</span></div>`;
 }
 function renderProd(B, rows){
   UI.prodTab ||= 'prod';
@@ -7989,14 +8027,11 @@ function arrHero(a){
 }
 // gráfico: arrecadação por local (barras) + por dia
 function arrChart(a){
-  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado ainda. Use <b>Lançar valor</b> para registrar por local.</div>`;
-  const by = {}; L.forEach(x => { const k = x.local || ''; (by[k] ||= {v:0, n:0}); by[k].v += +x.valor || 0; by[k].n++; });
-  const G = Object.entries(by).sort((x, y) => y[1].v - x[1].v), mx = Math.max(...G.map(x => x[1].v), 1), tot = G.reduce((t, x) => t + x[1].v, 0);
-  const days = {}; L.forEach(x => { if(x.data) days[x.data] = (days[x.data] || 0) + (+x.valor || 0); });
-  const ds = Object.keys(days).sort(), dmx = Math.max(...Object.values(days), 1);
-  return `<div class="ax-arrc"><div class="ax-arrbars">${G.map(([k, o]) => { const lc = locs(a).find(l => l.id === k), c = lc ? lc.cor : '#94A3B8';
-      return `<div class="r" ${lc ? `data-locf="${k}" title="Filtrar por este local"` : ''}><span class="t"><i style="background:${c}"></i>${esc(locName(a, k))}</span><span class="b"><i style="width:${o.v / mx * 100}%;background:${c}"></i></span><b>${brl2(o.v)}</b><em>${pct(o.v, tot)}%</em></div>`; }).join('')}</div>
-    ${ds.length > 1 ? `<div class="ax-arrdays">${ds.map(d => `<div data-tip="${fmtD(d)}<br><b>${brl2(days[d])}</b>"><i style="height:${days[d] / dmx * 100}%"></i><span>${fmtDs(d)}</span></div>`).join('')}</div>` : ''}</div>`;
+  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado. Use <b>Lançar valor por local</b>, no topo.</div>`;
+  const by = {}; L.forEach(x => { const k = x.local || ''; by[k] = (by[k] || 0) + (+x.valor || 0); });
+  const G = Object.entries(by).sort((x, y) => y[1] - x[1]), mx = Math.max(...G.map(x => x[1]), 1), tot = G.reduce((t, x) => t + x[1], 0);
+  return `<div class="ax-hb">${G.map(([k, v]) => { const lc = locs(a).find(l => l.id === k);
+    return `<div class="ax-lv" ${lc ? `data-locf="${k}" title="Filtrar por este local"` : ''}><span class="t"><i style="background:${lc ? lc.cor : '#94A3B8'}"></i>${esc(locName(a, k))}</span><b>${brl2(v)}</b><span class="bar"><i style="width:${v / mx * 100}%;background:${lc ? lc.cor : '#94A3B8'}"></i></span><em>${pct(v, tot)}%</em></div>`; }).join('')}<div class="ax-lvt"><span>Total</span><b>${brl2(tot)}</b></div></div>`;
 }
 // total arrecadado no cabeçalho da ação (com a quebra por local)
 function arrHead(a){
