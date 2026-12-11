@@ -1185,7 +1185,7 @@ section[data-view="acoes"]{--ax1:#7C3AED;--ax2:#0EA5A4}
 .ax-per input{border:none;background:none;font-size:12px;outline:none;font-family:inherit}.ax-per em{font-style:normal;color:var(--ink3);font-size:12px}
 .ax-chip{border:none;background:var(--card);border-radius:999px;padding:9px 13px;font-size:12.5px;font-weight:550;color:var(--ink2)}
 .ax-chip b{margin-left:4px;color:var(--ink3)}.ax-chip.on{background:#E0F2FE;color:#0369A1}.ax-chip.clr{background:transparent;color:#B42318}
-.ax-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ax-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .ax-kpis>div{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-bottom:4px solid var(--c)}
 .ax-kpis small{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;font-weight:650;display:flex;align-items:center;gap:6px}
 .ax-kpis small i{width:8px;height:8px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
@@ -1611,6 +1611,20 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .ax-hmoney .axb.pri{background:#047857;border-color:#047857}
 @media (max-width:900px){.ax-hmoney{width:100%}.ax-topact{flex-wrap:wrap}}
 .ax-topact .axb{white-space:nowrap}
+
+.ax-arrc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:end}
+.ax-arrc:has(.ax-arrdays) {}
+.ax-arrbars{display:flex;flex-direction:column;gap:8px}
+.ax-arrbars .r{display:grid;grid-template-columns:minmax(120px,34%) 1fr auto 40px;gap:10px;align-items:center;font-size:12.5px;padding:2px 4px;border-radius:8px}
+.ax-arrbars .r[data-locf]{cursor:pointer}.ax-arrbars .r[data-locf]:hover{background:#F8FAFC}
+.ax-arrbars .t{display:flex;align-items:center;gap:7px;color:#334155;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ax-arrbars .t i{width:8px;height:8px;border-radius:2px;flex:0 0 8px}
+.ax-arrbars .b{height:10px;background:#F1F5F9;border-radius:999px;overflow:hidden}.ax-arrbars .b i{display:block;height:100%;border-radius:999px}
+.ax-arrbars b{font-weight:650;color:#0F172A;font-variant-numeric:tabular-nums}.ax-arrbars em{font-style:normal;color:#94A3B8;font-size:11.5px;text-align:right}
+.ax-arrdays{display:flex;gap:4px;align-items:flex-end;height:130px}
+.ax-arrdays div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.ax-arrdays i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#34D399,#10B981);border-radius:5px 5px 2px 2px;min-height:3px}
+.ax-arrdays span{font-size:10px;color:#94A3B8}
+@media (max-width:900px){.ax-arrc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1647,7 +1661,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v27.1</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v27.2</span></div>
     </div>
   </aside>
 
@@ -7113,7 +7127,7 @@ function renderAcMain(){
       <div><div class="ax-crumbs"><span>Ações</span><i>/</i>${par ? `<span class="lnk" data-acsel="${par.id}"><b class="ax-dot" style="background:${par.cor}"></b>${esc(par.nome)}</span><i>/</i>` : ''}<span><b class="ax-dot" style="background:${a.cor}"></b>${esc(a.nome)}</span><i>/</i><span class="cur">${tabN}</span></div>
         <h1 class="ax-name">${par ? `<span class="ax-mtag">${ico('layers', 13)}Micro-ação</span>` : ''}${esc(a.nome)}</h1>
         <div class="ax-meta">${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>${ico('cal', 13)}${per}</span>${respNames(a).length ? `<span class="ax-mresp" data-acact="respPick" title="Trocar responsáveis">${avatars(a)}${esc(respNames(a).join(', '))}<em>${ico('edit', 12)}</em></span>` : `<span class="ax-dlink" data-acact="respPick">${ico('user', 13)}Escolher responsáveis</span>`}<span>${intf(all.length)} OS</span>${kids(a).length ? `<span>${ico('layers', 13)}${kids(a).length} micro-ações</span>` : ''}<span class="ax-dlink" data-actab="sobre">${ico('info', 13)}${a.desc ? 'Ver descrição' : 'Adicionar descrição'}</span></div></div>
-      <div class="ax-topact">${arrHead(a)}<button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
+      <div class="ax-topact"><button class="axb" data-acact="arr">${ico('cash')}Lançar valor por local</button><button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
     </div>
     <div class="ax-filters" ${['config', 'bi', 'sobre', 'local'].includes(UI.acTab) || (UI.acTab === 'prod' && UI.prodTab === 'cls') ? 'style="display:none"' : ''}>
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
@@ -7139,7 +7153,7 @@ function renderAcBody(rows, s){
   if(UI.acTab === 'loc') return renderLoc(B, rows);
   if(UI.acTab === 'bi') return renderBI(B);
   if(UI.acTab === 'prod') return renderProd(B, rows);
-  const kp = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, 'var(--ink)'], ['Arrecadadas', intf(s.arrecadada), arrTot(cur()) ? brl(arrTot(cur())) + ' lançado' : `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c],
+  const kp = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, 'var(--ink)'], ['Valor arrecadado', brl2(arrTot(cur())), `${arrList(cur()).length} lançamento(s) por local`, '#047857'], ['Arrecadadas', intf(s.arrecadada), `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c],
     ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c], ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c],
     ['Produtividade', prodStat(rows).pct + '%', `${intf(prodStat(rows).p)} produtivas de ${intf(prodStat(rows).v)}`, '#4F46E5'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#111827']];
   const eqG = countBy(fRows('eq'), eqName), dias = new Set(rows.map(dDay).filter(Boolean)).size;
@@ -7153,6 +7167,7 @@ function renderAcBody(rows, s){
       <div class="card ax-c4"><div class="ax-ch"><h3>Por serviço</h3></div>${hbars(countBy(rows, servName), {attr:'data-axserv', sel:F().serv, max:8, tc:1})}</div>
       <div class="card ax-c4"><div class="ax-ch"><h3>Por bairro</h3><span class="sub2">top 10</span></div>${hbars(countBy(rows.filter(r => r.bairro), r => titleCase(clean(r.bairro))), {attr:'data-axbai', sel:F().bairro, max:10})}</div>
       <div class="card ax-c4"><div class="ax-ch"><h3>Horário de execução</h3></div>${hourChart(rows)}</div>
+      <div class="card ax-c12"><div class="ax-ch"><h3>Arrecadação por local</h3><span class="sub2">valores lançados à mão</span><button class="axb sm" data-acact="arr" style="margin-left:auto">${ico('plus', 13)}Lançar valor</button></div>${arrChart(cur())}</div>
       <div class="card ax-c12"><div class="ax-ch"><h3>Produção por dia</h3><span class="sub2">produtivas × não produtivas · <a href="#" data-actab="prod">ver produtividade</a></span></div>${prodDays(rows)}</div>
     </div>`;
 }
@@ -7925,6 +7940,17 @@ function migArr(top){
   rows.forEach(r => { const k = localOf(r)?.id || ''; (g[k] ||= []).push(r); });
   Object.entries(g).forEach(([k, rs]) => { const v = rs.reduce((t, r) => t + (+r.arrMan.valor || 0), 0); if(v > 0) top.arrLoc.push({id:'q' + uidP(), local:k, valor:v, data:rs.map(r => r.arrMan.data).filter(Boolean).sort().pop() || todayISO(), forma:'', obs:`trazido de ${rs.length} OS (lançamentos antigos por OS)`, at:Date.now()}); rs.forEach(r => { r.stMan = 'arrecadada'; delete r.arrMan; }); });
   save();
+}
+// gráfico: arrecadação por local (barras) + por dia
+function arrChart(a){
+  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado ainda. Use <b>Lançar valor</b> para registrar por local.</div>`;
+  const by = {}; L.forEach(x => { const k = x.local || ''; (by[k] ||= {v:0, n:0}); by[k].v += +x.valor || 0; by[k].n++; });
+  const G = Object.entries(by).sort((x, y) => y[1].v - x[1].v), mx = Math.max(...G.map(x => x[1].v), 1), tot = G.reduce((t, x) => t + x[1].v, 0);
+  const days = {}; L.forEach(x => { if(x.data) days[x.data] = (days[x.data] || 0) + (+x.valor || 0); });
+  const ds = Object.keys(days).sort(), dmx = Math.max(...Object.values(days), 1);
+  return `<div class="ax-arrc"><div class="ax-arrbars">${G.map(([k, o]) => { const lc = locs(a).find(l => l.id === k), c = lc ? lc.cor : '#94A3B8';
+      return `<div class="r" ${lc ? `data-locf="${k}" title="Filtrar por este local"` : ''}><span class="t"><i style="background:${c}"></i>${esc(locName(a, k))}</span><span class="b"><i style="width:${o.v / mx * 100}%;background:${c}"></i></span><b>${brl2(o.v)}</b><em>${pct(o.v, tot)}%</em></div>`; }).join('')}</div>
+    ${ds.length > 1 ? `<div class="ax-arrdays">${ds.map(d => `<div data-tip="${fmtD(d)}<br><b>${brl2(days[d])}</b>"><i style="height:${days[d] / dmx * 100}%"></i><span>${fmtDs(d)}</span></div>`).join('')}</div>` : ''}</div>`;
 }
 // total arrecadado no cabeçalho da ação (com a quebra por local)
 function arrHead(a){
