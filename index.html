@@ -1624,7 +1624,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v26.1</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v26.2</span></div>
     </div>
   </aside>
 
@@ -6908,6 +6908,10 @@ function clsOf(res, stOS){
 const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || clsOf(r.res, r.stOS));
 const PST = {p:{l:'Produtiva', c:'#6366F1'}, n:{l:'Não produtiva', c:'#F43F5E'}, x:{l:'Sem visita', c:'#E2E8F0'}};
 const isRep = r => /REPROGRAM/.test(norm(r.stOS));
+// fornecimento/PDE da SABESP tem 10 dígitos — o Excel costuma guardar como número e some com os zeros da frente
+const padPde = v => { const s = String(v ?? '').trim(); return /^\d{1,9}$/.test(s) ? s.padStart(10, '0') : s; };
+const PDEH = /FORNEC|(^|_)PDE($|_)|LIGACAO|MATRICULA/;
+function fixPdes(a){ let n = 0; (a.rows || []).forEach(r => { if(r.pde){ const v = padPde(r.pde); if(v !== r.pde){ r.pde = v; n++; } } if(r.x) for(const h of Object.keys(r.x)) if(PDEH.test(normKey(h))){ const v = padPde(r.x[h]); if(v !== String(r.x[h])){ r.x[h] = v; n++; } } }); return n; }
 // produtivo x não produtivo — classificação por resultado (S.acProd = {RESULTADO_NORMALIZADO: true|false})
 const PRODK = r => norm(r.res) || '(SEM RESULTADO)';
 const prodDefault = k => { if(k === '(SEM RESULTADO)') return null; const c = clsOf(k, ''); return c === 'arrecadada' || c === 'executada'; };
@@ -7021,7 +7025,7 @@ function hourChart(rows){
 /* ---------- render ---------- */
 function renderAcoes(){
   const L = acList();
-  let ch = 0; Object.values(A()).forEach(a => ch += migrate(a)); if(ch) save();
+  let ch = 0; Object.values(A()).forEach(a => ch += migrate(a) + fixPdes(a)); if(ch) save();
   if(UI.acId && !A()[UI.acId]) UI.acId = '';
   if(!UI.acId && L.length) UI.acId = L[0].id;
   renderAcMain(); renderAcSide();
@@ -7311,7 +7315,7 @@ function modalOS(r, keep){
   const grab = () => {
     const os = normOS(String($('afOs').value).replace(/\D/g, '')); if(!os){ $('afOs').focus(); toast('Informe o número da OS'); return null; }
     if(novo && a.rows.some(x => x.os === os)){ toast('Essa OS já está nesta ação — abra e edite na lista'); return null; }
-    return {os, pde:$('afPde').value.trim(), serv:$('afServ').value.trim().toUpperCase(), end:$('afEnd').value.trim().toUpperCase(), num:$('afNum').value.trim(), comp:$('afComp').value.trim(), bairro:$('afBai').value.trim().toUpperCase(),
+    return {os, pde:padPde($('afPde').value.trim()), serv:$('afServ').value.trim().toUpperCase(), end:$('afEnd').value.trim().toUpperCase(), num:$('afNum').value.trim(), comp:$('afComp').value.trim(), bairro:$('afBai').value.trim().toUpperCase(),
       mun:$('afMun').value.trim().toUpperCase(), eq:$('afEq').value.trim(), res:$('afRes').value.trim().toUpperCase(), dtFim:$('afFim').value || '', stOS:$('afSt').value, nota:$('afNota').value.trim()};
   };
   const put = o => { if(novo){ Object.assign(o, {id:uidP(), _v:22, man:1}); a.rows.push(o); } else Object.assign(r, o); };
@@ -7343,10 +7347,10 @@ function parseSheet(sh, force){
     for(const [f, i] of Object.entries(map)){ if(f === 'os') continue; let v = row[i];
       if(f === 'lat' || f === 'lon'){ v = fixCoord(toNum(v)); if(v != null) r[f] = v; continue; }
       if(f === 'coord'){ const c = parseCoord(v); if(c){ r.lat = c[0]; r.lon = c[1]; } continue; }
-      if(DT_F.includes(f)) v = toDT(v); else if(f === 'pde') v = typeof v === 'string' ? clean(v) : toId(v); else v = clean(typeof v === 'number' && f !== 'tss' && f !== 'codRes' ? toId(v) : v);
+      if(DT_F.includes(f)) v = toDT(v); else if(f === 'pde') v = padPde(typeof v === 'string' ? clean(v) : toId(v)); else v = clean(typeof v === 'number' && f !== 'tss' && f !== 'codRes' ? toId(v) : v);
       if(v !== '') r[f] = v; }
     if(r.lat != null && r.lon != null){ if(r.lat < -40 && r.lon > -30){ const t = r.lat; r.lat = r.lon; r.lon = t; } if(!inSP(r.lat, r.lon)){ delete r.lat; delete r.lon; } else nGeo++; } else { delete r.lat; delete r.lon; }
-    for(const [h, i] of extra){ let v = row[i]; if(v === null || v === undefined || v === '') continue; if(v instanceof Date) v = toDT(v); else if(typeof v === 'string') v = clean(v); if(v === '') continue; (r.x ||= {})[h] = v; }
+    for(const [h, i] of extra){ let v = row[i]; if(v === null || v === undefined || v === '') continue; if(v instanceof Date) v = toDT(v); else if(typeof v === 'string') v = clean(v); if(v === '') continue; if(PDEH.test(normKey(h))) v = padPde(typeof v === 'number' ? toId(v) : v); (r.x ||= {})[h] = v; }
     out.push(r);
   }
   return {recs:out, best, molde:best >= 8, labels, nGeo, nCols:heads.filter(Boolean).length};
@@ -7358,7 +7362,7 @@ function mergeInto(a, recs){
     L.sort((x, y) => (x.dtFim || '').localeCompare(y.dtFim || ''));
     for(const n of L){
       const ex = idx.get(os);
-      if(!ex){ const t = S.rows?.[os]; if(t){ n.pde ||= t.forn || ''; } Object.assign(n, {id:uidP(), _v:22}); a.rows.push(n); idx.set(os, n); add++; continue; }
+      if(!ex){ const t = S.rows?.[os]; if(t && !n.pde && t.forn) n.pde = padPde(t.forn); Object.assign(n, {id:uidP(), _v:22}); a.rows.push(n); idx.set(os, n); add++; continue; }
       if(ex.dtFim === n.dtFim && norm(ex.res) === norm(n.res)){ Object.keys(n).forEach(k => { if(n[k] !== '' && n[k] != null) ex[k] = n[k]; }); upd++; continue; }
       const older = (n.dtFim || '') < (ex.dtFim || '');
       const snap = o => ({dtFim:o.dtFim || '', res:o.res || '', eq:o.eq || ''});
@@ -7417,9 +7421,9 @@ function xlsxModelo(){
 }
 // fornecimento: coluna PDE, ou qualquer coluna da planilha com "fornecimento/PDE/ligação" no nome, ou o TOP 40
 function fornOf(r){
-  if(r.pde) return String(r.pde);
-  if(r.x){ for(const [h, v] of Object.entries(r.x)) if(/FORNEC|(^|_)PDE($|_)|LIGACAO|MATRICULA/.test(normKey(h)) && v !== '' && v != null) return String(v); }
-  const t = S.rows?.[r.os]; return t?.forn ? String(t.forn) : '';
+  if(r.pde) return padPde(r.pde);
+  if(r.x){ for(const [h, v] of Object.entries(r.x)) if(PDEH.test(normKey(h)) && v !== '' && v != null) return padPde(v); }
+  const t = S.rows?.[r.os]; return t?.forn ? padPde(t.forn) : '';
 }
 function xlsxExport(){
   const a = cur(), rows = fRows(); if(!a || !rows.length){ toast('Nenhuma OS para exportar'); return; }
