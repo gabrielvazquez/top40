@@ -1624,7 +1624,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 10/12/2026 · v26.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v26.1</span></div>
     </div>
   </aside>
 
@@ -7343,7 +7343,7 @@ function parseSheet(sh, force){
     for(const [f, i] of Object.entries(map)){ if(f === 'os') continue; let v = row[i];
       if(f === 'lat' || f === 'lon'){ v = fixCoord(toNum(v)); if(v != null) r[f] = v; continue; }
       if(f === 'coord'){ const c = parseCoord(v); if(c){ r.lat = c[0]; r.lon = c[1]; } continue; }
-      if(DT_F.includes(f)) v = toDT(v); else if(f === 'pde') v = toId(v); else v = clean(typeof v === 'number' && f !== 'tss' && f !== 'codRes' ? toId(v) : v);
+      if(DT_F.includes(f)) v = toDT(v); else if(f === 'pde') v = typeof v === 'string' ? clean(v) : toId(v); else v = clean(typeof v === 'number' && f !== 'tss' && f !== 'codRes' ? toId(v) : v);
       if(v !== '') r[f] = v; }
     if(r.lat != null && r.lon != null){ if(r.lat < -40 && r.lon > -30){ const t = r.lat; r.lat = r.lon; r.lon = t; } if(!inSP(r.lat, r.lon)){ delete r.lat; delete r.lon; } else nGeo++; } else { delete r.lat; delete r.lon; }
     for(const [h, i] of extra){ let v = row[i]; if(v === null || v === undefined || v === '') continue; if(v instanceof Date) v = toDT(v); else if(typeof v === 'string') v = clean(v); if(v === '') continue; (r.x ||= {})[h] = v; }
@@ -7415,11 +7415,17 @@ function xlsxModelo(){
   sh.freeze = {row:1, col:0};
   download(B.toBlob(), 'Modelo_Execucoes_Acao.xlsx'); toast('Planilha modelo baixada (mesmo molde de Execuções)');
 }
+// fornecimento: coluna PDE, ou qualquer coluna da planilha com "fornecimento/PDE/ligação" no nome, ou o TOP 40
+function fornOf(r){
+  if(r.pde) return String(r.pde);
+  if(r.x){ for(const [h, v] of Object.entries(r.x)) if(/FORNEC|(^|_)PDE($|_)|LIGACAO|MATRICULA/.test(normKey(h)) && v !== '' && v != null) return String(v); }
+  const t = S.rows?.[r.os]; return t?.forn ? String(t.forn) : '';
+}
 function xlsxExport(){
   const a = cur(), rows = fRows(); if(!a || !rows.length){ toast('Nenhuma OS para exportar'); return; }
   const B = new XlsxBook(), s = stat(rows), now = new Date();
   const cols = [
-    {h:'OS', w:13, v:r => osD(r.os), b:1}, {h:'PDE', w:12, v:r => r.pde || '', c:1}, {h:'Serviço', w:28, v:r => servName(r)}, {h:'Endereço', w:30, v:r => addrTxt(r)},
+    {h:'OS', w:13, v:r => osD(r.os), b:1}, {h:'Fornecimento (PDE)', w:16, v:r => fornOf(r), c:1}, {h:'Serviço', w:28, v:r => servName(r)}, {h:'Endereço', w:30, v:r => addrTxt(r)},
     {h:'Bairro', w:16, v:r => titleCase(clean(r.bairro))}, {h:'Local', w:20, v:r => localOf(r)?.nome || ''}, {h:'Equipe', w:26, v:r => eqName(r)}, {h:'Resultado', w:30, v:r => titleCase(clean(r.res)), t:'wrap'},
     {h:'Situação', w:14, v:r => AST[stOf(r)].l, c:1}, {h:'Produtiva', w:11, v:r => isProd(r) === true ? 'Sim' : isProd(r) === false ? 'Não' : '', c:1}, {h:'Status da OS', w:13, v:r => r.stOS || '', c:1}, {h:'Fim da execução', w:15, v:r => dtTxt(r.dtFim), c:1},
     {h:'Tempo efetivo', w:11, v:r => tefTxt(r.tEf), c:1}, {h:'Visitas', w:8, v:r => (r.prev || []).length + 1, c:1}, {h:'Arrecadado (manual)', w:14, v:r => arrV(r) || '', t:'money'},
