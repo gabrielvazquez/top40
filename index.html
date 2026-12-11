@@ -1691,6 +1691,28 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 
 .ax-fx{container-type:inline-size}
 @container (max-width:400px){.ax-donut{flex-direction:column;gap:10px}.ax-donut .ax-leg{width:100%}}
+
+/* v30 · roscas alinhadas + 6 caixinhas sem microtexto */
+.ax-k6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.ax-k6>div{border-right:1px solid var(--axl)!important;border-bottom:none!important;padding:18px 18px 16px!important}
+.ax-k6>div:last-child{border-right:none!important}
+.ax-k6 b{font-size:clamp(20px,1.6vw,27px)!important;margin:6px 0 0!important;overflow:visible!important;text-overflow:clip!important}
+.axd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;width:100%}
+.axd-ring{position:relative;width:200px;height:200px;flex:0 0 auto}
+.axd-ring svg{width:100%;height:100%;display:block}
+.axd-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.axd-c b{font-size:24px;font-weight:700;color:#0F172A;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.axd-c span{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+.axd-leg{display:flex;flex-direction:column;gap:2px;min-width:0}
+.axd-r{display:grid;grid-template-columns:10px minmax(0,1fr) auto 44px;gap:10px;align-items:center;border:none;background:none;padding:8px 10px;border-radius:8px;text-align:left;font-size:13px;color:#334155;cursor:pointer}
+.axd-r:hover{background:#F8FAFC}.axd-r.on{background:#EEF2FF}
+.axd-r i{width:10px;height:10px;border-radius:3px}
+.axd-r .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.axd-r b{font-weight:650;color:#0F172A;font-variant-numeric:tabular-nums;text-align:right}
+.axd-r em{font-style:normal;font-size:12px;color:#94A3B8;text-align:right;font-variant-numeric:tabular-nums}
+.axd-r.zero{opacity:.45}
+@container (max-width:640px){.axd{grid-template-columns:1fr;justify-items:center;gap:16px}.axd-ring{width:180px;height:180px}.axd-leg{width:100%}}
+@media (max-width:1280px){.ax-k6{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ax-k6>div:nth-child(3n){border-right:none!important}.ax-k6>div:nth-child(-n+3){border-bottom:1px solid var(--axl)!important}}
 </style>
 </head>
 <body>
@@ -1727,7 +1749,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v29.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v30.0</span></div>
     </div>
   </aside>
 
@@ -7070,6 +7092,22 @@ function stat(rows){
 }
 
 /* ---------- gráficos (estilo próprio das Ações) ---------- */
+// rosca limpa: anel em SVG + número central em HTML (alinhado de verdade) + legenda em grade
+function ring(parts, big, small, opt = {}){
+  const tot = parts.reduce((t, p) => t + (+p.v || 0), 0);
+  if(!tot) return `<div class="ax-empty">${opt.empty || 'Sem dados'}</div>`;
+  const R = 80, C = 2 * Math.PI * R, live = parts.filter(p => p.v > 0), gap = live.length > 1 ? 1.6 : 0; let off = 0;
+  const segs = live.map(p => { const L = p.v / tot * C; const el = `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${p.c}" stroke-width="24" stroke-dasharray="${Math.max(L - gap, .5)} ${C}" stroke-dashoffset="${-off}" ${p.attr || ''} data-tip="${esc(p.label)}: <b>${p.txt}</b> (${pct(p.v, tot)}%)" style="cursor:${p.attr ? 'pointer' : 'default'}"/>`; off += L; return el; }).join('');
+  return `<div class="axd"><div class="axd-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="#F1F5F9" stroke-width="24"/><g transform="rotate(-90 100 100)">${segs}</g></svg><div class="axd-c"><b>${big}</b><span>${small}</span></div></div>
+    <div class="axd-leg">${parts.map(p => `<button class="axd-r ${p.on ? 'on' : ''} ${p.v ? '' : 'zero'}" ${p.attr || ''}><i style="background:${p.c}"></i><span class="l">${esc(p.label)}</span><b>${p.txt}</b><em>${pct(p.v, tot)}%</em></button>`).join('')}</div></div>`;
+}
+function arrRing(a){
+  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado. Use <b>Lançar valor por local</b>, no topo.</div>`;
+  const by = {}; L.forEach(x => { const k = x.local || ''; by[k] = (by[k] || 0) + (+x.valor || 0); });
+  const G = Object.entries(by).sort((x, y) => y[1] - x[1]), tot = G.reduce((t, x) => t + x[1], 0);
+  const parts = G.map(([k, v]) => { const lc = locs(a).find(l => l.id === k); return {label:locName(a, k), v, c:lc ? lc.cor : '#94A3B8', txt:brl2(v), attr:lc ? `data-locf="${k}"` : '', on:UI.acF.local === k}; });
+  return ring(parts, brl(tot), 'arrecadado', {});
+}
 // gráfico de colunas em HTML: ocupa toda a largura e altura do quadro, sem distorcer texto
 function colChart(items, opt = {}){
   if(!items.length) return '<div class="ax-empty">Sem dados</div>';
@@ -7221,16 +7259,17 @@ function renderAcBody(rows, s){
     ['Produtividade', prodStat(rows).pct + '%', `${intf(prodStat(rows).p)} produtivas de ${intf(prodStat(rows).v)}`, '#4F46E5'], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#111827']];
   const eqG = countBy(fRows('eq'), eqName), dias = new Set(rows.map(dDay).filter(Boolean)).size;
   const tm = rows.map(r => tefMin(r.tEf)).filter(v => v != null && v < 600), tmed = tm.length ? Math.round(tm.reduce((a, b) => a + b, 0) / tm.length) : null;
-  const kp8 = [['OS no filtro', intf(s.n), `${intf(s.base)} com resultado`, '#0F172A'], ['Valor arrecadado', brl2(arrTot(cur())), `${arrList(cur()).length} lançamento(s)`, '#0F172A'],
-    ['Arrecadadas', intf(s.arrecadada), `${pct(s.arrecadada, s.base)}% das visitadas`, AST.arrecadada.c], ['Executadas', intf(s.executada), `${pct(s.executada, s.base)}% das visitadas`, AST.executada.c],
-    ['Não executadas', intf(s.nao_executada), `${pct(s.nao_executada, s.base)}% das visitadas`, AST.nao_executada.c], ['Reprogramáveis', intf(s.rep), 'podem voltar à rua', '#64748B'],
-    ['Produtividade', prodStat(rows).pct + '%', `${intf(prodStat(rows).p)} produtivas`, PST.p.c], ['Efetividade', s.ef + '%', 'arrecadadas + executadas', '#0F172A']];
-  B.innerHTML = descCard(cur()) + microGrid(cur()) + `<div class="ax-kpis ax-k8">${kp8.map(([l, v, sub, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b><span>${sub}</span></div>`).join('')}</div>
+  const ps0 = prodStat(rows);
+  const kp6 = [['OS no filtro', intf(s.n), '#0F172A'], ['Valor arrecadado', brl2(arrTot(cur())), '#0F172A'], ['Arrecadadas', intf(s.arrecadada), AST.arrecadada.c],
+    ['Executadas', intf(s.executada), AST.executada.c], ['Não executadas', intf(s.nao_executada), AST.nao_executada.c], ['Produtividade', ps0.pct + '%', PST.p.c]];
+  const sts = stat(fRows('st'));
+  const resParts = AORD.filter(k => sts[k] || k !== 'pendente').map(k => ({label:AST[k].l, v:sts[k], c:AST[k].c, txt:intf(sts[k]), attr:`data-axst="${k}"`, on:F().st === k}));
+  B.innerHTML = descCard(cur()) + microGrid(cur()) + `<div class="ax-kpis ax-k6">${kp6.map(([l, v, c]) => `<div style="--c:${c}"><small><i></i>${l}</small><b>${v}</b></div>`).join('')}</div>
     <div class="ax-grid ax-eq">
-      <div class="card ax-c5 ax-fx ax-h1"><div class="ax-ch"><h3>Resultado das OS</h3><span class="sub2">clique para filtrar</span></div><div class="ax-fill">${donut(stat(fRows('st')))}</div></div>
-      <div class="card ax-c7 ax-fx ax-h1"><div class="ax-ch"><h3>Execuções por dia</h3><span class="sub2">${dias > 1 ? `${dias} dias · média ${Math.round(rows.filter(dDay).length / dias)} OS/dia` : 'um dia só — por hora'}${tmed != null ? ` · ${tmed} min por OS` : ''}</span></div><div class="ax-fill">${daysChart(rows)}</div></div>
-      <div class="card ax-c7 ax-fx ax-h1"><div class="ax-ch"><h3>Produção</h3><span class="sub2">produtivas × não produtivas · <a href="#" data-actab="prod">ver produtividade</a></span></div><div class="ax-fill">${prodDays(rows)}</div></div>
-      <div class="card ax-c5 ax-fx ax-h1"><div class="ax-ch"><h3>Arrecadação por local</h3></div><div class="ax-fill top">${arrChart(cur())}</div></div>
+      <div class="card ax-c6 ax-fx ax-h1"><div class="ax-ch"><h3>Resultado das OS</h3><span class="sub2">clique para filtrar</span></div><div class="ax-fill">${ring(resParts, intf(sts.n), 'OS')}</div></div>
+      <div class="card ax-c6 ax-fx ax-h1"><div class="ax-ch"><h3>Arrecadação por local</h3><span class="sub2">clique para filtrar</span></div><div class="ax-fill">${arrRing(cur())}</div></div>
+      <div class="card ax-c6 ax-fx ax-h1"><div class="ax-ch"><h3>Execuções por dia</h3><span class="sub2">${dias > 1 ? `${dias} dias` : 'por hora'}</span></div><div class="ax-fill">${daysChart(rows)}</div></div>
+      <div class="card ax-c6 ax-fx ax-h1"><div class="ax-ch"><h3>Produção</h3><span class="sub2"><a href="#" data-actab="prod">ver produtividade</a></span></div><div class="ax-fill">${prodDays(rows)}</div></div>
       <div class="card ax-c6 ax-fx"><div class="ax-ch"><h3>Por equipe</h3><span class="sub2">OS · efetividade</span></div>${hbars(eqG, {attr:'data-axeq', sel:F().eq, ef:1, max:10})}</div>
       <div class="card ax-c6 ax-fx"><div class="ax-ch"><h3>Principais resultados</h3><span class="sub2">clique para buscar</span></div>${resChart(rows)}</div>
       <div class="card ax-c4 ax-fx ax-h2"><div class="ax-ch"><h3>Por serviço</h3></div>${hbars(countBy(rows, servName), {attr:'data-axserv', sel:F().serv, max:8, tc:1})}</div>
