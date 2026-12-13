@@ -1772,6 +1772,20 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .du-tbl td.gcc{width:48px}
 .du-tbl th .ps i{display:none}.du-tbl th:hover .ps i{display:inline}
 .du-tbl .du-ub{font-size:10.5px;padding:1px 6px}
+.pl-f{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-top:16px}
+.pl-f .field{margin:0}.pl-f select{width:100%}
+.pl-lbl{font-size:12px;color:var(--ink2);margin:14px 0 6px}
+.pl-st{display:flex;flex-wrap:wrap;gap:6px}
+.pl-st button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);display:inline-flex;align-items:center;gap:6px;color:var(--ink3)}
+.pl-st button i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.pl-st button em{font-style:normal;font-weight:600}
+.pl-st button.on{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}.pl-st button.on i{background:var(--c)}
+.pl-opts{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-size:13px;color:var(--ink2)}.pl-opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.pl-pv{border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.pl-pvh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--soft);font-size:12px;color:var(--ink3)}.pl-pvh b{font-size:13px;color:var(--ink)}
+.pl-pv textarea{display:block;width:100%;box-sizing:border-box;height:240px;border:0;resize:vertical;padding:10px 12px;font:500 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fff;outline:none}
+#plCopy:disabled{opacity:.45;cursor:default}
+@media (max-width:640px){.pl-f{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1808,7 +1822,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.3</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.4</span></div>
     </div>
   </aside>
 
@@ -5333,7 +5347,7 @@ function teamMain(k, d, list){
       <div><span>Sem endereço</span><b style="${rt.noC ? 'color:#A26300' : ''}">${rt.noC}</b></div></div>
     ${pdaBar(k, d)}
     <div class="du-acts">
-      <button class="btn sm dark" data-duact="os">⧉ Copiar OS</button><button class="btn sm ghost" data-duact="txt">Copiar texto</button>
+      <button class="btn sm dark" data-duact="os">⧉ Copiar OS</button><button class="btn sm ghost" data-plista="1" title="Lista de OS (uma embaixo da outra) com filtros para copiar">☰ Lista</button><button class="btn sm ghost" data-duact="txt">Copiar texto</button>
       <button class="btn sm ghost" data-duact="opt" title="Reordena as paradas para a menor distância (linha reta)">↯ Otimizar ordem</button>${undo ? `<button class="btn sm soft" data-duact="undo">Desfazer ordem</button>` : ''}
       <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="pop" title="Abre o mapa numa janela separada — arraste para o outro monitor">${POPW && !POPW.closed ? '⧉ Mapa em outra janela' : '⧉ Abrir em outra janela'}</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
       <label class="pm-opt" title="Mostra no mapa as OS ainda não programadas (cinza), as liberadas para reprogramar (azul) e as sinalizadas (amarelo)"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label>
@@ -5359,7 +5373,7 @@ function allMain(d, by, keys){
   const g = gcStat(rows), kmTot = withOs.reduce((s, k) => s + routeOf(by[k], k).km, 0), noC = rows.filter(r => !ptOf(r)).length, deb = rows.reduce((s, r) => s + (r.debTotal || 0), 0);
   const head = `<div class="du-h"><div><h2>Todas as equipes</h2><div class="who">${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)} · ${withOs.length} equipes</div></div></div>
     <div class="du-kpis"><div><span>OS</span><b>${rows.length}</b></div><div><span>Débito</span><b>${brlK(deb)}</b></div><div><span>Rota total</span><b>${kmFmt(kmTot)}</b></div>${gcKpi(g)}<div><span>Sem endereço</span><b style="${noC ? 'color:#A26300' : ''}">${noC}</b></div></div>
-    <div class="du-acts"><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="pop" title="Abre o mapa numa janela separada — arraste para o outro monitor">${POPW && !POPW.closed ? '⧉ Mapa em outra janela' : '⧉ Abrir em outra janela'}</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+    <div class="du-acts"><button class="btn sm dark" data-plista="1" title="Lista de OS (uma embaixo da outra) com filtros para copiar">☰ Lista</button><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="pop" title="Abre o mapa numa janela separada — arraste para o outro monitor">${POPW && !POPW.closed ? '⧉ Mapa em outra janela' : '⧉ Abrir em outra janela'}</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
       ${S.pmBase?.lat != null ? `<span class="sub2">⌂ Ponto padrão (equipes sem ponto próprio)</span><button class="btn sm soft" data-pmact="base">${UI.pmPick ? 'Clique no mapa…' : 'Mudar'}</button><button class="btn sm ghost" data-pmact="nobase">Remover</button>` : `<button class="btn sm ghost" data-pmact="base" title="Usado pelas duplas que não têm ponto de partida próprio">${UI.pmPick ? 'Clique no mapa…' : '⌂ Ponto padrão p/ todas'}</button>`}</div>`;
   if(!rows.length) return head + `<div class="du-none">Nada programado em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pt="fila">Escolher OS em “A programar”</button></div>`;
   return head + `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>Equipe</th><th>PDA</th><th style="text-align:right">OS</th><th style="text-align:right">Débito</th><th class="hc">Rota</th><th>GeoCall</th></tr></thead><tbody>
@@ -5553,6 +5567,58 @@ function progSort(k){
   toast(`Ordem por ${PSORT[k].l} ${PSORT[k].num ? (dir < 0 ? '(maior → menor)' : '(menor → maior)') : (dir > 0 ? 'A → Z' : 'Z → A')} · use “Desfazer” para voltar`);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-psort]'); if(!b) return; e.stopPropagation(); e.preventDefault(); progSort(b.dataset.psort); }, true);
+
+
+/* ---------- LISTA: copiar OS uma embaixo da outra, com filtros ---------- */
+UI.plst = {st:{ok:1, '':1, nl:1, fe:1}, uni:'', sep:true, withUni:false, ord:'rota'};
+const PL_ST = [['ok', '✓ Programadas', '#0E7A55'], ['', 'Pendentes', '#6B6B76'], ['nl', '! Não lista', '#A26300'], ['fe', '✕ Fechadas', '#B42318']];
+function progListModal(){
+  const d = UI.pdate, by = dayIdx(d), keys = teamKeys(by).filter(k => by[k]?.length), F = UI.plst;
+  let team = UI.pduo && by[UI.pduo]?.length ? UI.pduo : '';
+  const allRows = keys.flatMap(k => by[k]);
+  const unis = [...new Set(allRows.map(r => locOf(r)?.unidade || '').filter(Boolean))].sort();
+  openModal(`<div class="pl">
+    <h3>Lista de OS</h3><div class="msub">${DOW[new Date(d + 'T12:00').getDay()]}, ${fmtD(d)} · uma OS por linha, pronta para colar</div>
+    <div class="pl-f">
+      <div class="field"><label>Equipe</label><select id="plTeam"><option value="">Todas as equipes (${allRows.length})</option>${keys.map(k => `<option value="${esc(k)}" ${k === team ? 'selected' : ''}>${esc(alvoNome(k))} (${by[k].length})</option>`).join('')}</select></div>
+      <div class="field"><label>Unidade</label><select id="plUni"><option value="">Todas</option>${unis.map(u => `<option value="${esc(u)}" ${F.uni === u ? 'selected' : ''}>${esc(uniAbbr(u))} · ${esc(uniName(u))}</option>`).join('')}<option value="__none" ${F.uni === '__none' ? 'selected' : ''}>Sem unidade</option></select></div>
+      <div class="field"><label>Ordem</label><select id="plOrd"><option value="rota" ${F.ord === 'rota' ? 'selected' : ''}>Ordem da rota</option><option value="os" ${F.ord === 'os' ? 'selected' : ''}>Número da OS</option><option value="uni" ${F.ord === 'uni' ? 'selected' : ''}>Unidade</option></select></div>
+    </div>
+    <div class="pl-lbl">Situação no GeoCall</div>
+    <div class="pl-st" id="plSt"></div>
+    <div class="pl-opts"><label><input type="checkbox" id="plWithUni" ${F.withUni ? 'checked' : ''}> Mostrar a unidade ao lado da OS</label><label id="plSepW"><input type="checkbox" id="plSep" ${F.sep ? 'checked' : ''}> Separar por equipe (nome da equipe antes das OS)</label></div>
+    <div class="pl-pv"><div class="pl-pvh"><b id="plN"></b><span>Prévia</span></div><textarea id="plTxt" readonly spellcheck="false"></textarea></div>
+    <div class="mfoot"><button class="btn soft" id="mCancel">Fechar</button><button class="btn dark" id="plCopy">⧉ Copiar lista</button></div></div>`);
+  const cnt = st => (team ? by[team] : allRows).filter(r => gcState(r) === st && uniOk(r)).length;
+  const uniOk = r => !F.uni || (F.uni === '__none' ? !locOf(r)?.unidade : locOf(r)?.unidade === F.uni);
+  const build = () => {
+    const ks = team ? [team] : keys, blocks = []; let n = 0;
+    ks.forEach(k => {
+      let L = by[k].filter(r => F.st[gcState(r)] && uniOk(r));
+      if(F.ord === 'os') L = [...L].sort((a, b) => osD(a.os).localeCompare(osD(b.os), 'pt-BR', {numeric:true}));
+      if(F.ord === 'uni') L = [...L].sort((a, b) => uniAbbr(locOf(a)?.unidade || '~').localeCompare(uniAbbr(locOf(b)?.unidade || '~')) || (a.prog.ordem || 0) - (b.prog.ordem || 0));
+      if(!L.length) return; n += L.length;
+      const lines = L.map(r => osD(r.os) + (F.withUni && locOf(r)?.unidade ? ' - ' + uniAbbr(locOf(r).unidade) : ''));
+      blocks.push(!team && F.sep ? alvoNome(k) + '\n' + lines.join('\n') : lines.join('\n'));
+    });
+    return {txt:blocks.join(!team && F.sep ? '\n\n' : '\n'), n};
+  };
+  const draw = () => {
+    $('plSt').innerHTML = PL_ST.map(([k, l, c]) => `<button data-plst="${k}" class="${F.st[k] ? 'on' : ''}" style="--c:${c}"><i></i>${l} <em>${cnt(k)}</em></button>`).join('');
+    $('plSepW').style.display = team ? 'none' : '';
+    const b = build(); $('plTxt').value = b.txt; $('plN').textContent = `${b.n} ${b.n === 1 ? 'OS' : 'OS'}`; $('plCopy').disabled = !b.n;
+  };
+  $('plTeam').onchange = e => { team = e.target.value; draw(); };
+  $('plUni').onchange = e => { F.uni = e.target.value; draw(); };
+  $('plOrd').onchange = e => { F.ord = e.target.value; draw(); };
+  $('plWithUni').onchange = e => { F.withUni = e.target.checked; draw(); };
+  $('plSep').onchange = e => { F.sep = e.target.checked; draw(); };
+  $('plSt').onclick = e => { const b = e.target.closest('[data-plst]'); if(!b) return; const k = b.dataset.plst; F.st[k] = F.st[k] ? 0 : 1; draw(); };
+  $('mCancel').onclick = closeModal;
+  $('plCopy').onclick = () => { const b = build(); if(!b.n) return; copy(`${b.n} OS`, $('plCopy'), b.txt); };
+  draw();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-plista]'); if(!b) return; e.stopPropagation(); progListModal(); }, true);
 
 /* ---------- desenho da tela ---------- */
 function renderProg(){
