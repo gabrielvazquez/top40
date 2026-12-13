@@ -1786,6 +1786,17 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .pl-pv textarea{display:block;width:100%;box-sizing:border-box;height:240px;border:0;resize:vertical;padding:10px 12px;font:500 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fff;outline:none}
 #plCopy:disabled{opacity:.45;cursor:default}
 @media (max-width:640px){.pl-f{grid-template-columns:1fr}}
+.gci-k{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.gci-k span{font-size:11.5px;color:var(--ink2)}.gci-k b{font-size:20px;font-weight:600}
+.gci-g{display:flex;flex-direction:column;gap:8px}
+.gci-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;align-items:end;border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.gci-row.need{border-color:#F5C27A;background:#FFFBF2}
+.gci-n{display:flex;flex-direction:column;gap:2px;align-self:center}.gci-n b{font-size:13.5px}.gci-n span{font-size:12px;color:var(--ink2)}.gci-n em{font-style:normal;color:#0E7A55;font-weight:600}
+.gci-s{display:flex;flex-direction:column;gap:4px}.gci-s label{font-size:11px;color:var(--ink3)}.gci-s select{border:1px solid var(--line2);border-radius:9px;padding:7px 8px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.gci-ok{font-size:12px;color:#0E7A55;align-self:center}
+.gci-opt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2);margin-top:12px;cursor:pointer}
+.gci .mfoot{align-items:center}.gci-w{flex:1;font-size:12.5px;color:#A26300}
+#gciOk:disabled{opacity:.45;cursor:default}
+@media (max-width:700px){.gci-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1822,7 +1833,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.4</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.5</span></div>
     </div>
   </aside>
 
@@ -2109,6 +2120,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
         <div class="spacer"></div>
         <button class="btn dark sm" id="pCopyOs" title="Copia os números de todas as OS programadas no dia, um por linha">⧉ Copiar OS do dia</button>
         <button class="btn ghost sm" id="pCopyAll" title="Texto completo por equipe (WhatsApp/e-mail)">Copiar texto do dia</button>
+        <button class="btn ghost sm" id="pGcImp" title="Importa o CSV gerado pelo GeoCall (OS; Resultado; PDA; Dia) e já programa as OS">⇪ Importar do GeoCall</button><input type="file" id="pGcFile" accept=".csv,.txt" multiple hidden>
         <button class="btn blue sm" id="pExport">Exportar programação</button>
       </div>
       <div class="pg2">
@@ -5619,6 +5631,110 @@ function progListModal(){
   draw();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-plista]'); if(!b) return; e.stopPropagation(); progListModal(); }, true);
+
+
+/* ---------- importar a programação feita no GeoCall (CSV: OS;Resultado;PDA;Dia) ---------- */
+const GCI_STOP = new Set(['PRIMARIZACAO','PDA','DE','DA','DO','DOS','DAS','E','CONTA','EQUIPE','SABESP']);
+const gciTok = x => norm(x).split(' ').filter(t => t.length > 1 && !GCI_STOP.has(t));
+function gciMatchPda(name){
+  if(!name) return {id:'', how:''};
+  const al = (S.pdaAlias ||= {})[norm(name)]; if(al && pdaById(al)) return {id:al, how:'usado antes'};
+  const ct = gciTok(name); let best = null, tie = false;
+  pdasArr().forEach(p => { const pt = gciTok(p.nome + ' ' + (p.login || '')); if(!pt.length) return;
+    const m = pt.filter(t => ct.includes(t)).length, sc = m / pt.length + m * 0.01; if(m === 0) return;
+    if(!best || sc > best.sc + 1e-9){ best = {p, sc}; tie = false; } else if(Math.abs(sc - best.sc) < 1e-9) tie = true; });
+  return best && best.sc >= 0.5 && !tie ? {id:best.p.id, how:'nome parecido'} : {id:'', how:''};
+}
+function gciParse(txt){
+  txt = txt.replace(/^﻿/, ''); const lines = txt.split(/\r?\n/).filter(l => l.trim());
+  if(!lines.length) return null; const sep = lines[0].includes(';') ? ';' : lines[0].includes('\t') ? '\t' : ',';
+  const H = lines[0].split(sep).map(norm), iOS = H.findIndex(h => h === 'OS' || h === 'ID OS' || h === 'NUMERO OS'), iR = H.findIndex(h => /RESULTADO|SITUACAO|STATUS/.test(h)), iP = H.findIndex(h => /PDA/.test(h)), iD = H.findIndex(h => /^DIA|DATA/.test(h));
+  if(iOS < 0 || iR < 0) return null;
+  return lines.slice(1).map(l => { const c = l.split(sep).map(x => x.trim().replace(/^"|"$/g, ''));
+    const m = String(c[iD] || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/) || String(c[iD] || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+    const dia = m ? (m[3].length === 4 ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : `${m[1]}-${m[2]}-${m[3]}`) : '';
+    return {os:c[iOS], res:norm(c[iR]), resRaw:c[iR], pda:iP >= 0 ? c[iP] : '', dia}; }).filter(x => x.os);
+}
+async function gciReadFile(f){
+  const buf = await f.arrayBuffer(); let t = new TextDecoder('utf-8').decode(buf);
+  if(t.includes('�')) t = new TextDecoder('windows-1252').decode(buf); return t;
+}
+async function gciFiles(files){
+  let recs = [], names = [];
+  for(const f of files){ const p = gciParse(await gciReadFile(f)); if(p){ recs = recs.concat(p); names.push(f.name); } else toast(`${f.name}: não parece o CSV do GeoCall (OS;Resultado;PDA;Dia)`); }
+  if(recs.length) gciModal(recs, names);
+}
+function gciModal(recs, names){
+  const byK = {}; rowsArr().forEach(r => byK[k10(r.os)] = r);
+  const seen = new Set(); recs = recs.filter(x => { const k = k10(x.os); if(seen.has(k)) return false; seen.add(k); return true; });
+  const it = recs.map(x => { const r = byK[k10(x.os)], prog = /PROGRAMAD/.test(x.res) && x.dia;
+    return {...x, r, prog, nl:/NAO LOCALIZ|NAO ENCONTR/.test(x.res)}; });
+  const groups = {}; it.filter(x => x.prog && x.r).forEach(x => { (groups[x.pda] ||= {name:x.pda, items:[]}).items.push(x); });
+  const G = Object.values(groups);
+  G.forEach(g => { const m = gciMatchPda(g.name); g.pdaId = m.id; g.how = m.how;
+    const d0 = g.items[0].dia, needT = g.items.filter(x => !x.r.prog).length; g.needT = needT;
+    g.team = Object.keys(S.progPda || {}).filter(k => k.startsWith(d0 + '|') && S.progPda[k] === g.pdaId).map(k => k.split('|')[1])[0]
+      || (g.pdaId ? alvos().map(a => a.key).find(k => lastPdaFor(k, d0 + 'Z') === g.pdaId) : '') || ''; });
+  const nProg = it.filter(x => x.prog && x.r).length, nNl = it.filter(x => x.nl).length, nFora = it.filter(x => !x.r).length, nOutro = it.filter(x => x.r && !x.prog && !x.nl).length;
+  let markNl = false;
+  const shortName = n => String(n || '').replace(/^\s*PRIMARIZA[ÇC][ÃA]O\s*-\s*/i, '');
+  openModal(`<div class="gci"><h3>Importar programação do GeoCall</h3><div class="msub">${names.map(esc).join(', ')} · ${recs.length} OS no arquivo</div>
+    <div class="li-k" style="margin-top:14px"><div class="gci-k"><span>Programadas</span><b style="color:#0E7A55">${nProg}</b></div><div class="gci-k"><span>Não localizadas</span><b style="color:${nNl ? '#A26300' : 'inherit'}">${nNl}</b></div><div class="gci-k"><span>Outros resultados</span><b>${nOutro}</b></div><div class="gci-k"><span>Fora do TOP 40</span><b style="color:${nFora ? '#B42318' : 'inherit'}">${nFora}</b></div></div>
+    ${G.length ? `<div class="li-sec">PDA usado no GeoCall</div><div class="gci-g">${G.map((g, i) => `<div class="gci-row ${g.pdaId ? '' : 'need'}" data-g="${i}">
+      <div class="gci-n"><b>${esc(titleCase(shortName(g.name)) || '(sem PDA no arquivo)')}</b><span>${g.items.length} OS · ${[...new Set(g.items.map(x => fmtD(x.dia)))].join(', ')}${g.how ? ` · <em>${g.how === 'usado antes' ? 'associado antes' : 'encontrado pelo nome'}</em>` : ''}</span></div>
+      <div class="gci-s"><label>PDA no painel</label><select data-gpda="${i}"><option value="">${g.pdaId ? '' : 'Escolha o PDA…'}</option>${pdasArr().map(p => `<option value="${p.id}" ${p.id === g.pdaId ? 'selected' : ''}>${esc(p.nome)}${p.login ? ' (' + esc(p.login) + ')' : ''}</option>`).join('')}<option value="__new">+ Cadastrar “${esc(titleCase(shortName(g.name)) || 'novo PDA')}”</option></select></div>
+      ${g.needT ? `<div class="gci-s"><label>Equipe (${g.needT} OS ainda sem equipe)</label><select data-gteam="${i}"><option value="">Escolha a equipe…</option>${alvos().map(a => `<option value="${a.key}" ${a.key === g.team ? 'selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></div>` : '<div class="gci-s gci-ok">As OS já estão em equipes do painel</div>'}</div>`).join('')}</div>` : ''}
+    ${nNl ? `<label class="gci-opt"><input type="checkbox" id="gciNl"> Marcar as ${nNl} “não localizadas” como <b>Não lista</b> (só as que já estão programadas no painel)</label>` : ''}
+    <div class="li-sec">OS do arquivo</div>
+    <div class="li-tw" style="max-height:240px"><table class="li-tb"><thead><tr><th>OS</th><th>Resultado</th><th>PDA</th><th>Dia</th><th>No painel</th></tr></thead><tbody>${it.map(x => `<tr><td class="os">${esc(osD(x.os))}</td><td><span class="li-b" style="${x.prog ? 'color:#0E7A55;background:#E7F6EF' : x.nl ? 'color:#A26300;background:#FFF4E0' : 'color:#475569;background:#F1F5F9'}">${esc(x.resRaw ? x.resRaw.charAt(0).toUpperCase() + x.resRaw.slice(1) : '—')}</span></td><td class="mu">${esc(titleCase(shortName(x.pda)) || '—')}</td><td class="mu">${x.dia ? fmtD(x.dia) : '—'}</td><td class="mu">${!x.r ? '<span style="color:#B42318">Não está no TOP 40</span>' : x.r.prog ? `${esc(alvoNome(x.r.prog.alvo))} · ${fmtDs(x.r.prog.data)}${x.prog && x.r.prog.data !== x.dia ? ` → ${fmtDs(x.dia)}` : ''}` : x.prog ? 'Vai entrar na programação' : 'Na fila'}</td></tr>`).join('')}</tbody></table></div>
+    <div class="mfoot"><span class="gci-w" id="gciW"></span><button class="btn soft" id="mCancel">Cancelar</button><button class="btn dark" id="gciOk">Programar ${nProg} OS</button></div></div>`);
+  $('modal').classList.add('wide');
+  const chk = () => { const miss = G.filter(g => !g.pdaId).length, missT = G.filter(g => g.needT && !g.team).length;
+    document.querySelectorAll('.gci-row').forEach(el => { const g = G[+el.dataset.g]; el.classList.toggle('need', !g.pdaId || (g.needT && !g.team)); });
+    $('gciW').textContent = miss ? `Escolha o PDA de ${miss} ${miss === 1 ? 'grupo' : 'grupos'}` : missT ? 'Escolha a equipe das OS que ainda não têm' : '';
+    $('gciOk').disabled = !!(miss || missT) || (!nProg && !markNl); };
+  $('modal').querySelector('.gci').addEventListener('change', e => {
+    const p = e.target.closest('[data-gpda]'), t = e.target.closest('[data-gteam]');
+    if(p){ const g = G[+p.dataset.gpda]; let v = p.value;
+      if(v === '__new'){ const pd = addPda(titleCase(shortName(g.name)) || prompt('Nome do PDA:') || '', '', 'cadastrado pelo CSV do GeoCall'); if(pd){ v = pd.id; save(); [...document.querySelectorAll('[data-gpda]')].forEach(sel => { if(![...sel.options].some(o => o.value === pd.id)) sel.lastElementChild.insertAdjacentHTML('beforebegin', `<option value="${pd.id}">${esc(pd.nome)}</option>`); }); p.value = v; } else { p.value = g.pdaId; v = g.pdaId; } }
+      g.pdaId = v; if(g.needT && !g.team && v){ const tk = alvos().map(a => a.key).find(k => lastPdaFor(k, g.items[0].dia + 'Z') === v); if(tk){ g.team = tk; const ts = document.querySelector(`[data-gteam="${p.dataset.gpda}"]`); if(ts) ts.value = tk; } } }
+    if(t) G[+t.dataset.gteam].team = t.value;
+    if(e.target.id === 'gciNl') markNl = e.target.checked;
+    chk(); });
+  $('mCancel').onclick = closeModal;
+  $('gciOk').onclick = () => {
+    const now = Date.now(), touched = new Set(); let n = 0;
+    G.forEach(g => {
+      if(g.name) (S.pdaAlias ||= {})[norm(g.name)] = g.pdaId;
+      const buckets = {};
+      g.items.forEach(x => { const k = x.r.prog ? x.r.prog.alvo : g.team; if(!k) return; (buckets[k + '|' + x.dia] ||= []).push(x); });
+      Object.entries(buckets).forEach(([kd, L]) => { const [k, d] = kd.split('|');
+        const mv = L.filter(x => !(x.r.prog && x.r.prog.alvo === k && x.r.prog.data === d)).map(x => x.r.os); if(mv.length) assign(mv, k, d);
+        if(!pdaOf(d, k)) (S.progPda ||= {})[d + '|' + k] = g.pdaId;
+        L.forEach(x => { const r = x.r; if(!r.prog) return; delete r.prog.gcs; if(pdaOf(d, k) !== g.pdaId) r.prog.pda = g.pdaId; else delete r.prog.pda;
+          r.prog.gc = now; hist(r, `Programada no GeoCall (${shortName(g.name) || 'PDA'}) · importado do CSV`); n++; });
+        touched.add(kd); });
+    });
+    let nl = 0; if(markNl) it.filter(x => x.nl && x.r?.prog).forEach(x => { delete x.r.prog.gc; x.r.prog.gcs = 'nl'; hist(x.r, 'Não localizada no GeoCall · importado do CSV'); touched.add(x.r.prog.alvo + '|' + x.r.prog.data); nl++; });
+    touched.forEach(kd => { const [k, d] = kd.split('|'); gcSync(k, d); });
+    const days = {}; it.filter(x => x.prog && x.r).forEach(x => days[x.dia] = (days[x.dia] || 0) + 1);
+    const d0 = Object.entries(days).sort((a, b) => b[1] - a[1])[0]?.[0]; if(d0) UI.pdate = d0;
+    const k0 = [...touched][0]?.split('|')[0]; if(k0) UI.pduo = k0;
+    save(); closeModal(); renderAll();
+    toast(`${n} OS programadas pelo GeoCall${nl ? ` · ${nl} não lista` : ''}${d0 ? ' · ' + fmtD(d0) : ''}`);
+  };
+  chk();
+}
+$('pGcImp').onclick = () => $('pGcFile').click();
+$('pGcFile').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if(f.length) gciFiles(f); });
+// arrastar o CSV do GeoCall para qualquer lugar do painel também funciona
+const _hfGci = handleFiles;
+handleFiles = async function(files, forceKind){
+  files = [...files]; const gc = [], rest = [];
+  for(const f of files){ if(/\.(csv|txt)$/i.test(f.name)){ try{ const t = (await gciReadFile(f)).replace(/^﻿/, ''); if(/^OS RESULTADO/.test(norm(t.split(/\r?\n/)[0]))){ gc.push(f); continue; } }catch(e){} } rest.push(f); }
+  if(gc.length){ if(UI.view !== 'programacao') setView('programacao'); await gciFiles(gc); }
+  if(rest.length) return _hfGci(rest, forceKind);
+};
 
 /* ---------- desenho da tela ---------- */
 function renderProg(){
