@@ -1752,6 +1752,11 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 @media (max-width:700px){.li-k{grid-template-columns:repeat(2,1fr)}.li-tool{flex-direction:column;align-items:stretch}.li-tool input{max-width:none;width:auto}}
 .du-popnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink2);background:var(--soft)}
 .du-popnote span{flex:1;min-width:200px}
+.pm-ovl{position:absolute;top:12px;right:12px;z-index:650;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.96);border-radius:12px;padding:5px;box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.pm-ovl:empty{display:none}
+.pm-ovl button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:9px;background:#111827;color:#fff;white-space:nowrap}
+.pm-ovl button:hover{background:#1F2937}.pm-ovl button.ghost{background:#F3F4F6;color:#111827}.pm-ovl button.ghost:hover{background:#E5E7EB}
+.pm-ovl span{font-size:12px;color:#4B5563;padding:0 4px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1788,7 +1793,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.1</span></div>
     </div>
   </aside>
 
@@ -5042,7 +5047,7 @@ function doOptimize(k, d){
   toast(after < before - 0.05 ? `Rota de ${alvoNome(k)}: ${kmFmt(before)} → ${kmFmt(after)}` : `A ordem de ${alvoNome(k)} já era a mais curta`);
   renderProg();
 }
-function undoOrder(){ const u = UI.pmUndo; if(!u) return; u.ord.forEach((os, i) => { if(S.rows[os]?.prog) S.rows[os].prog.ordem = i + 1; }); UI.pmUndo = null; save(); renderProg(); toast('Ordem anterior restaurada'); }
+function undoOrder(){ const u = UI.pmUndo; if(!u) return; if(u.multi){ u.multi.forEach(x => x.ord.forEach((os, i) => { if(S.rows[os]?.prog) S.rows[os].prog.ordem = i + 1; })); UI.pmUndo = null; save(); renderProg(); toast('Ordem anterior restaurada'); return; } u.ord.forEach((os, i) => { if(S.rows[os]?.prog) S.rows[os].prog.ordem = i + 1; }); UI.pmUndo = null; save(); renderProg(); toast('Ordem anterior restaurada'); }
 function gmapsRoute(list){
   const pts = list.map(ptOf).filter(Boolean); const bb = baseFor(list[0]?.prog?.alvo); if(bb) pts.unshift(bb);
   if(!pts.length){ toast('Nenhuma OS localizada no mapa'); return; }
@@ -5471,6 +5476,40 @@ drawProgMap = function(d, by, keys, pool){
   box.style.display = 'none';
   if(!$('duPopNote')) box.insertAdjacentHTML('beforebegin', `<div class="du-popnote" id="duPopNote"><span>⧉ O mapa está aberto em outra janela — arraste-a para o outro monitor.</span><button class="btn sm ghost" data-duact="popfocus">Mostrar janela</button><button class="btn sm soft" data-duact="popback">Trazer de volta</button></div>`);
   if(PM.pop) drawPopMap(d, by, keys, pool);
+};
+
+
+/* ---------- otimizar rota direto no mapa ---------- */
+function optAllTeams(d){
+  const by = dayIdx(d), multi = []; let before = 0, after = 0, n = 0;
+  Object.keys(by).forEach(k => { const list = colRows(k, d); if(!list.length) return; const nl = optimizeOrder(list); if(!nl) return;
+    const b = routeOf(list).km; multi.push({k, ord:list.map(r => r.os)}); nl.forEach((r, i) => r.prog.ordem = i + 1); before += b; after += routeOf(colRows(k, d)).km; n++; });
+  if(!n){ toast('Precisa de pelo menos 3 OS localizadas no mapa por equipe'); return; }
+  UI.pmUndo = {multi, d}; save(); renderProg();
+  toast(after < before - 0.05 ? `${n} ${n === 1 ? 'equipe' : 'equipes'}: ${kmFmt(before)} → ${kmFmt(after)}` : 'As rotas já estavam na ordem mais curta');
+}
+function pmOptAct(act){
+  const d = UI.pdate, k = UI.pduo;
+  if(act === 'opt'){ if(k) doOptimize(k, d); else optAllTeams(d); }
+  if(act === 'undo') undoOrder();
+}
+function pmOvlHtml(){
+  const d = UI.pdate, k = UI.pduo, u = UI.pmUndo;
+  const canUndo = u && u.d === d && (u.multi ? !k : u.k === k);
+  let km = 0; try{ const by = DAY.d === d ? DAY.by : dayIdx(d); (k ? [k] : Object.keys(by)).forEach(x => { const l = by[x] || []; if(l.length) km += routeOf(l, x).km; }); }catch(e){}
+  return `<button data-pmopt="opt" title="${k ? 'Reordena as OS desta equipe pelo caminho mais curto' : 'Reordena as OS de todas as equipes pelo caminho mais curto'}">↯ Otimizar ${k ? 'rota' : 'todas as rotas'}</button>${km ? `<span>${kmFmt(km)}</span>` : ''}${canUndo ? '<button data-pmopt="undo" class="ghost">↶ Desfazer</button>' : ''}`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-pmopt]'); if(!b) return; e.stopPropagation(); pmOptAct(b.dataset.pmopt); }, true);
+const _drawProgMapOvl = drawProgMap;
+drawProgMap = function(d, by, keys, pool){
+  _drawProgMapOvl(d, by, keys, pool);
+  const box = $('duMap').parentElement; let o = $('duOvl');
+  if(!o){ box.insertAdjacentHTML('beforeend', '<div class="pm-ovl" id="duOvl"></div>'); o = $('duOvl'); }
+  o.innerHTML = pmOvlHtml();
+  const w = PM.pop?.w; if(w && !w.closed){ const D = w.document; let po = D.getElementById('pwOvl');
+    if(!po){ D.querySelector('.pmw-map').insertAdjacentHTML('beforeend', '<div class="pm-ovl" id="pwOvl"></div>'); po = D.getElementById('pwOvl');
+      D.addEventListener('click', e => { const b = e.target.closest('[data-pmopt]'); if(b) pmOptAct(b.dataset.pmopt); }); }
+    po.innerHTML = pmOvlHtml(); }
 };
 
 /* ---------- desenho da tela ---------- */
