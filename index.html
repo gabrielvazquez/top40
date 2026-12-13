@@ -1758,6 +1758,20 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .pm-ovl button:hover{background:#1F2937}.pm-ovl button.ghost{background:#F3F4F6;color:#111827}.pm-ovl button.ghost:hover{background:#E5E7EB}
 .pm-ovl span{font-size:12px;color:#4B5563;padding:0 4px;font-variant-numeric:tabular-nums}
 .du-uni{margin-top:3px;display:flex;align-items:center;gap:6px}.du-uni small{font-size:11px;color:var(--ink3);font-weight:500}
+.du-osl{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.du-tbl .du-osn{font-size:15px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums;cursor:copy;border-radius:6px;padding:1px 4px;margin:-1px -4px}
+.du-tbl .du-osn:hover{background:#EEF2FF;color:#1D4ED8}
+.du-tbl .du-ub{font-size:11px;padding:2px 7px}
+.du-tbl .du-set{display:block;font-size:11px;color:var(--ink3);margin:2px 0 0 14px}
+.du-tbl th .ps{cursor:pointer;user-select:none;border-radius:6px;padding:2px 4px;margin:-2px -4px;white-space:nowrap}
+.du-tbl th .ps:hover{background:var(--soft);color:var(--ink)}
+.du-tbl th .ps i{font-style:normal;opacity:.45;margin-left:3px}
+.du-tbl th .ps.on{color:var(--ink)}
+.du-tbl .tt div,.du-tbl .tt small{max-width:22ch}.du-tbl .tt{min-width:140px}
+.du-tbl td{padding:8px 5px}.du-tbl th{padding:2px 5px}
+.du-tbl td.gcc{width:48px}
+.du-tbl th .ps i{display:none}.du-tbl th:hover .ps i{display:inline}
+.du-tbl .du-ub{font-size:10.5px;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -1794,7 +1808,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.2</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.3</span></div>
     </div>
   </aside>
 
@@ -4006,7 +4020,7 @@ $('pCopyOs').onclick = () => {
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ocopy]'); if(!b) return;
-  e.stopPropagation(); e.preventDefault(); copy(b.dataset.ocopy, b);
+  e.stopPropagation(); e.preventDefault(); copy(b.dataset.ocopy, b.classList.contains('du-osn') && b.nextElementSibling?.dataset.ocopy ? b.nextElementSibling : b);
 }, true);
 </script>
 <script>
@@ -5327,12 +5341,12 @@ function teamMain(k, d, list){
 }
 function teamTable(k, d, list){
   const rt = routeOf(list, k);
-  return `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>#</th><th title="Situação da OS no GeoCall">GeoCall</th><th>OS</th><th>Titular · endereço</th><th class="hc">Distância</th><th>PDA</th><th style="text-align:right">Débito</th><th></th></tr></thead><tbody>
+  return `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>#</th>${psTh('gc', 'GC', 'Situação da OS no GeoCall — clique para ordenar')}<th>${psLbl('os', 'OS')} · ${psLbl('uni', 'Unidade')}</th><th>${psLbl('tit', 'Titular')} · ${psLbl('end', 'Endereço')}</th><th class="hc"><span class="ps" data-psort="dist" title="Distância · clique para reordenar pelo caminho mais curto">Km ↯</span></th>${psTh('pda', 'PDA')}${psTh('deb', 'Débito', '', 'text-align:right')}<th></th></tr></thead><tbody>
     ${list.map((r, i) => { const L0 = locOf(r), ad = addrOf(r.os), own = r.prog.pda && pdaById(r.prog.pda) ? r.prog.pda : '', eff = pdaOfOS(r), leg = rt.legs[r.os], gs = gcState(r), fl = isFlag(r), rp = isRep(r);
       return `<tr class="row ${gs === 'ok' ? 'gc' : gs} ${fl ? 'fl' : ''}" data-os="${r.os}"${fl ? ` style="--fc:${flagCat(r.flag.cat).c}"` : ''}>
         <td class="n"><span class="mvw"><button type="button" data-mv="-1" data-os="${r.os}" title="Subir">▲</button><b>${r.prog.ordem || i + 1}</b><button type="button" data-mv="1" data-os="${r.os}" title="Descer">▼</button></span></td>
         <td class="gcc">${gcBtn(r)}</td>
-        <td class="os"><span class="d" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[r._st].c};margin-right:6px;vertical-align:1px" title="${ST[r._st].l}"></span><span class="${r.osAnt?.length ? 'osman' : ''}">${osD(r.os)}</span> <button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button>${rp ? '<span class="rpm" title="Liberada para ir à rua de novo">↻</span>' : ''}${fl ? flagMini(r) : ''}${L0?.unidade ? `<div class="du-uni"><span class="ub" title="${esc(L0.unidade)}">${esc(uniAbbr(L0.unidade))}</span>${L0.setor ? `<small>Setor ${esc(L0.setor)}</small>` : ''}</div>` : ''}</td>
+        <td class="os"><div class="du-osl"><span class="d" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[r._st].c};flex:none" title="${ST[r._st].l}"></span><span class="du-osn ${r.osAnt?.length ? 'osman' : ''}" data-ocopy="${osD(r.os)}" title="Clique para copiar a OS">${osD(r.os)}</span><button class="copy occ" data-ocopy="${osD(r.os)}" title="Copiar OS">⧉</button>${L0?.unidade ? `<span class="ub du-ub" title="${esc(L0.unidade)}">${esc(uniAbbr(L0.unidade))}</span>` : ''}${rp ? '<span class="rpm" title="Liberada para ir à rua de novo">↻</span>' : ''}${fl ? flagMini(r) : ''}</div>${L0?.setor ? `<small class="du-set">Setor ${esc(L0.setor)}</small>` : ''}</td>
         <td class="tt"><div>${esc(r.titular || '—')}</div><small>${ad?.end ? esc(addrLine(ad)) : esc(titleCase(r.municipio)) + ' · <span style="color:#A26300">sem endereço</span>'}</small>${fl ? `<small class="flt">⚑ ${esc(flagCat(r.flag.cat).l)}${r.flag.txt ? ': ' + esc(r.flag.txt) : ''}</small>` : ''}</td>
         <td class="hc leg ${leg > FAR_KM ? 'far' : ''}">${leg != null ? (i === 0 && rt.base ? 'da base ' : '+') + kmFmt(leg) : (ptOf(r) ? 'início' : '—')}</td>
         <td><button type="button" class="pdac ${own ? 'own' : eff ? 'soft' : 'miss'}" data-pop="pda" data-os="${r.os}" title="Trocar o PDA só desta OS">${own ? 'PDA · ' + esc(pdaById(own)?.nome || '') : eff ? 'da equipe' : 'definir PDA'} ▾</button></td>
@@ -5512,6 +5526,33 @@ drawProgMap = function(d, by, keys, pool){
       D.addEventListener('click', e => { const b = e.target.closest('[data-pmopt]'); if(b) pmOptAct(b.dataset.pmopt); }); }
     po.innerHTML = pmOvlHtml(); }
 };
+
+
+/* ---------- ordenar a programação clicando no cabeçalho ---------- */
+UI.psort = null;
+const PSORT = {
+  os:{l:'OS', v:r => osD(r.os)},
+  uni:{l:'Unidade', v:r => { const L0 = locOf(r); return (L0?.unidade ? uniAbbr(L0.unidade) : '~') + '|' + String(L0?.setor || '').padStart(6, '0'); }},
+  tit:{l:'Titular', v:r => norm(r.titular || '~')},
+  end:{l:'Endereço', v:r => { const a = addrOf(r.os); return a?.end ? norm(a.end).replace(/^(RUA|R|AVENIDA|AV|TRAVESSA|TV|ALAMEDA|AL|ESTRADA|EST|PRACA|PC)\.?\s+/, '') + '|' + String(parseInt(a.num) || 0).padStart(6, '0') : '~'; }},
+  pda:{l:'PDA', v:r => norm(pdaName(pdaOfOS(r)) || '~')},
+  deb:{l:'Débito', v:r => r.debTotal || 0, num:true},
+  gc:{l:'GeoCall', v:r => ({'':0, nl:1, fe:2, ok:3})[gcState(r)] ?? 0, num:true}
+};
+function psArrow(k){ const p = UI.psort; return p && p.k === k && p.key === UI.pduo && p.d === UI.pdate ? (p.dir > 0 ? ' ▲' : ' ▼') : ''; }
+function psLbl(k, l){ return `<span class="ps ${psArrow(k) ? 'on' : ''}" data-psort="${k}" title="Ordenar por ${PSORT[k].l} (clique de novo para inverter)">${l}${psArrow(k) || '<i>⇅</i>'}</span>`; }
+function psTh(k, l, tip = '', st = ''){ return `<th${st ? ` style="${st}"` : ''}${tip ? ` title="${tip}"` : ''}>${psLbl(k, l)}</th>`; }
+function progSort(k){
+  const key = UI.pduo, d = UI.pdate; if(!key) return;
+  if(k === 'dist'){ doOptimize(key, d); UI.psort = null; return; }
+  const list = colRows(key, d); if(list.length < 2) return;
+  const p = UI.psort, dir = p && p.k === k && p.key === key && p.d === d ? -p.dir : (PSORT[k].num ? -1 : 1);
+  const f = PSORT[k].v, nl = list.map((r, i) => ({r, i, v:f(r)})).sort((a, b) => (PSORT[k].num ? (a.v - b.v) : String(a.v).localeCompare(String(b.v), 'pt-BR', {numeric:true})) * dir || a.i - b.i).map(x => x.r);
+  UI.pmUndo = {k:key, d, ord:list.map(r => r.os)};
+  nl.forEach((r, i) => r.prog.ordem = i + 1); UI.psort = {k, dir, key, d}; save(); renderProg();
+  toast(`Ordem por ${PSORT[k].l} ${PSORT[k].num ? (dir < 0 ? '(maior → menor)' : '(menor → maior)') : (dir > 0 ? 'A → Z' : 'Z → A')} · use “Desfazer” para voltar`);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-psort]'); if(!b) return; e.stopPropagation(); e.preventDefault(); progSort(b.dataset.psort); }, true);
 
 /* ---------- desenho da tela ---------- */
 function renderProg(){
