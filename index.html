@@ -1797,6 +1797,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .gci .mfoot{align-items:center}.gci-w{flex:1;font-size:12.5px;color:#A26300}
 #gciOk:disabled{opacity:.45;cursor:default}
 @media (max-width:700px){.gci-row{grid-template-columns:1fr}}
+.zap-pv{display:block;width:100%;box-sizing:border-box;height:300px;margin-top:14px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font:500 14px/1.55 inherit;font-family:inherit;color:var(--ink);background:#F7FBF8;resize:vertical;outline:none}
 </style>
 </head>
 <body>
@@ -1833,7 +1834,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.5</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.6</span></div>
     </div>
   </aside>
 
@@ -2119,6 +2120,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
         <span class="sub2" id="pSummary"></span>
         <div class="spacer"></div>
         <button class="btn dark sm" id="pCopyOs" title="Copia os números de todas as OS programadas no dia, um por linha">⧉ Copiar OS do dia</button>
+        <button class="btn ghost sm" id="pZap" title="Resumo simples para colar no WhatsApp: equipe e quantidade de OS por PDA">💬 Copiar programação</button>
         <button class="btn ghost sm" id="pCopyAll" title="Texto completo por equipe (WhatsApp/e-mail)">Copiar texto do dia</button>
         <button class="btn ghost sm" id="pGcImp" title="Importa o CSV gerado pelo GeoCall (OS; Resultado; PDA; Dia) e já programa as OS">⇪ Importar do GeoCall</button><input type="file" id="pGcFile" accept=".csv,.txt" multiple hidden>
         <button class="btn blue sm" id="pExport">Exportar programação</button>
@@ -5734,6 +5736,27 @@ handleFiles = async function(files, forceKind){
   for(const f of files){ if(/\.(csv|txt)$/i.test(f.name)){ try{ const t = (await gciReadFile(f)).replace(/^﻿/, ''); if(/^OS RESULTADO/.test(norm(t.split(/\r?\n/)[0]))){ gc.push(f); continue; } }catch(e){} } rest.push(f); }
   if(gc.length){ if(UI.view !== 'programacao') setView('programacao'); await gciFiles(gc); }
   if(rest.length) return _hfGci(rest, forceKind);
+};
+
+
+/* ---------- copiar programação resumida (WhatsApp) ---------- */
+function zapText(d){
+  const by = dayIdx(d), blocks = [];
+  teamKeys(by).filter(k => by[k]?.length).forEach(k => {
+    const c = {}; by[k].forEach(r => { const id = pdaOfOS(r) || ''; c[id] = (c[id] || 0) + 1; });
+    const lines = Object.entries(c).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${n} OS - ${id ? 'PDA ' + String(pdaById(id)?.nome || '').toUpperCase() : 'SEM PDA'}`);
+    blocks.push(`${alvoNome(k).replace(/\s*&\s*/g, ' e ')}:\n\n${lines.join('\n')}`);
+  });
+  return blocks.join('\n\n');
+}
+$('pZap').onclick = () => {
+  const d = UI.pdate, t = zapText(d);
+  if(!t){ toast(`Nada programado em ${fmtD(d)}`); return; }
+  copy('Programação', null, t);
+  openModal(`<h3>Programação copiada</h3><div class="msub">${DOW[new Date(d + 'T12:00').getDay()]}, ${fmtD(d)} · é só colar no WhatsApp</div>
+    <textarea readonly class="zap-pv">${esc(t)}</textarea>
+    <div class="mfoot"><button class="btn soft" id="mCancel">Fechar</button><button class="btn dark" id="zapAgain">⧉ Copiar de novo</button></div>`);
+  $('mCancel').onclick = closeModal; $('zapAgain').onclick = () => copy('Programação', $('zapAgain'), t);
 };
 
 /* ---------- desenho da tela ---------- */
