@@ -1713,6 +1713,43 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .axd-r.zero{opacity:.45}
 @container (max-width:640px){.axd{grid-template-columns:1fr;justify-items:center;gap:16px}.axd-ring{width:180px;height:180px}.axd-leg{width:100%}}
 @media (max-width:1280px){.ax-k6{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ax-k6>div:nth-child(3n){border-right:none!important}.ax-k6>div:nth-child(-n+3){border-bottom:1px solid var(--axl)!important}}
+
+.li h3{margin:0}
+.li-cov{background:var(--soft);border-radius:14px;padding:12px 14px;margin:16px 0 10px}
+.li-cov-t{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}.li-cov-t b{color:var(--ink)}
+.li-bar{height:8px;border-radius:6px;background:#E5E7EB;margin:8px 0;overflow:hidden}.li-bar i{display:block;height:100%;background:#2563EB;border-radius:6px}
+.li-cov-s{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2)}.li-cov-s .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.li-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.li-k button{all:unset;cursor:pointer;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:.15s}
+.li-k button span{font-size:11.5px;color:var(--ink2)}.li-k button b{font-size:20px;font-weight:600;color:var(--ink)}
+.li-k button:hover,.li-k button.on{border-color:#2563EB;background:#F5F8FF}.li-k button.z b{color:var(--ink3)}
+.li-sec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:16px 0 8px}
+.li-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.li-f{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:10px}
+.li-fi{flex:none;width:30px;height:30px;border-radius:8px;background:#E7F6EF;color:#0E7A55;font-size:9.5px;font-weight:700;display:grid;place-items:center}
+.li-f.err{border-color:#F5C2C2;background:#FFF8F8}.li-f.err .li-fi{background:#FDECEC;color:#B91C1C;font-size:14px}
+.li-fb{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}.li-fb>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li-fb>span{font-size:12px;color:var(--ink2)}
+.li-u{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.li-u i{font-style:normal;font-size:10.5px;font-weight:600;background:var(--soft);border-radius:5px;padding:1px 6px;color:var(--ink2)}
+.li-ok{color:#0E7A55;font-weight:700}.li-f.err .li-ok{color:#B91C1C}
+.li-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.li-tabs button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.li-tabs button em{font-style:normal;font-weight:600;color:var(--ink);margin-left:3px}
+.li-tabs button.on{background:#111827;color:#fff}.li-tabs button.on em{color:#fff}.li-tabs button.bad:not(.on) em{color:#B91C1C}
+.li-tool{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 0 6px}
+.li-tool span{font-size:12px;color:var(--ink3)}.li-tool input{width:240px;max-width:50%;border:1px solid var(--line2);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;color:var(--ink)}
+.li-tw{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.li-tb{width:100%;border-collapse:collapse;font-size:12.5px}
+.li-tb th{position:sticky;top:0;background:#FAFAFB;text-align:left;font-weight:600;font-size:11px;color:var(--ink3);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.li-tb td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.li-tb tr[data-lios]{cursor:pointer}.li-tb tr[data-lios]:hover td{background:#F8FAFF}
+.li-tb .os{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.li-tb .ad{color:var(--ink)}.li-tb .ad.old{color:var(--ink3);text-decoration:line-through;text-decoration-color:#CBD5E1}
+.li-tb .mu{color:var(--ink3);font-size:11.5px}
+.li-uni{font-size:11px;font-weight:600;background:var(--soft);border-radius:5px;padding:1px 6px}
+.li-pin{color:#94A3B8}.li-pin.on{color:#2563EB}
+.li-b{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.li-more,.li-empty{padding:14px;text-align:center;color:var(--ink3);font-size:12.5px}
+@media (max-width:700px){.li-k{grid-template-columns:repeat(2,1fr)}.li-tool{flex-direction:column;align-items:stretch}.li-tool input{max-width:none;width:auto}}
 </style>
 </head>
 <body>
@@ -1749,7 +1786,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 11/12/2026 · v30.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v31.0</span></div>
     </div>
   </aside>
 
@@ -2001,7 +2038,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
         <div class="c4"><div class="drop" id="dropAddr" data-kind="addr">
           <div class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <h4>Endereços (mapa)</h4>
-          <p>Lista de pendências com ID_OS e endereço (ou latitude/longitude). Coloca cada OS no mapa.</p>
+          <p>Uma ou várias planilhas com ID_OS e endereço (ou latitude/longitude). Coloca cada OS no mapa.</p>
           <span class="when" id="whenAddr">Nenhum endereço</span>
         </div></div>
         <div class="card c12" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -2019,7 +2056,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       </div>
       <input type="file" id="fileLista" accept=".xlsx,.xlsm,.xls,.csv" hidden>
       <input type="file" id="filePend" accept=".xlsx,.xlsm,.xls,.csv" hidden>
-      <input type="file" id="fileAddr2" accept=".xlsx,.xlsm,.xls,.csv" hidden>
+      <input type="file" id="fileAddr2" accept=".xlsx,.xlsm,.xls,.csv" multiple hidden>
     </section>
 
 
@@ -2795,6 +2832,8 @@ async function handleFiles(files, forceKind){
       if(prev){ Object.keys(prev).forEach(f => { if((rr[f] === '' || rr[f] == null) && prev[f] !== '' && prev[f] != null) rr[f] = prev[f]; }); }
       byK.set(k, rr); }));
     const all = [...byK.values()], label = addrs.length === 1 ? addrs[0].file : `${addrs.length} planilhas de endereço`;
+    const before = {}; all.forEach(r => { const k = k10(r.os), a = S.addr?.[k]; before[k] = a ? addrLine(a) : ''; });
+    const inFiles = {}; addrs.forEach(p => p.recs.forEach(r => { const k = k10(r.os); (inFiles[k] ||= new Set()).add(p.file); }));
     const rv = typeof applyAddrReviewed === 'function' ? await applyAddrReviewed(all, label, {quiet:true}) : {n:applyAddr(all, label, true)};
     const now = Date.now();
     perFile.forEach(x => { const t = `${x.file.replace(/\.[^.]+$/, '')}: ${intf(x.n)} OS${x.unis.length ? ' (' + x.unis.map(uniAbbr).join(', ') + ')' : ''} · ${x.top} do TOP 40${x.ign ? ` · ${intf(x.ign)} fora do painel não guardadas` : ''}`;
@@ -2802,11 +2841,29 @@ async function handleFiles(files, forceKind){
     if(addrs.length > 1) done.push(`Total: ${intf(all.length)} OS diferentes em ${addrs.length} planilhas${all.length < perFile.reduce((t, x) => t + x.n, 0) ? ' (OS repetidas entre arquivos foram juntadas)' : ''}`);
     if(rv.up || rv.keep) done.push(`Endereços: ${rv.up || 0} alterados · ${rv.keep || 0} mantidos (diferentes na planilha)`);
     const ign = rv.n?.ignList || []; if(rv.n?.ign && rv.n.ign <= 30) done.push(`Fora do painel: ${ign.map(osD).join(', ')}`);
+    // detalhe por OS para o resumo
+    const rowByK = {}; rowsArr().forEach(r => rowByK[k10(r.os)] = r);
+    const items = all.map(rec => { const k = k10(rec.os), a = S.addr?.[k];
+      let end = rec.end || ''; if(rec.tpLog && end && !norm(end).startsWith(norm(rec.tpLog))) end = rec.tpLog + ' ' + end;
+      const plan = addrLine({end, num:rec.num || '', comp:rec.comp || '', bairro:rec.bairro || '', mun:rec.municipio || '', cep:rec.cep ? fmtCep(rec.cep) : ''});
+      const hasEnd = !!(rec.end || (rec.lat != null && rec.lon != null));
+      const cur = a ? addrLine(a) : '', old = before[k];
+      let st;
+      if(!a) st = hasEnd || rec.unidade ? 'fora' : 'vazio';
+      else if(!rec.end && !cur) st = 'semend';
+      else if(!old) st = 'novo';
+      else if(norm(old) === norm(cur)) st = !rec.end || norm(plan) === norm(cur) ? 'igual' : 'mantido';
+      else st = 'alterado';
+      return {k, os:rec.os, row:rowByK[k], top:!!rowByK[k], st, cur:cur || plan, old, plan, bairro:a?.bairro || rec.bairro || '', mun:a?.mun || rec.municipio || '', uni:a?.ext?.unidade || rec.unidade || '', files:[...(inFiles[k] || [])], coord:a?.lat != null, src:a?.src || ''}; });
+    const seen = new Set(items.map(x => x.k));
+    const semLoc = rowsArr().filter(r => !addrOf(r.os)?.end && !locOf(r)?.unidade).map(r => ({k:k10(r.os), os:r.os, row:r, top:true, st:'semloc', cur:'', bairro:'', mun:'', uni:'', files:[], coord:false}));
+    UI.locImp = {files:perFile.map((x, i) => ({...x, rows:addrs[i].recs.length})), items, semLoc, fails:[...fails], rv, nRead:addrs.reduce((t, p) => t + p.recs.length, 0), dup:perFile.reduce((t, x) => t + x.n, 0) - all.length, at:now};
     save();
   }
   fails.forEach(t => done.push('⚠ ' + t));
   renderAll();
-  if(done.length && (addrs.length || fails.length)) locImportModal(done, addrs.length);
+  if(addrs.length) locImportModal2(UI.locImp);
+  else if(done.length && fails.length) locImportModal(done, addrs.length);
   else if(fails.length) toast(fails[0]);
   if(typeof startGeocode === 'function') startGeocode();
 }
@@ -4691,6 +4748,55 @@ function locImportModal(done, nFiles){
     <div class="mgrid"><div><div class="k">OS do TOP 40</div><div class="v">${intf(rowsN)}</div></div><div><div class="k">Com localização</div><div class="v blue">${intf(loc)}</div></div><div><div class="k">Sem localização</div><div class="v ${rowsN-loc?'red':''}">${intf(rowsN-loc)}</div></div><div><div class="k">No mapa</div><div class="v">${intf(rowsArr().filter(r=>addrOf(r.os)?.lat!=null).length)}</div></div></div>
     <div class="mlist">${done.map(t=>`<span style="${/^⚠/.test(t) ? 'color:var(--red)' : /^(Total|Endereços|Fora)/.test(t) ? 'font-weight:600' : ''}">• ${esc(t)}</span>`).join('')}<span style="color:var(--ink3)">Endereços sem coordenada estão sendo localizados em segundo plano.</span></div>
     <div class="mfoot"><button class="btn soft" id="mCancel">Fechar</button><button class="btn ghost" id="mMap">Ver no mapa</button><button class="btn dark" id="mOk">Ver localização</button></div>`);
+  $('mCancel').onclick = closeModal;
+  $('mMap').onclick = () => { closeModal(); UI.mapGeo = 'os'; setView('mapa'); };
+  $('mOk').onclick = () => { closeModal(); setView('localizacao'); };
+}
+const LI_ST = {novo:['Novo','#0E7A55','#E7F6EF'], alterado:['Alterado','#B45309','#FEF3C7'], mantido:['Mantido o atual','#475569','#EEF2F6'], igual:['Já estava igual','#475569','#F1F5F9'], semend:['Só unidade/setor','#6D28D9','#F1ECFE'], fora:['Fora do painel','#64748B','#F1F5F9'], vazio:['Sem endereço','#B91C1C','#FDECEC'], semloc:['Sem localização','#B91C1C','#FDECEC']};
+function locImportModal2(d){
+  if(!d) return;
+  const rowsN = rowsArr().length, withLoc = rowsArr().filter(r => locOf(r)?.unidade || addrOf(r.os)?.end).length, onMap = rowsArr().filter(r => addrOf(r.os)?.lat != null).length;
+  const pend = rowsArr().filter(r => { const a = addrOf(r.os); return a?.end && a.lat == null && !a.fail; }).length;
+  const top = d.items.filter(x => x.top), cnt = s => d.items.filter(x => x.st === s && (x.top || s === 'fora')).length;
+  const tabs = [
+    ['top', 'Encontrados no TOP 40', top.length, 'Todas as OS do TOP 40 que estavam nas planilhas'],
+    ['novo', 'Novos', cnt('novo'), 'OS que ainda não tinham endereço e passaram a ter'],
+    ['alterado', 'Alterados', cnt('alterado'), 'Endereço trocado pelo da planilha (o anterior fica guardado na OS)'],
+    ['mantido', 'Mantidos', cnt('mantido'), 'A planilha trazia outro endereço, mas o atual foi mantido'],
+    ['semloc', 'TOP 40 sem localização', d.semLoc.length, 'OS do painel que continuam sem endereço — não vieram em nenhuma planilha'],
+    ['fora', 'Fora do painel', d.items.filter(x => !x.top).length, 'OS das planilhas que não estão no TOP 40'],
+    ['erro', 'Erros', d.fails.length, 'Arquivos que não puderam ser lidos']];
+  const pct = rowsN ? Math.round(withLoc / rowsN * 100) : 0;
+  const fileCards = d.files.map(f => `<div class="li-f"><div class="li-fi">XLS</div><div class="li-fb"><b title="${esc(f.file)}">${esc(f.file.replace(/\.[^.]+$/, ''))}</b><span>${intf(f.n)} OS · <b>${intf(f.top)}</b> do TOP 40${f.ign ? ` · ${intf(f.ign)} fora` : ''}</span>${f.unis.length ? `<div class="li-u">${f.unis.slice(0, 6).map(u => `<i title="${esc(u)}">${esc(uniAbbr(u))}</i>`).join('')}</div>` : ''}</div><span class="li-ok">✓</span></div>`).join('')
+    + d.fails.map(t => `<div class="li-f err"><div class="li-fi">!</div><div class="li-fb"><b>${esc(t.split(':')[0])}</b><span>${esc(t.split(':').slice(1).join(':').trim() || 'não foi possível ler')}</span></div><span class="li-ok">✕</span></div>`).join('');
+  openModal(`<div class="li">
+    <div class="li-h"><div><h3>Endereços importados</h3><div class="msub">${d.files.length} ${d.files.length === 1 ? 'planilha lida' : 'planilhas lidas'}${d.fails.length ? ` · ${d.fails.length} com erro` : ''} · ${intf(d.items.length)} OS diferentes${d.dup > 0 ? ` (${intf(d.dup)} repetidas entre arquivos foram juntadas)` : ''} · cruzado pelo número da OS</div></div></div>
+    <div class="li-cov"><div class="li-cov-t"><span><b>${intf(withLoc)}</b> de ${intf(rowsN)} OS do TOP 40 com localização</span><b>${pct}%</b></div><div class="li-bar"><i style="width:${pct}%"></i></div>
+      <div class="li-cov-s"><span><i class="dot" style="background:#2563EB"></i>${intf(onMap)} no mapa</span>${pend ? `<span><i class="dot" style="background:#F59E0B"></i>${intf(pend)} sendo localizadas em segundo plano</span>` : ''}${d.semLoc.length ? `<span><i class="dot" style="background:#DC2626"></i>${intf(d.semLoc.length)} sem localização</span>` : ''}</div></div>
+    <div class="li-k">${tabs.slice(0, 4).map(t => `<button data-litab="${t[0]}" class="${t[2] ? '' : 'z'}"><span>${t[1]}</span><b>${intf(t[2])}</b></button>`).join('')}</div>
+    <div class="li-sec">Arquivos</div><div class="li-files">${fileCards}</div>
+    <div class="li-sec">Endereços encontrados</div>
+    <div class="li-tabs">${tabs.filter(t => t[2] || t[0] === 'top').map(t => `<button data-litab="${t[0]}"${t[0] === 'erro' || t[0] === 'semloc' ? ' class="bad"' : ''}>${t[1]} <em>${intf(t[2])}</em></button>`).join('')}</div>
+    <div class="li-tool"><span id="liHint"></span><input id="liQ" placeholder="Buscar OS, rua, bairro, unidade…"></div>
+    <div class="li-tw" id="liT"></div>
+    <div class="mfoot"><button class="btn soft" id="mCancel">Fechar</button><button class="btn ghost" id="mMap">Ver no mapa</button><button class="btn dark" id="mOk">Ver localização</button></div></div>`);
+  $('modal').classList.add('wide','adw');
+  let cur = 'top';
+  const listOf = t => t === 'top' ? top : t === 'semloc' ? d.semLoc : t === 'fora' ? d.items.filter(x => !x.top) : t === 'erro' ? [] : d.items.filter(x => x.top && x.st === t);
+  const draw = () => {
+    document.querySelectorAll('[data-litab]').forEach(b => b.classList.toggle('on', b.dataset.litab === cur));
+    const tb = tabs.find(t => t[0] === cur); $('liHint').textContent = tb ? tb[3] : '';
+    if(cur === 'erro'){ $('liT').innerHTML = `<div class="li-empty">${d.fails.map(t => `<div style="color:var(--red)">⚠ ${esc(t)}</div>`).join('')}</div>`; return; }
+    const q = norm($('liQ').value || '');
+    let L = listOf(cur); if(q) L = L.filter(x => norm([osD(x.os), x.cur, x.old, x.plan, x.bairro, x.mun, x.uni, x.files.join(' ')].join(' ')).includes(q));
+    const showOld = cur === 'alterado' || cur === 'mantido', N = 300;
+    $('liT').innerHTML = L.length ? `<table class="li-tb"><thead><tr><th>OS</th><th>${cur === 'semloc' ? 'Situação' : 'Endereço encontrado'}</th>${showOld ? `<th>${cur === 'alterado' ? 'Antes' : 'A planilha trazia'}</th>` : ''}<th>Unidade</th><th>Mapa</th><th>Arquivo</th><th></th></tr></thead><tbody>${L.slice(0, N).map(x => { const s = LI_ST[x.st] || LI_ST.igual;
+      return `<tr${x.row ? ` data-lios="${esc(x.row.os)}"` : ''}><td class="os">${esc(osD(x.os))}</td><td><div class="ad">${x.st === 'semloc' ? '<span style="color:var(--ink3)">Não veio em nenhuma planilha</span>' : esc(x.cur ? x.cur.split(' · ').slice(0, 2).join(' · ') : '—')}</div>${x.mun && x.st !== 'semloc' ? `<div class="mu">${esc(titleCase(x.mun))}</div>` : ''}</td>${showOld ? `<td><div class="ad old">${esc((cur === 'alterado' ? x.old : x.plan).split(' · ').slice(0, 2).join(' · ') || '—')}</div></td>` : ''}<td>${x.uni ? `<span class="li-uni" title="${esc(x.uni)}">${esc(uniAbbr(x.uni))}</span>` : '<span class="mu">—</span>'}</td><td>${x.coord ? '<span class="li-pin on" title="Já está no mapa">●</span>' : x.st === 'semloc' || x.st === 'fora' ? '<span class="mu">—</span>' : '<span class="li-pin" title="Será localizado pelo endereço">○</span>'}</td><td class="mu" title="${esc(x.files.join(', '))}">${esc(x.files.length > 1 ? x.files.length + ' arquivos' : (x.files[0] || '').replace(/\.[^.]+$/, ''))}</td><td><span class="li-b" style="color:${s[1]};background:${s[2]}">${s[0]}</span></td></tr>`; }).join('')}</tbody></table>${L.length > N ? `<div class="li-more">Mostrando ${N} de ${intf(L.length)} — use a busca para achar uma OS.</div>` : ''}` : `<div class="li-empty">${q ? 'Nada encontrado para essa busca.' : 'Nenhuma OS nesta lista.'}</div>`;
+  };
+  $('modal').querySelector('.li').addEventListener('click', e => { const b = e.target.closest('[data-litab]'); if(b){ cur = b.dataset.litab; draw(); if(b.closest('.li-k')) $('liT').scrollIntoView({block:'nearest', behavior:'smooth'}); return; }
+    const tr = e.target.closest('[data-lios]'); if(tr && typeof openDrawer === 'function'){ const os = tr.dataset.lios; closeModal(); openDrawer(os); } });
+  $('liQ').addEventListener('input', draw);
+  draw();
   $('mCancel').onclick = closeModal;
   $('mMap').onclick = () => { closeModal(); UI.mapGeo = 'os'; setView('mapa'); };
   $('mOk').onclick = () => { closeModal(); setView('localizacao'); };
