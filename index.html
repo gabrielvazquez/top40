@@ -1750,6 +1750,8 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .li-b{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .li-more,.li-empty{padding:14px;text-align:center;color:var(--ink3);font-size:12.5px}
 @media (max-width:700px){.li-k{grid-template-columns:repeat(2,1fr)}.li-tool{flex-direction:column;align-items:stretch}.li-tool input{max-width:none;width:auto}}
+.du-popnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink2);background:var(--soft)}
+.du-popnote span{flex:1;min-width:200px}
 </style>
 </head>
 <body>
@@ -1786,7 +1788,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v31.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.0</span></div>
     </div>
   </aside>
 
@@ -3131,7 +3133,7 @@ function drawMap(which, cities){
   if(!window.L){ msg.textContent = 'Mapa indisponível sem internet.'; return; }
   let M = MAPS[which];
   if(!M){
-    const map = L.map(elId, {zoomControl: which !== 'mini', attributionControl:false, scrollWheelZoom: which !== 'mini', preferCanvas:true}).setView([-22.6,-48.3], 6);
+    const map = L.map(elId, {zoomControl:true, attributionControl:false, scrollWheelZoom:true, preferCanvas:true}).setView([-22.6,-48.3], 6);
     addBaseLayer(map);
     M = MAPS[which] = {map, layer:L.layerGroup().addTo(map), fitted:false};
   }
@@ -4310,7 +4312,7 @@ function ensureMap(which){
   let M = MAPS[which];
   if(!M && window.L){
     const el = which === 'mini' ? 'miniMap' : 'bigMap';
-    const map = L.map(el, {zoomControl: which !== 'mini', attributionControl:false, scrollWheelZoom: which !== 'mini', preferCanvas:true, closePopupOnClick:true}).setView([-23.6,-46.6], 10);
+    const map = L.map(el, {zoomControl:true, attributionControl:false, scrollWheelZoom:true, preferCanvas:true, closePopupOnClick:true}).setView([-23.6,-46.6], 10);
     addBaseLayer(map);
     M = MAPS[which] = {map, layer:L.layerGroup().addTo(map), fitted:false};
   }
@@ -5053,8 +5055,7 @@ function pmEnsure(id){
   if(!window.L) return null;
   if(!PM[id]){
     const big = id === 'pmMap';
-    const map = L.map(id, {attributionControl:false, preferCanvas:false, scrollWheelZoom:big, dragging:big || !L.Browser.mobile, tap:false}).setView([-23.58,-46.6], 11);
-    if(!big){ map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable()); }
+    const map = L.map(id, {attributionControl:false, preferCanvas:false, scrollWheelZoom:true, wheelPxPerZoomLevel:90, dragging:big || !L.Browser.mobile, tap:false}).setView([-23.58,-46.6], 11);
     addBaseLayer(map);
     PM[id] = {map, layer:L.layerGroup().addTo(map), key:''};
     map.on('click', e => { if(UI.pmPick){ S.pmBase = {lat:e.latlng.lat, lon:e.latlng.lng}; UI.pmPick = false; save(); toast('Ponto de partida definido'); renderProg(); } });
@@ -5313,7 +5314,7 @@ function teamMain(k, d, list){
     <div class="du-acts">
       <button class="btn sm dark" data-duact="os">⧉ Copiar OS</button><button class="btn sm ghost" data-duact="txt">Copiar texto</button>
       <button class="btn sm ghost" data-duact="opt" title="Reordena as paradas para a menor distância (linha reta)">↯ Otimizar ordem</button>${undo ? `<button class="btn sm soft" data-duact="undo">Desfazer ordem</button>` : ''}
-      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+      <button class="btn sm ghost" data-duact="gmaps">Rota no Google Maps</button><button class="btn sm ghost" data-duact="pop" title="Abre o mapa numa janela separada — arraste para o outro monitor">${POPW && !POPW.closed ? '⧉ Mapa em outra janela' : '⧉ Abrir em outra janela'}</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
       <label class="pm-opt" title="Mostra no mapa as OS ainda não programadas (cinza), as liberadas para reprogramar (azul) e as sinalizadas (amarelo)"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label>
     </div>`;
 }
@@ -5338,7 +5339,7 @@ function allMain(d, by, keys){
   const g = gcStat(rows), kmTot = withOs.reduce((s, k) => s + routeOf(by[k], k).km, 0), noC = rows.filter(r => !ptOf(r)).length, deb = rows.reduce((s, r) => s + (r.debTotal || 0), 0);
   const head = `<div class="du-h"><div><h2>Todas as equipes</h2><div class="who">${DOW[new Date(d + 'T12:00').getDay()]} ${fmtD(d)} · ${withOs.length} equipes</div></div></div>
     <div class="du-kpis"><div><span>OS</span><b>${rows.length}</b></div><div><span>Débito</span><b>${brlK(deb)}</b></div><div><span>Rota total</span><b>${kmFmt(kmTot)}</b></div>${gcKpi(g)}<div><span>Sem endereço</span><b style="${noC ? 'color:#A26300' : ''}">${noC}</b></div></div>
-    <div class="du-acts"><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
+    <div class="du-acts"><label class="pm-opt" title="Mostra no mapa as OS ainda não programadas"><input type="checkbox" id="pmPool" ${UI.pmPool ? 'checked' : ''}> Fila no mapa</label><button class="btn sm ghost" data-duact="pop" title="Abre o mapa numa janela separada — arraste para o outro monitor">${POPW && !POPW.closed ? '⧉ Mapa em outra janela' : '⧉ Abrir em outra janela'}</button><button class="btn sm ghost" data-duact="big">${UI.duBig ? 'Reduzir mapa' : '⤢ Ampliar mapa'}</button><button class="btn sm ghost" data-duact="map">${UI.duNoMap ? 'Mostrar mapa' : 'Ocultar mapa'}</button>
       ${S.pmBase?.lat != null ? `<span class="sub2">⌂ Ponto padrão (equipes sem ponto próprio)</span><button class="btn sm soft" data-pmact="base">${UI.pmPick ? 'Clique no mapa…' : 'Mudar'}</button><button class="btn sm ghost" data-pmact="nobase">Remover</button>` : `<button class="btn sm ghost" data-pmact="base" title="Usado pelas duplas que não têm ponto de partida próprio">${UI.pmPick ? 'Clique no mapa…' : '⌂ Ponto padrão p/ todas'}</button>`}</div>`;
   if(!rows.length) return head + `<div class="du-none">Nada programado em ${fmtD(d)}.<br><br><button class="btn sm dark" data-pt="fila">Escolher OS em “A programar”</button></div>`;
   return head + `<div class="du-tblw"><table class="du-tbl"><thead><tr><th>Equipe</th><th>PDA</th><th style="text-align:right">OS</th><th style="text-align:right">Débito</th><th class="hc">Rota</th><th>GeoCall</th></tr></thead><tbody>
@@ -5373,6 +5374,104 @@ function drawProgMap(d, by, keys, pool){
   $('duMapMsg').textContent = fit.length ? '' : (k && list.length ? 'Nenhuma OS desta equipe tem endereço localizado. Importe os endereços no menu Localização.' : '');
   pmFit(M, fit, 'du|' + (k || '*') + '|' + d + '|' + fit.length);
 }
+
+
+/* ---------- mapa da programação em outra janela (outro monitor) ---------- */
+var POPW = null;
+const POPCSS = `html,body.pmw{margin:0;height:100%;overflow:hidden;background:#F7F8FA}
+body.pmw{display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.pmw-top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line2);background:#fff;flex-wrap:wrap}
+.pmw-t{display:flex;flex-direction:column;min-width:170px}.pmw-t b{font-size:15px;font-weight:600}.pmw-t span{font-size:12px;color:var(--ink2)}
+.pmw-eq{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.pmw-eq button{all:unset;cursor:pointer;font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.pmw-eq button i{width:9px;height:9px;border-radius:3px;background:var(--c,#111827)}
+.pmw-eq button em{font-style:normal;color:var(--ink3);font-weight:600}
+.pmw-eq button:hover{background:#E5E7EB}.pmw-eq button.on{background:#111827;color:#fff}.pmw-eq button.on em{color:#CBD5E1}
+.pmw-map{position:relative;flex:1}#pwMap{position:absolute;inset:0}
+.pmw-msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:14px}
+.pmw-hint{font-size:11.5px;color:var(--ink3)}`;
+function pmPopOpen(){
+  if(POPW && !POPW.closed){ POPW.focus(); return; }
+  const w = window.open('', 'top40mapa', 'width=1280,height=860');
+  if(!w){ toast('O navegador bloqueou a nova janela — permita pop-ups para este site'); return; }
+  POPW = w;
+  const css = [...document.querySelectorAll('style')].map(x => x.textContent).join('\n');
+  const links = [...document.querySelectorAll('link[rel="stylesheet"]')].map(l => `<link rel="stylesheet" href="${l.href}">`).join('');
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa da programação · TOP 40</title>${links}<style>${css}</style><style>${POPCSS}</style></head><body class="pmw"><div class="pmw-top"><div class="pmw-t"><b id="pwTitle">Mapa da programação</b><span id="pwSub"></span></div><div class="pmw-eq" id="pwEq"></div><label class="pm-opt"><input type="checkbox" id="pwPool"> Fila no mapa</label><span class="pmw-hint">Rodinha do mouse: zoom</span></div><div class="pmw-map"><div id="pwMap"></div><div class="pm-legend" id="pwLegend"></div><div class="pmw-msg" id="pwMsg">Carregando mapa…</div></div></body></html>`);
+  w.document.close();
+  const sc = w.document.createElement('script'); sc.src = document.querySelector('script[src*="leaflet"]')?.src || 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; w.document.head.appendChild(sc);
+  const t0 = Date.now();
+  const wait = () => { if(w.closed) return; if(w.L) return pmPopInit(w);
+    if(Date.now() - t0 > 15000){ w.document.getElementById('pwMsg').textContent = 'Mapa indisponível sem internet.'; return; } setTimeout(wait, 80); };
+  wait();
+  renderProg();
+}
+function pmPopClose(){ if(POPW && !POPW.closed) POPW.close(); pmPopGone(); }
+function pmPopGone(){ if(!POPW && !PM.pop) return; delete PM.pop; POPW = null; if(UI.view === 'programacao' || $('duMap')?.offsetParent !== undefined) setTimeout(() => { try{ renderProg(); }catch(e){} }, 0); }
+function pmPopInit(w){
+  const D = w.document; D.getElementById('pwMsg').remove();
+  const ML = window.L; window.L = w.L;
+  try{
+    const map = w.L.map(D.getElementById('pwMap'), {attributionControl:false, preferCanvas:false, tap:false, wheelPxPerZoomLevel:90}).setView([-23.58,-46.6], 11);
+    addBaseLayer(map);
+    PM.pop = {map, layer:w.L.layerGroup().addTo(map), key:'', sig:'', w};
+    map.on('click', e => { if(UI.pmPick){ S.pmBase = {lat:e.latlng.lat, lon:e.latlng.lng}; UI.pmPick = false; save(); toast('Ponto de partida definido'); renderProg(); } });
+    w.addEventListener('resize', () => map.invalidateSize());
+  } finally { window.L = ML; }
+  D.addEventListener('click', e => pmPopAct(e.target, 'click'));
+  D.addEventListener('change', e => pmPopAct(e.target, 'change'));
+  w.addEventListener('pagehide', () => setTimeout(() => { if(POPW === w) pmPopGone(); }, 0));
+  renderProg();
+}
+window.addEventListener('pagehide', () => { try{ POPW?.close(); }catch(e){} });
+setInterval(() => { if(POPW && POPW.closed) pmPopGone(); }, 1500);
+function pmPopAct(t, type){
+  let b; const closeAll = () => Object.values(PM).forEach(M => M.map.closePopup());
+  if(type === 'click'){
+    if((b = t.closest('[data-pwduo]'))){ UI.pduo = b.dataset.pwduo; renderProg(); return; }
+    if((b = t.closest('[data-pmgc]'))){ closeAll(); gcToggleOS(b.dataset.pmgc); return; }
+    if((b = t.closest('[data-pmopen]'))){ closeAll(); window.focus(); openDrawer(b.dataset.pmopen); return; }
+    if((b = t.closest('[data-pmadd]'))){ const os = b.dataset.pmadd, k = UI.pduo; if(!k) return; closeAll(); assign([os], k, UI.pdate); renderAll(); toast(`OS ${osD(os)} → ${alvoNome(k)}`); return; }
+  } else {
+    if(t.id === 'pwPool'){ UI.pmPool = t.checked; renderProg(); return; }
+    const mv = t.closest('[data-pmmove]'); if(mv && mv.value){ const os = mv.dataset.pmmove; closeAll(); assign([os], mv.value, UI.pdate); renderAll(); toast(`OS ${osD(os)} → ${alvoNome(mv.value)}`); }
+  }
+}
+function drawPopMap(d, by, keys, pool){
+  const M = PM.pop, w = M.w; if(!w || w.closed) return;
+  const D = w.document, k = UI.pduo;
+  const poolPts = UI.pmPool ? pool.filter(ptOf).slice(0, 600) : [];
+  const tk = k ? [k] : keys.filter(x => by[x]?.length), list = k ? (by[k] || []) : Object.values(by).flat();
+  D.getElementById('pwTitle').textContent = k ? alvoNome(k) : 'Todas as equipes';
+  D.getElementById('pwSub').textContent = `${DOW[new Date(d + 'T12:00').getDay()]}, ${fmtD(d)} · ${list.length} OS${poolPts.length ? ` · ${poolPts.length} na fila` : ''}`;
+  D.getElementById('pwPool').checked = !!UI.pmPool;
+  D.getElementById('pwEq').innerHTML = `<button data-pwduo="" class="${!k ? 'on' : ''}">Todas</button>` + keys.filter(x => by[x]?.length || x === k).map(x => `<button data-pwduo="${esc(x)}" class="${x === k ? 'on' : ''}" style="--c:${teamColor(x)}"><i></i>${esc(alvoNome(x))} <em>${(by[x] || []).length}</em></button>`).join('');
+  D.getElementById('pwLegend').innerHTML = poolPts.length ? `<span style="--c:#A1A1AA"><i style="border-radius:50%"></i>Fila · ${poolPts.length}</span>` + (poolPts.some(isRep) ? `<span style="--c:#2F6BFF"><i style="border-radius:50%"></i>↻ Reprogramar</span>` : '') + (poolPts.some(isFlag) ? `<span><i class="fl"></i>Sinalizada</span>` : '') : '';
+  D.getElementById('pwMap').style.cursor = UI.pmPick ? 'crosshair' : '';
+  const sig = [d, k, UI.pmPick ? 1 : 0, ...tk.map(x => { const b = baseFor(x); return x + ':' + (b ? b.lat + ',' + b.lon : '') + ':' + (by[x] || []).map(r => r.os + (r.prog.ordem || 0) + gcState(r) + (isFlag(r) ? 'f' : '')).join('.'); }), '|', poolPts.map(r => r.os + (isRep(r) ? 'r' : '') + (isFlag(r) ? 'f' : '')).join('.')].join('~');
+  if(M.sig === sig) return; M.sig = sig;
+  const ML = window.L; window.L = w.L;
+  try{
+    M.layer.clearLayers(); M.mk = {};
+    poolPts.forEach(r => { const p = ptOf(r), rep = isRep(r), fl = isFlag(r);
+      const mk = L.circleMarker([p.lat, p.lon], {radius: rep || fl ? 6.5 : 4.5, color:'#fff', weight:1.2, fillColor: rep ? '#2F6BFF' : fl ? '#FACC15' : '#A1A1AA', fillOpacity:.92});
+      mk.bindPopup(() => osPopup(r)); mk.addTo(M.layer); M.mk[r.os] = mk; });
+    let fit = [];
+    tk.forEach(x => { fit = fit.concat(drawTeam(M, x, by[x] || [], {labels: !!k})); });
+    drawBases(M, tk);
+    if(!fit.length) fit = poolPts.map(r => { const p = ptOf(r); return [p.lat, p.lon]; });
+    pmFit(M, fit, 'pop|' + (k || '*') + '|' + d + '|' + fit.length);
+  } finally { window.L = ML; }
+}
+const _drawProgMapPop = drawProgMap;
+drawProgMap = function(d, by, keys, pool){
+  const box = $('duMap').parentElement;
+  if(!(POPW && !POPW.closed)){ $('duPopNote')?.remove(); return _drawProgMapPop(d, by, keys, pool); }
+  box.style.display = 'none';
+  if(!$('duPopNote')) box.insertAdjacentHTML('beforebegin', `<div class="du-popnote" id="duPopNote"><span>⧉ O mapa está aberto em outra janela — arraste-a para o outro monitor.</span><button class="btn sm ghost" data-duact="popfocus">Mostrar janela</button><button class="btn sm soft" data-duact="popback">Trazer de volta</button></div>`);
+  if(PM.pop) drawPopMap(d, by, keys, pool);
+};
 
 /* ---------- desenho da tela ---------- */
 function renderProg(){
@@ -5454,6 +5553,8 @@ PSEC.addEventListener('click', e => {
     if(act === 'gmaps') gmapsRoute(list);
     if(act === 'big'){ UI.duBig = !UI.duBig; if(UI.duBig) UI.duNoMap = false; renderProg(); setTimeout(() => { $('duMap').closest('.du-map')?.scrollIntoView({block:'start',behavior:'smooth'}); PM.duMap?.map.invalidateSize(); }, 80); }
     if(act === 'map'){ UI.duNoMap = !UI.duNoMap; renderProg(); }
+    if(act === 'pop' || act === 'popfocus'){ pmPopOpen(); }
+    if(act === 'popback'){ pmPopClose(); }
     return; }
   if((b = t.closest('[data-pmact]'))){
     const act = b.dataset.pmact;
