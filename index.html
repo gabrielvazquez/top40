@@ -1801,6 +1801,20 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .zap-seg{display:inline-flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px;margin-top:14px}
 .zap-seg button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 12px;border-radius:8px;color:var(--ink2)}
 .zap-seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.rc-sum{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.rc-sum button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:7px 12px;border-radius:10px;border:1px solid var(--line2);color:var(--ink2)}
+.rc-sum button i{width:8px;height:8px;border-radius:50%;background:var(--c)}.rc-sum button b{color:var(--ink);font-weight:600}
+.rc-sum button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
+.rc-tool{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rc-tool input{width:260px;max-width:100%;border:1px solid var(--line2);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px}
+.rc-list{display:flex;flex-direction:column;gap:6px}
+.rc-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rc-row.set{border-color:#C7D2FE;background:#FAFBFF}
+.rc-n{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}.rc-n b{font-size:13.5px;font-weight:600}.rc-n span{font-size:12px;color:var(--ink3)}
+.rc-seg{display:flex;flex-wrap:wrap;gap:4px}
+.rc-seg button{all:unset;cursor:pointer;font-size:12px;padding:6px 10px;border-radius:8px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.rc-seg button:hover{background:#E5E7EB}
+.rc-seg button.on{background:var(--c,#111827);color:#fff;font-weight:600}
 </style>
 </head>
 <body>
@@ -1837,7 +1851,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 13/12/2026 · v32.7</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 17/12/2026 · v33.0</span></div>
     </div>
   </aside>
 
@@ -7539,7 +7553,9 @@ function clsOf(res, stOS){
   if(/^(CORTAD|SUPRIMID|RESTABELECID|RELIGAC|RELIGAD|EXECUTAD|REALIZAD|CORTE EXECUTADO)/.test(n)) return 'executada';
   return 'nao_executada';
 }
-const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || clsOf(r.res, r.stOS));
+const resMapOf = a => { const t = topOf(a); return t ? (t.resMap ||= {}) : {}; };
+const resMapped = r => { const a = OWN.get(r); if(!a || /CANCEL/.test(norm(r.stOS))) return ''; const t = topOf(a); return t?.resMap?.[norm(r.res) || '(SEM RESULTADO)'] || ''; };
+const stOf = r => r.arrMan ? 'arrecadada' : (r.stMan || resMapped(r) || clsOf(r.res, r.stOS));
 const PST = {p:{l:'Produtiva', c:'#6366F1'}, n:{l:'Não produtiva', c:'#F43F5E'}, x:{l:'Sem visita', c:'#E2E8F0'}};
 const isRep = r => /REPROGRAM/.test(norm(r.stOS));
 // fornecimento/PDE da SABESP tem 10 dígitos — o Excel costuma guardar como número e some com os zeros da frente
@@ -7550,7 +7566,7 @@ function fixPdes(a){ let n = 0; (a.rows || []).forEach(r => { if(r.pde){ const v
 const PRODK = r => norm(r.res) || '(SEM RESULTADO)';
 const prodDefault = k => { if(k === '(SEM RESULTADO)') return null; const c = clsOf(k, ''); return c === 'arrecadada' || c === 'executada'; };
 const prodOfKey = k => { const m = S.acProd || {}; return k in m ? m[k] : prodDefault(k); };
-function isProd(r){ if(r.arrMan || r.stMan === 'arrecadada' || r.stMan === 'executada') return true; if(r.stMan === 'nao_executada') return false; if(r.stMan === 'pendente' || stOf(r) === 'pendente' || stOf(r) === 'cancelada') return null; return prodOfKey(PRODK(r)); }
+function isProd(r){ if(r.arrMan || r.stMan === 'arrecadada' || r.stMan === 'executada') return true; if(r.stMan === 'nao_executada') return false; if(!r.stMan){ const mm = resMapped(r); if(mm && !(PRODK(r) in (S.acProd || {}))) return mm === 'arrecadada' || mm === 'executada' ? true : mm === 'nao_executada' ? false : null; } if(r.stMan === 'pendente' || stOf(r) === 'pendente' || stOf(r) === 'cancelada') return null; return prodOfKey(PRODK(r)); }
 const rua = r => r.end ? titleCase(clean(r.end).replace(/^(R|AV|AL|TV|PC|EST|ROD)\.?\s+/i, m => m)) : '';
 const arrV = r => +r.arrMan?.valor || 0;
 const pill = r => { const s = AST[stOf(r)]; return `<span class="ax-pill" style="--c:${s.c};--bg:${s.bg};--fg:${s.fg}">${s.l}${r.stMan || r.arrMan ? '<sup title="ajuste manual">m</sup>' : ''}</span>`; };
@@ -7688,6 +7704,7 @@ const ICO = {
 };
 const ico = (k, sz = 15) => `<svg class="axi" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const IC = {
+  res:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
   sobre:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>',
   local:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>',
   prod:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>',
@@ -7840,6 +7857,7 @@ function renderLoc(B, rows){
     </div></div>`;
 }
 function renderCfg(B){
+  if(UI.acCfgRes) return renderResCfg(B);
   const a = cur(), n = allRows(a).length, nm = allRows(a).filter(r => r.man).length, isTop = !a.parent;
   const it = (k, t, d, cls = '') => `<button class="ax-opt ${cls}" data-acact="${k}"><span class="ic">${IC[k]}</span><b>${t}</b><small>${d}</small></button>`;
   B.innerHTML = `<div class="card"><div class="ax-ch"><h3>Configurações da ação</h3><span class="sub2">${esc(a.nome)} · ${intf(n)} OS${nm ? ` · ${nm} incluídas à mão` : ''}</span></div>
@@ -7849,6 +7867,7 @@ function renderCfg(B){
       ${it('exp', 'Exportar Excel', 'Baixa as OS com os filtros aplicados, já formatado.')}
       ${it('tpl', 'Planilha modelo', 'Modelo vazio com as 37 colunas da planilha de Execuções.')}
       ${it('edit', 'Editar ação', 'Nome, tipo, período, responsável, descrição completa e cor.')}
+      ${it('res', 'Resultados', 'Todos os resultados que vieram nas planilhas desta ação. Você define qual é executada, não executada, arrecadada…')}
       ${it('resp', 'Responsáveis', 'Cadastrar, renomear ou excluir os nomes que podem ser responsáveis pelas ações.')}
       ${isTop ? it('micro', 'Nova micro-ação', 'Uma ação dentro desta ação, com OS, descrição e resultados próprios. A ação principal soma todas.') : ''}
       ${it('lix', 'OS excluídas', `Recuperar OS apagadas por engano (${intf((S.acLixeira || []).filter(x => x.a === a.id || kids(a).some(k => k.id === x.a)).length)}).`)}
@@ -7895,7 +7914,7 @@ function openOS(id){
     ${(r.prev || []).length ? `<div class="ax-sec"><h4>Visitas anteriores</h4>${r.prev.map(p => `<div class="ax-prevv"><span>${dtTxt(p.dtFim)}</span><b>${esc(titleCase(clean(p.res)))}</b><span>${esc(p.eq ? titleCase(p.eq) : '')}</span></div>`).join('')}</div>` : ''}
     <div class="ax-sec"><h4>Ajustes manuais</h4>
       <div class="ax-form">
-        <div style="grid-column:1/-1"><small class="ax-lb">O que aconteceu com a OS</small><div class="ax-seg" id="axStSeg">${[['', 'Automático · ' + AST[clsOf(r.res, r.stOS)].l], ['arrecadada', 'Arrecadada'], ['executada', 'Cortada'], ['nao_executada', 'Não executada'], ['pendente', 'Pendente'], ['cancelada', 'Cancelada']].map(([k, l]) => `<button type="button" data-stv="${k}" class="${(r.arrMan ? 'arrecadada' : (r.stMan || '')) === k ? 'on' : ''}" ${k ? `style="--c:${AST[k].c}"` : ''}>${k === 'arrecadada' ? ico('cash', 13) : k === 'executada' ? ico('cut', 13) : ''}${l}</button>`).join('')}</div>
+        <div style="grid-column:1/-1"><small class="ax-lb">O que aconteceu com a OS</small><div class="ax-seg" id="axStSeg">${[['', 'Automático · ' + AST[resMapped(r) || clsOf(r.res, r.stOS)].l], ['arrecadada', 'Arrecadada'], ['executada', 'Executada / cortada'], ['nao_executada', 'Não executada'], ['pendente', 'Pendente'], ['cancelada', 'Cancelada']].map(([k, l]) => `<button type="button" data-stv="${k}" class="${(r.arrMan ? 'arrecadada' : (r.stMan || '')) === k ? 'on' : ''}" ${k ? `style="--c:${AST[k].c}"` : ''}>${k === 'arrecadada' ? ico('cash', 13) : k === 'executada' ? ico('cut', 13) : ''}${l}</button>`).join('')}</div>
           <div class="sub2" style="margin-top:4px">Produtividade: <b>${isProd(r) === true ? 'produtiva' : isProd(r) === false ? 'não produtiva' : 'sem visita'}</b></div></div>
         <div class="sub2" style="grid-column:1/-1">O valor arrecadado é lançado por local, em <b>Arrecadação manual</b> no topo da ação${localOf(r) ? ` (esta OS é do local <b>${esc(localOf(r).nome)}</b>)` : ''}.</div>
         <label style="grid-column:1/-1">Observação<input id="axObs" value="${esc(r.obs || '')}"></label>
@@ -8485,7 +8504,7 @@ function colsModal(){
 function prodStat(rows){ let p = 0, n = 0; rows.forEach(r => { const x = isProd(r); if(x === true) p++; else if(x === false) n++; }); return {p, n, v:p + n, pct:p + n ? Math.round(p / (p + n) * 100) : 0}; }
 function quickMark(r){
   const st = r.arrMan ? 'arrecadada' : r.stMan;
-  return `<span class="ax-qmb"><button data-qm="arrecadada" data-qr="${r.id}" class="${st === 'arrecadada' ? 'on a' : ''}" title="Marcar como arrecadada">${ico('cash', 13)}</button><button data-qm="executada" data-qr="${r.id}" class="${st === 'executada' ? 'on c' : ''}" title="Marcar como cortada">${ico('cut', 13)}</button></span>`;
+  return `<span class="ax-qmb"><button data-qm="arrecadada" data-qr="${r.id}" class="${st === 'arrecadada' ? 'on a' : ''}" title="Marcar como arrecadada">${ico('cash', 13)}</button><button data-qm="executada" data-qr="${r.id}" class="${st === 'executada' ? 'on c' : ''}" title="Marcar como executada (cortada)">${ico('cut', 13)}</button></span>`;
 }
 function prodDays(rows){
   let by = countBy(rows.filter(dDay), dDay), ds = Object.keys(by).sort(); if(!ds.length) return '<div class="ax-empty">Sem datas de execução</div>';
@@ -8708,10 +8727,43 @@ function locModal(id, rowId){
 }
 /* ---------- excluir OS (uma, várias ou o filtro inteiro) ---------- */
 UI.acSel ||= new Set();
+
+/* ---------- Configurações › Resultados: o usuário define a situação de cada resultado ---------- */
+UI.acCfgRes = false; UI.resQ = ''; UI.resOnly = '';
+function renderResCfg(B){
+  const top = topOf(cur()), rs = allRows(top), M = resMapOf(top), q = norm(UI.resQ);
+  const g = {}; rs.forEach(r => { if(/CANCEL/.test(norm(r.stOS))) return; const k = norm(r.res) || '(SEM RESULTADO)'; (g[k] ||= {k, raw:clean(r.res), n:0, man:0}).n++; if(r.stMan || r.arrMan) g[k].man++; });
+  let L = Object.values(g).sort((a, b) => b.n - a.n);
+  const tot = {}; L.forEach(x => { const st = M[x.k] || clsOf(x.k === '(SEM RESULTADO)' ? '' : x.k, ''); tot[st] = (tot[st] || 0) + x.n; });
+  if(q) L = L.filter(x => x.k.includes(q));
+  if(UI.resOnly) L = L.filter(x => (M[x.k] || clsOf(x.k === '(SEM RESULTADO)' ? '' : x.k, '')) === UI.resOnly);
+  const nMan = Object.keys(M).filter(k => g[k]).length;
+  const opts = ['arrecadada', 'executada', 'nao_executada', 'pendente', 'cancelada'];
+  B.innerHTML = `<div class="card"><div class="ax-ch"><div><button class="axb sm" data-resback>← Configurações</button></div><span class="sub2">${esc(top.nome)}${kids(top).length ? ' · inclui as micro-ações' : ''}</span></div>
+    <h3 style="margin:10px 0 2px">Resultados da ação</h3><div class="sub2">Cada resultado que veio nas planilhas. Escolha a situação certa — vale para todas as OS com esse resultado nesta ação. Ajustes feitos à mão numa OS continuam valendo.</div>
+    <div class="rc-sum">${AORD.map(k => `<button data-resonly="${k}" class="${UI.resOnly === k ? 'on' : ''}" style="--c:${AST[k].c}"><i></i>${AST[k].l}<b>${intf(tot[k] || 0)}</b></button>`).join('')}</div>
+    <div class="rc-tool"><input id="resQ" placeholder="Buscar resultado…" value="${esc(UI.resQ)}"><span class="sub2">${L.length} ${L.length === 1 ? 'resultado' : 'resultados'}${nMan ? ` · ${nMan} definidos por você` : ''}</span>${nMan ? '<button class="axb sm" data-resreset>Voltar tudo ao automático</button>' : ''}</div>
+    <div class="rc-list">${L.length ? L.map(x => { const auto = clsOf(x.k === '(SEM RESULTADO)' ? '' : x.k, ''), v = M[x.k] || '';
+      return `<div class="rc-row ${v ? 'set' : ''}"><div class="rc-n"><b>${x.k === '(SEM RESULTADO)' ? '<i>Sem resultado (não visitada)</i>' : esc(titleCase(x.raw || x.k))}</b><span>${intf(x.n)} OS${x.man ? ` · ${x.man} com ajuste manual na OS` : ''}</span></div>
+        <div class="rc-seg"><button data-resk="${esc(x.k)}" data-resv="" class="${!v ? 'on' : ''}" title="Usa a regra automática">Auto · ${AST[auto].l}</button>${opts.map(o => `<button data-resk="${esc(x.k)}" data-resv="${o}" class="${v === o ? 'on' : ''}" style="--c:${AST[o].c}">${AST[o].l}</button>`).join('')}</div></div>`; }).join('') : '<div class="sub2" style="padding:18px;text-align:center">Nenhum resultado.</div>'}</div></div>`;
+  const qi = $('resQ'); qi.oninput = () => { UI.resQ = qi.value; const p = qi.selectionStart; renderResCfg(B); const n = $('resQ'); n.focus(); n.setSelectionRange(p, p); };
+}
+document.addEventListener('click', e => {
+  const t = e.target; let b;
+  if(t.closest('[data-resback]')){ UI.acCfgRes = false; renderAcBody(); return; }
+  if((b = t.closest('[data-resonly]'))){ UI.resOnly = UI.resOnly === b.dataset.resonly ? '' : b.dataset.resonly; renderAcBody(); return; }
+  if((b = t.closest('[data-resk]'))){ const top = topOf(cur()), M = resMapOf(top), k = b.dataset.resk, v = b.dataset.resv; if(v) M[k] = v; else delete M[k]; save(); renderAcBody(); renderAcSide?.(); toast(v ? `${titleCase(k)} → ${AST[v].l}` : `${titleCase(k)}: automático`); return; }
+  if(t.closest('[data-resreset]')){ const top = topOf(cur()); if(confirm('Voltar todos os resultados desta ação para a regra automática?')){ top.resMap = {}; save(); renderAcBody(); } return; }
+}, true);
+// seleção em massa: mudar a situação de várias OS de uma vez
+document.addEventListener('change', e => { const s = e.target.closest('[data-acbulkst]'); if(!s || !s.value) return; const v = s.value, ids = [...UI.acSel]; let n = 0;
+  ids.forEach(id => { const {r} = findRow(id); if(!r) return; delete r.arrMan; if(v === 'auto') delete r.stMan; else r.stMan = v; n++; });
+  save(); renderAcBody(); renderAcSide?.(); toast(`${n} OS → ${v === 'auto' ? 'automático' : AST[v].l}`); }, true);
+
 function selBar(L){
   const n = [...UI.acSel].filter(id => findRow(id).r).length; if(n !== UI.acSel.size) UI.acSel = new Set([...UI.acSel].filter(id => findRow(id).r));
   const fil = L.length !== allRows(cur()).length;
-  return `<div class="ax-selbar ${n ? 'on' : ''}">${n ? `<b>${intf(n)} OS selecionadas</b><button class="axb sm" data-acsnone>Limpar seleção</button><button class="axb sm" data-acsfil>Selecionar as ${intf(L.length)} ${fil ? 'do filtro' : 'da lista'}</button><span style="flex:1"></span><button class="axb sm danger" data-acdelsel>${ico('trash', 13)}Excluir ${intf(n)} OS</button>` : `<span class="sub2">Marque as caixinhas para excluir várias OS de uma vez${fil ? ' — ou' : '.'}</span>${fil ? `<button class="axb sm" data-acsfil>selecionar as ${intf(L.length)} do filtro</button>` : ''}`}</div>`;
+  return `<div class="ax-selbar ${n ? 'on' : ''}">${n ? `<b>${intf(n)} OS selecionadas</b><button class="axb sm" data-acsnone>Limpar seleção</button><button class="axb sm" data-acsfil>Selecionar as ${intf(L.length)} ${fil ? 'do filtro' : 'da lista'}</button><span style="flex:1"></span><select class="ax-sel" data-acbulkst><option value="">Mudar situação para…</option>${AORD.map(k => `<option value="${k}">${AST[k].l}</option>`).join('')}<option value="auto">Automático (pelo resultado)</option></select><button class="axb sm danger" data-acdelsel>${ico('trash', 13)}Excluir ${intf(n)} OS</button>` : `<span class="sub2">Marque as caixinhas para mudar a situação ou excluir várias OS de uma vez${fil ? ' — ou' : '.'}</span>${fil ? `<button class="axb sm" data-acsfil>selecionar as ${intf(L.length)} do filtro</button>` : ''}`}</div>`;
 }
 function delRows(ids){
   ids = [...new Set(ids)]; let n = 0;
@@ -8763,12 +8815,13 @@ const onClick = e => {
   if(t.closest('[data-axdcancel]')){ UI.acDescEdit = ''; renderAcBody(); return; }
   if(t.closest('[data-axdsave]')){ const a = cur(); a.desc = $('axDescEd').value.replace(/\s+$/, ''); UI.acDescEdit = ''; save(); renderAcMain(); toast(a.desc ? 'Descrição salva' : 'Descrição apagada'); return; }
   if((b = t.closest('[data-acact]'))){ const k = b.dataset.acact;
+    if(k === 'res'){ UI.acCfgRes = true; renderAcBody(); return; }
     if(k === 'lix') lixModal(); else if(k === 'arr') arrModal(); else if(k === 'respPick') respPickModal(); else if(k === 'resp') respModal(); else if(k === 'new') modalAcao(null); else if(k === 'micro') modalAcao(null, topOf(cur()).id); else if(k === 'edit') modalAcao(cur()); else if(k === 'add') modalOS(null);
     else if(k === 'imp') $('acFile').click(); else if(k === 'tpl') xlsxModelo(); else if(k === 'exp') xlsxExport();
     else if(k === 'clr'){ const a = cur(); if(a && confirm(`Apagar as ${a.rows.length} OS da ação "${a.nome}"? A ação continua existindo.`)){ a.rows = []; save(); UI.acF = {}; UI.acTab = 'visao'; renderAcoes(); toast('OS da ação apagadas'); } }
     else if(k === 'delA'){ const a = cur(); if(a && confirm(`Excluir "${a.nome}"${kids(a).length ? `, as ${kids(a).length} micro-ações` : ''} e as ${allRows(a).length} OS?`)){ kids(a).forEach(x => delete A()[x.id]); delete A()[a.id]; UI.acId = a.parent || ''; UI.acTab = 'visao'; save(); renderAcoes(); toast('Excluída'); } }
     return; }
-  if((b = t.closest('[data-actab]'))){ e.preventDefault(); UI.acTab = b.dataset.actab; UI.acShow = 150; renderAcMain(); return; }
+  if((b = t.closest('[data-actab]'))){ e.preventDefault(); UI.acTab = b.dataset.actab; UI.acCfgRes = false; UI.acShow = 150; renderAcMain(); return; }
   if((b = t.closest('[data-axst]'))){ setF('st', F().st === b.dataset.axst ? '' : b.dataset.axst); return; }
   if((b = t.closest('[data-axeq]'))){ setF('eq', F().eq === b.dataset.axeq ? '' : b.dataset.axeq); return; }
   if((b = t.closest('[data-axserv]'))){ setF('serv', F().serv === b.dataset.axserv ? '' : b.dataset.axserv); return; }
