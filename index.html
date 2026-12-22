@@ -1815,6 +1815,14 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .rc-seg button{all:unset;cursor:pointer;font-size:12px;padding:6px 10px;border-radius:8px;background:var(--soft);color:var(--ink2);white-space:nowrap}
 .rc-seg button:hover{background:#E5E7EB}
 .rc-seg button.on{background:var(--c,#111827);color:#fff;font-weight:600}
+.ax-aros{display:grid;grid-template-columns:220px 1fr;gap:6px 14px;align-items:center;margin-top:12px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:#FAFBFF}
+.ax-aros label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--ink2)}
+.ax-aros input#axArOs{border:1px solid var(--line2);border-radius:9px;padding:8px 10px;font:600 15px inherit;font-family:inherit;color:var(--ink)}
+.ax-arosi{display:flex;flex-direction:column;gap:3px;font-size:13px}.ax-arosi span{font-size:12px;color:var(--ink2)}
+.ax-aros .ax-armk{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-size:12.5px;cursor:pointer}
+.ax-aros-n{font-size:12px}
+.ax-osarr-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}.ax-osarr-r>b{font-size:18px;color:#047857}
+@media (max-width:640px){.ax-aros{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1851,7 +1859,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 17/12/2026 · v33.0</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 22/12/2026 · v33.1</span></div>
     </div>
   </aside>
 
@@ -7568,7 +7576,10 @@ const prodDefault = k => { if(k === '(SEM RESULTADO)') return null; const c = cl
 const prodOfKey = k => { const m = S.acProd || {}; return k in m ? m[k] : prodDefault(k); };
 function isProd(r){ if(r.arrMan || r.stMan === 'arrecadada' || r.stMan === 'executada') return true; if(r.stMan === 'nao_executada') return false; if(!r.stMan){ const mm = resMapped(r); if(mm && !(PRODK(r) in (S.acProd || {}))) return mm === 'arrecadada' || mm === 'executada' ? true : mm === 'nao_executada' ? false : null; } if(r.stMan === 'pendente' || stOf(r) === 'pendente' || stOf(r) === 'cancelada') return null; return prodOfKey(PRODK(r)); }
 const rua = r => r.end ? titleCase(clean(r.end).replace(/^(R|AV|AL|TV|PC|EST|ROD)\.?\s+/i, m => m)) : '';
-const arrV = r => +r.arrMan?.valor || 0;
+const ARRC = new WeakMap();
+function arrOsMap(top){ const L = top?.arrLoc || []; let c = ARRC.get(L); const sig = L.length + ':' + L.reduce((t, x) => t + (x.os ? +x.valor || 0 : 0), 0);
+  if(!c || c.sig !== sig){ const m = new Map(); L.forEach(x => { if(x.os) m.set(x.os, (m.get(x.os) || 0) + (+x.valor || 0)); }); c = {sig, m}; ARRC.set(L, c); } return c.m; }
+const arrV = r => { const a = OWN.get(r); const top = a ? topOf(a) : null; return (+r.arrMan?.valor || 0) + (top ? arrOsMap(top).get(r.id) || 0 : 0); };
 const pill = r => { const s = AST[stOf(r)]; return `<span class="ax-pill" style="--c:${s.c};--bg:${s.bg};--fg:${s.fg}">${s.l}${r.stMan || r.arrMan ? '<sup title="ajuste manual">m</sup>' : ''}</span>`; };
 const eqName = r => r.eq ? titleCase(r.eq) : 'Sem equipe';
 const servName = r => clean(r.serv) || 'Sem serviço';
@@ -7754,7 +7765,7 @@ function renderAcMain(){
       <div><div class="ax-crumbs"><span>Ações</span><i>/</i>${par ? `<span class="lnk" data-acsel="${par.id}"><b class="ax-dot" style="background:${par.cor}"></b>${esc(par.nome)}</span><i>/</i>` : ''}<span><b class="ax-dot" style="background:${a.cor}"></b>${esc(a.nome)}</span><i>/</i><span class="cur">${tabN}</span></div>
         <h1 class="ax-name">${par ? `<span class="ax-mtag">${ico('layers', 13)}Micro-ação</span>` : ''}${esc(a.nome)}</h1>
         <div class="ax-meta">${a.tipo ? `<span>${esc(a.tipo)}</span>` : ''}<span>${ico('cal', 13)}${per}</span>${respNames(a).length ? `<span class="ax-mresp" data-acact="respPick" title="Trocar responsáveis">${avatars(a)}${esc(respNames(a).join(', '))}<em>${ico('edit', 12)}</em></span>` : `<span class="ax-dlink" data-acact="respPick">${ico('user', 13)}Escolher responsáveis</span>`}<span>${intf(all.length)} OS</span>${kids(a).length ? `<span>${ico('layers', 13)}${kids(a).length} micro-ações</span>` : ''}<span class="ax-dlink" data-actab="sobre">${ico('info', 13)}${a.desc ? 'Ver descrição' : 'Adicionar descrição'}</span></div></div>
-      <div class="ax-topact"><button class="axb" data-acact="arr">${ico('cash')}Lançar valor por local</button><button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
+      <div class="ax-topact"><button class="axb" data-acact="arr">${ico('cash')}Lançar valor (local ou OS)</button><button class="axb" data-acact="exp">${ico('down')}Exportar</button><button class="axb pri" data-acact="imp">${ico('up')}Importar Execuções</button></div>
     </div>
     <div class="ax-filters" ${['config', 'bi', 'sobre', 'local'].includes(UI.acTab) || (UI.acTab === 'prod' && UI.prodTab === 'cls') ? 'style="display:none"' : ''}>
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
@@ -7916,7 +7927,9 @@ function openOS(id){
       <div class="ax-form">
         <div style="grid-column:1/-1"><small class="ax-lb">O que aconteceu com a OS</small><div class="ax-seg" id="axStSeg">${[['', 'Automático · ' + AST[resMapped(r) || clsOf(r.res, r.stOS)].l], ['arrecadada', 'Arrecadada'], ['executada', 'Executada / cortada'], ['nao_executada', 'Não executada'], ['pendente', 'Pendente'], ['cancelada', 'Cancelada']].map(([k, l]) => `<button type="button" data-stv="${k}" class="${(r.arrMan ? 'arrecadada' : (r.stMan || '')) === k ? 'on' : ''}" ${k ? `style="--c:${AST[k].c}"` : ''}>${k === 'arrecadada' ? ico('cash', 13) : k === 'executada' ? ico('cut', 13) : ''}${l}</button>`).join('')}</div>
           <div class="sub2" style="margin-top:4px">Produtividade: <b>${isProd(r) === true ? 'produtiva' : isProd(r) === false ? 'não produtiva' : 'sem visita'}</b></div></div>
-        <div class="sub2" style="grid-column:1/-1">O valor arrecadado é lançado por local, em <b>Arrecadação manual</b> no topo da ação${localOf(r) ? ` (esta OS é do local <b>${esc(localOf(r).nome)}</b>)` : ''}.</div>
+        <div style="grid-column:1/-1" class="ax-osarr"><small class="ax-lb">Valor arrecadado nesta OS</small>${(() => { const top = topOf(OWN.get(r) || cur()), L = (top.arrLoc || []).filter(x => x.os === r.id), t = L.reduce((s, x) => s + (+x.valor || 0), 0);
+          return `<div class="ax-osarr-r"><b>${brl2(t)}</b>${L.length ? `<span class="sub2">${L.map(x => `${fmtD(x.data)} · ${brl2(x.valor)}${x.forma ? ' · ' + esc(x.forma) : ''}`).join(' &nbsp;|&nbsp; ')}</span>` : '<span class="sub2">nada lançado</span>'}<button type="button" class="axb sm pri" data-arros="${r.id}">${ico('plus', 13)}Lançar valor nesta OS</button></div>`; })()}
+          <div class="sub2" style="margin-top:4px">${localOf(r) ? `Soma também no local <b>${esc(localOf(r).nome)}</b>.` : 'Esta OS não está em nenhum local.'}</div></div>
         <label style="grid-column:1/-1">Observação<input id="axObs" value="${esc(r.obs || '')}"></label>
       </div></div>
     <div class="mfoot"><button class="btn danger" id="axDel" style="margin-right:auto">Excluir OS da ação</button><button class="btn ghost" data-acedit2="${r.id}">Editar dados</button><button class="btn blue" id="axSave">Salvar ajustes</button></div>`);
@@ -8103,9 +8116,10 @@ function xlsxExport(){
     {h:'Tempo efetivo', w:11, v:r => tefTxt(r.tEf), c:1}, {h:'Visitas', w:8, v:r => (r.prev || []).length + 1, c:1},
     {h:'Nota de execução', w:36, v:r => clean(r.nota), t:'wrap'}, {h:'Observação', w:24, v:r => r.obs || '', t:'wrap'}];
   if(kids(a).length) cols.splice(1, 0, {h:'Micro-ação', w:20, v:r => (OWN.get(r) || a).nome});
+  if(rows.some(r => arrV(r) > 0)) cols.push({h:'Valor arrecadado', w:16, v:r => arrV(r) || 0, t:'money'});
   detailSheet(B, 'OS', (a.cor || '#7C3AED').slice(1), a.nome, `${respNames(a).length ? 'Responsável: ' + respNames(a).join(', ') + '  ·  ' : ''}${s.n} OS  ·  ${s.arrecadada} arrecadadas  ·  ${s.executada} executadas  ·  ${s.nao_executada} não executadas  ·  efetividade ${s.ef}%  ·  Gerado em ${now.toLocaleDateString('pt-BR')}`, cols, rows);
   const LA = arrList(a);
-  if(LA.length){ const ac = [{h:'Data', w:12, v:x => fmtD(x.data), c:1}, {h:'Local', w:28, v:x => locName(a, x.local), b:1}, {h:'Forma', w:22, v:x => x.forma || ''}, {h:'Observação', w:36, v:x => x.obs || '', t:'wrap'}, {h:'Valor', w:16, v:x => +x.valor || 0, t:'money'}];
+  if(LA.length){ const ac = [{h:'Data', w:12, v:x => fmtD(x.data), c:1}, {h:'OS', w:14, v:x => x.osN || ''}, {h:'Local', w:28, v:x => locName(a, x.local), b:1}, {h:'Forma', w:22, v:x => x.forma || ''}, {h:'Observação', w:36, v:x => x.obs || '', t:'wrap'}, {h:'Valor', w:16, v:x => +x.valor || 0, t:'money'}];
     detailSheet(B, 'Arrecadação', '10B981', 'Arrecadação manual · ' + a.nome, `${LA.length} lançamentos  ·  total ${brl2(LA.reduce((t, x) => t + (+x.valor || 0), 0))}${UI.acF.local ? '  ·  local: ' + locName(a, UI.acF.local) : ''}`, ac, LA, {unit:'lançamentos'}); }
   download(B.toBlob(), `Acao_${a.nome.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_')}_${todayISO()}.xlsx`); toast('Excel gerado com os filtros atuais');
 }
@@ -8577,7 +8591,7 @@ function migArr(top){
 // destaque: valor total arrecadado + divisão por local
 function arrHero(a){
   const L = arrList(a), tot = L.reduce((t, x) => t + (+x.valor || 0), 0);
-  if(!L.length) return `<div class="card ax-hero3 empty"><div class="l"><small>${ico('cash', 14)}Valor arrecadado</small><b>R$ 0,00</b><span>Nenhum valor lançado ainda</span></div><p>Lance o valor arrecadado em cada local da ação. O total e a divisão por local aparecem aqui.</p><button class="axb pri" data-acact="arr">${ico('plus', 14)}Lançar valor por local</button></div>`;
+  if(!L.length) return `<div class="card ax-hero3 empty"><div class="l"><small>${ico('cash', 14)}Valor arrecadado</small><b>R$ 0,00</b><span>Nenhum valor lançado ainda</span></div><p>Lance o valor arrecadado em cada local da ação. O total e a divisão por local aparecem aqui.</p><button class="axb pri" data-acact="arr">${ico('plus', 14)}Lançar valor (local ou OS)</button></div>`;
   const by = {}; L.forEach(x => { const k = x.local || ''; (by[k] ||= {v:0, n:0}); by[k].v += +x.valor || 0; by[k].n++; });
   const G = Object.entries(by).sort((x, y) => y[1].v - x[1].v), colOf = k => locs(a).find(l => l.id === k)?.cor || '#94A3B8';
   const R = 54, C = 2 * Math.PI * R; let off = 0;
@@ -8587,7 +8601,7 @@ function arrHero(a){
   return `<div class="card ax-hero3">
     <div class="l"><small>${ico('cash', 14)}Valor arrecadado${UI.acF.local ? ' · ' + esc(locName(a, UI.acF.local === '__none' ? '' : UI.acF.local)) : ''}</small><b>${brl2(tot)}</b>
       <span>${L.length} lançamento(s) · ${G.filter(([k]) => k).length} local(is)${ds.length ? ` · ${fmtD(ds[0])}${ds.length > 1 ? ' a ' + fmtD(ds[ds.length - 1]) : ''}` : ''}</span>
-      <button class="axb pri" data-acact="arr">${ico('plus', 14)}Lançar valor por local</button></div>
+      <button class="axb pri" data-acact="arr">${ico('plus', 14)}Lançar valor (local ou OS)</button></div>
     <div class="d"><svg viewBox="0 0 140 140" width="150" height="150"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="#F1F5F9" stroke-width="18"/>${segs}</g><text x="70" y="66" text-anchor="middle" font-size="11" fill="#64748B" font-weight="600">${G.length} ${G.length > 1 ? 'locais' : 'local'}</text><text x="70" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">${pct(G[0][1].v, tot)}%</text><text x="70" y="97" text-anchor="middle" font-size="8.5" fill="#94A3B8">no maior</text></svg></div>
     <div class="b">${G.map(([k, o]) => `<div class="r" ${k ? `data-locf="${k}" title="Filtrar por este local"` : ''}><span class="t"><i style="background:${colOf(k)}"></i>${esc(locName(a, k))}</span><b>${brl2(o.v)}</b><span class="bar"><i style="width:${o.v / mx * 100}%;background:${colOf(k)}"></i></span><em>${pct(o.v, tot)}% · ${o.n} lanç.</em></div>`).join('')}</div>
   </div>`;
@@ -8607,36 +8621,55 @@ function arrHead(a){
   const tot = L.filter(x => fl === null || (x.local || '') === fl).reduce((t, x) => t + (+x.valor || 0), 0);
   const by = {}; L.forEach(x => by[x.local || ''] = (by[x.local || ''] || 0) + (+x.valor || 0));
   const parts = Object.entries(by).sort((x, y) => y[1] - x[1]);
-  return `<div class="ax-hmoney" data-acact="arr" title="Clique para lançar por local">
+  return `<div class="ax-hmoney" data-acact="arr" title="Clique para lançar por local ou por OS">
     <div class="l"><small>${ico('cash', 13)}Arrecadado${fl !== null ? ' · ' + esc(locName(a, fl)) : ''}</small><b>${brl2(tot)}</b>
       <span>${parts.length ? parts.slice(0, 3).map(([k, v]) => { const lc = locs(a).find(l => l.id === k); return `<i style="--c:${lc ? lc.cor : '#94A3B8'}"></i>${esc(locName(a, k))} ${brl(v)}`; }).join(' · ') + (parts.length > 3 ? ` · +${parts.length - 3}` : '') : 'nenhum valor lançado'}</span></div>
-    <button class="axb sm pri">${ico('plus', 13)}Lançar por local</button></div>`;
+    <button class="axb sm pri">${ico('plus', 13)}Lançar valor</button></div>`;
 }
-function arrModal(pre){
+function arrModal(pre, preOs){
   const a = cur(), top = topOf(a); migArr(top); top.arrLoc ||= [];
-  let selLoc = pre !== undefined ? pre : (UI.acF.local && UI.acF.local !== '__none' ? UI.acF.local : '');
+  let selLoc = pre !== undefined && pre !== null ? pre : (UI.acF.local && UI.acF.local !== '__none' ? UI.acF.local : '');
+  let mode = preOs ? 'os' : (UI.arrMode || 'local'), osRow = preOs ? findRow(preOs).r : null, markArr = true;
+  const allR = allRows(top), byNum = new Map(allR.map(r => [osD(r.os), r]));
   const draw = () => {
     const L = top.arrLoc.slice().sort((x, y) => (y.data || '').localeCompare(x.data || '') || (y.at || 0) - (x.at || 0)), tot = L.reduce((t, x) => t + (+x.valor || 0), 0);
     const byL = {}; L.forEach(x => byL[x.local || ''] = (byL[x.local || ''] || 0) + (+x.valor || 0));
     const opts = [['', 'Geral (sem local)'], ...locs(a).map(l => [l.id, l.nome])];
-    openModal(`<h3>${ico('cash', 18)} Arrecadação manual</h3><div class="msub">${esc(topOf(a).nome)} · lançamento por <b>local</b>, não por OS. O total aparece na Visão geral, no cartão de cada local e no Excel.</div>
+    openModal(`<h3>${ico('cash', 18)} Arrecadação manual</h3><div class="msub">${esc(topOf(a).nome)} · lance por <b>local</b> ou por <b>OS</b>. O valor da OS também soma no local dela. O total aparece na Visão geral, nos locais e no Excel.</div>
       <div class="ax-arrsum">${opts.filter(([k]) => byL[k]).map(([k, n]) => `<span><em>${esc(n)}</em><b>${brl2(byL[k])}</b></span>`).join('') || '<span class="sub2">Nenhum valor lançado ainda.</span>'}${tot ? `<span class="tot"><em>Total</em><b>${brl2(tot)}</b></span>` : ''}</div>
-      <div class="ax-arrf ax-arrf2"><label>Local<select id="axArL">${opts.map(([k, n]) => `<option value="${k}" ${selLoc === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label><label>Valor (R$)<input id="axArV" inputmode="decimal" placeholder="0,00"></label><label>Data<input id="axArD" type="date" value="${todayISO()}"></label><label>Forma<select id="axArF">${['Faturas pagas', 'Pagamento via POS', 'PIX', 'Negociação / parcelamento', 'Outro'].map(f => `<option>${f}</option>`).join('')}</select></label><label class="ob">Observação<input id="axArO" placeholder="opcional"></label><button class="axb pri" id="axArAdd">${ico('plus', 13)}Lançar</button></div>
+      <div class="zap-seg" style="margin:12px 0 0"><button data-armode="local" class="${mode === 'local' ? 'on' : ''}">Por local</button><button data-armode="os" class="${mode === 'os' ? 'on' : ''}">Por OS</button></div>
+      ${mode === 'os' ? `<div class="ax-aros"><label>Número da OS<input id="axArOs" list="axArOsL" placeholder="Digite ou cole a OS" value="${osRow ? esc(osD(osRow.os)) : ''}" autocomplete="off"></label><datalist id="axArOsL">${allR.slice(0, 3000).map(r => `<option value="${esc(osD(r.os))}">${esc(addrTxt(r))}</option>`).join('')}</datalist>
+        <div class="ax-arosi" id="axArOsI"></div><label class="ax-armk"><input type="checkbox" id="axArMk" ${markArr ? 'checked' : ''}> Marcar a OS como arrecadada</label></div>` : ''}
+      <div class="ax-arrf ax-arrf2"><label>Local<select id="axArL" ${mode === 'os' ? 'disabled' : ''}>${opts.map(([k, n]) => `<option value="${k}" ${selLoc === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label><label>Valor (R$)<input id="axArV" inputmode="decimal" placeholder="0,00"></label><label>Data<input id="axArD" type="date" value="${todayISO()}"></label><label>Forma<select id="axArF">${['Faturas pagas', 'Pagamento via POS', 'PIX', 'Negociação / parcelamento', 'Outro'].map(f => `<option>${f}</option>`).join('')}</select></label><label class="ob">Observação<input id="axArO" placeholder="opcional"></label><button class="axb pri" id="axArAdd">${ico('plus', 13)}Lançar</button></div>
       ${locs(a).length ? '' : `<div class="sub2" style="margin-top:6px">Ainda não há locais nesta ação — crie em <b>Locais</b> para lançar por local. Por enquanto o valor entra como geral.</div>`}
-      <div class="ax-arrl">${L.length ? `<table class="bi-t"><thead><tr><th>Data</th><th>Local</th><th>Forma</th><th>Observação</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody>${L.map(x => { const lc = locs(a).find(l => l.id === x.local); return `<tr><td>${fmtD(x.data)}</td><td>${lc ? `<span class="ax-loctag" style="--c:${lc.cor};margin:0">${esc(lc.nome)}</span>` : esc(locName(a, x.local))}</td><td>${esc(x.forma || '')}</td><td>${esc(x.obs || '')}</td><td style="text-align:right;font-weight:650">${brl2(x.valor)}</td><td><button class="axb sm" data-arx="${x.id}" title="Remover">${ico('x', 12)}</button></td></tr>`; }).join('')}</tbody></table>` : '<div class="ax-empty">Nenhum lançamento ainda.</div>'}</div>
+      <div class="ax-arrl">${L.length ? `<table class="bi-t"><thead><tr><th>Data</th><th>Local</th><th>Forma</th><th>Observação</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody>${L.map(x => { const lc = locs(a).find(l => l.id === x.local); return `<tr><td>${fmtD(x.data)}</td><td>${x.osN ? `<b class="ax-aros-n">OS ${esc(x.osN)}</b><br>` : ''}${lc ? `<span class="ax-loctag" style="--c:${lc.cor};margin:0">${esc(lc.nome)}</span>` : esc(locName(a, x.local))}</td><td>${esc(x.forma || '')}</td><td>${esc(x.obs || '')}</td><td style="text-align:right;font-weight:650">${brl2(x.valor)}</td><td><button class="axb sm" data-arx="${x.id}" title="Remover">${ico('x', 12)}</button></td></tr>`; }).join('')}</tbody></table>` : '<div class="ax-empty">Nenhum lançamento ainda.</div>'}</div>
       <div class="mfoot"><span class="sub2" style="margin-right:auto">${L.length} lançamentos · <b style="color:#047857">${brl2(tot)}</b></span><button class="btn blue" id="mCancel">Fechar</button></div>`);
     $('modal').classList.add('wide');
     $('mCancel').onclick = () => { closeModal(); renderAcoes(); };
     $('axArL').onchange = e => selLoc = e.target.value;
-    const add = () => { const v = toNum($('axArV').value); if(!(v > 0)){ toast('Informe o valor'); $('axArV').focus(); return; }
-      top.arrLoc.push({id:'q' + uidP(), local:$('axArL').value, valor:v, data:$('axArD').value || todayISO(), forma:$('axArF').value, obs:$('axArO').value.trim(), at:Date.now()});
-      save(); toast(`${brl2(v)} lançado em ${locName(a, $('axArL').value)}`); draw(); setTimeout(() => $('axArV')?.focus(), 20); };
+    document.querySelectorAll('[data-armode]').forEach(b => b.onclick = () => { mode = UI.arrMode = b.dataset.armode; draw(); setTimeout(() => (mode === 'os' ? $('axArOs') : $('axArV'))?.focus(), 30); });
+    const osInfo = () => { const el = $('axArOsI'); if(!el) return; const v = $('axArOs').value.replace(/\D/g, ''); osRow = v ? (byNum.get(osD(v)) || allR.find(r => String(r.os).replace(/\D/g, '').endsWith(v) && v.length >= 6) || null) : null;
+      if(!v){ el.innerHTML = '<span class="sub2">Escolha a OS que pagou.</span>'; return; }
+      if(!osRow){ el.innerHTML = '<span style="color:#B42318">OS não encontrada nesta ação.</span>'; return; }
+      const lc = localOf(osRow), ja = arrOsMap(top).get(osRow.id) || 0; selLoc = lc?.id || ''; $('axArL').value = selLoc;
+      el.innerHTML = `<b>${esc(addrTxt(osRow) || 'Sem endereço')}</b><span>${esc(titleCase(clean(osRow.bairro)))}${lc ? ` · local <span class="ax-loctag" style="--c:${lc.cor};margin:0">${esc(lc.nome)}</span>` : ' · sem local'} · ${pill(osRow)}${ja ? ` · já lançado: <b>${brl2(ja)}</b>` : ''}</span>`; };
+    if($('axArOs')){ $('axArOs').oninput = osInfo; $('axArMk').onchange = e => markArr = e.target.checked; osInfo(); }
+    const add = () => { const v = toNum($('axArV').value);
+      if(mode === 'os' && !osRow){ toast('Escolha a OS'); $('axArOs')?.focus(); return; }
+      if(!(v > 0)){ toast('Informe o valor'); $('axArV').focus(); return; }
+      const e = {id:'q' + uidP(), local:mode === 'os' ? (localOf(osRow)?.id || '') : $('axArL').value, valor:v, data:$('axArD').value || todayISO(), forma:$('axArF').value, obs:$('axArO').value.trim(), at:Date.now()};
+      if(mode === 'os'){ e.os = osRow.id; e.osN = osD(osRow.os); if(markArr){ osRow.stMan = 'arrecadada'; delete osRow.arrMan; } }
+      top.arrLoc.push(e);
+      save(); toast(mode === 'os' ? `${brl2(v)} lançado na OS ${e.osN}` : `${brl2(v)} lançado em ${locName(a, e.local)}`);
+      if(mode === 'os'){ osRow = null; draw(); setTimeout(() => $('axArOs')?.focus(), 20); } else { draw(); setTimeout(() => $('axArV')?.focus(), 20); } };
     $('axArAdd').onclick = add; $('axArV').onkeydown = $('axArO').onkeydown = e => { if(e.key === 'Enter') add(); };
     document.querySelectorAll('[data-arx]').forEach(b => b.onclick = () => { if(!confirm('Remover este lançamento?')) return; top.arrLoc = top.arrLoc.filter(x => x.id !== b.dataset.arx); save(); draw(); });
-    setTimeout(() => $('axArV')?.focus(), 30);
+    setTimeout(() => (mode === 'os' && !osRow ? $('axArOs') : $('axArV'))?.focus(), 30);
   };
   draw();
 }
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-arros]'); if(!b) return; e.stopPropagation(); closeModal(); arrModal(null, b.dataset.arros); }, true);
 function respPickModal(){
   const a = cur(); const sel = (a.resp || []).filter(respOf);
   openModal(`<h3>Responsáveis · ${esc(a.nome)}</h3><div class="msub">Pode ter mais de um. Para renomear ou excluir nomes, use Configurações → Responsáveis.</div>${respPicker()}
