@@ -1823,6 +1823,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
 .ax-aros-n{font-size:12px}
 .ax-osarr-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}.ax-osarr-r>b{font-size:18px;color:#047857}
 @media (max-width:640px){.ax-aros{grid-template-columns:1fr}}
+.ax-sel.ax-sub{max-width:260px}
 </style>
 </head>
 <body>
@@ -1859,7 +1860,7 @@ section[data-view="acoes"] .ax-ch .sub2{color:#94A3B8}
       <div class="row"><span class="dot" id="dotPend"></span><span id="footPend">Pendências: nunca atualizadas</span></div>
       <div class="row"><span class="dot ok"></span><span id="footSave">Salvo neste navegador</span></div>
       <div class="row"><span class="cloudst off" id="footCloud" style="cursor:pointer">☁ Nuvem: não conectada</span></div>
-      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 22/12/2026 · v33.1</span></div>
+      <div class="row" style="opacity:.6;font-size:11px"><span>Versão 22/12/2026 · v33.2</span></div>
     </div>
   </aside>
 
@@ -7613,7 +7614,7 @@ function migrate(a){
 function fRows(skip){
   const a = cur(); if(!a) return [];
   const f = F(), q = norm(f.q);
-  return allRows(a).filter(r => (skip === 'st' || !f.st || stOf(r) === f.st)
+  return allRows(a).filter(r => (skip === 'st' || !f.st || stOf(r) === f.st) && (skip === 'sub' || !f.sub || (norm(r.res) || '(SEM RESULTADO)') === f.sub)
     && (!f.serv || servName(r) === f.serv) && (!f.fam || clean(r.fam) === f.fam)
     && (skip === 'eq' || !f.eq || eqName(r) === f.eq) && (!f.bairro || titleCase(clean(r.bairro)) === f.bairro)
     && (!f.rep || isRep(r)) && (!f.local || (f.local === '__none' ? !localOf(r) : localOf(r)?.id === f.local)) && (!f.de || dDay(r) >= f.de) && (!f.ate || (dDay(r) && dDay(r) <= f.ate))
@@ -7638,7 +7639,7 @@ function ring(parts, big, small, opt = {}){
     <div class="axd-leg">${parts.map(p => `<button class="axd-r ${p.on ? 'on' : ''} ${p.v ? '' : 'zero'}" ${p.attr || ''}><i style="background:${p.c}"></i><span class="l">${esc(p.label)}</span><b>${p.txt}</b><em>${pct(p.v, tot)}%</em></button>`).join('')}</div></div>`;
 }
 function arrRing(a){
-  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado. Use <b>Lançar valor por local</b>, no topo.</div>`;
+  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado. Use <b>Lançar valor (local ou OS)</b>, no topo.</div>`;
   const by = {}; L.forEach(x => { const k = x.local || ''; by[k] = (by[k] || 0) + (+x.valor || 0); });
   const G = Object.entries(by).sort((x, y) => y[1] - x[1]), tot = G.reduce((t, x) => t + x[1], 0);
   const parts = G.map(([k, v]) => { const lc = locs(a).find(l => l.id === k); return {label:locName(a, k), v, c:lc ? lc.cor : '#94A3B8', txt:brl2(v), attr:lc ? `data-locf="${k}"` : '', on:UI.acF.local === k}; });
@@ -7756,7 +7757,7 @@ function renderAcMain(){
   const servs = [...new Set(all.map(servName))].sort(), fams = [...new Set(all.map(r => clean(r.fam)).filter(Boolean))].sort();
   const eqs = [...new Set(all.map(eqName))].sort(), bairros = [...new Set(all.map(r => titleCase(clean(r.bairro))).filter(Boolean))].sort();
   const geoPend = new Set(rows.filter(r => r.end && !geoOf(r)?.lat).map(akey)).size;
-  const nf = ['st', 'serv', 'fam', 'eq', 'bairro', 'local', 'rep', 'de', 'ate', 'q'].filter(k => f[k]).length;
+  const nf = ['st', 'sub', 'serv', 'fam', 'eq', 'bairro', 'local', 'rep', 'de', 'ate', 'q'].filter(k => f[k]).length;
   const opt = (k, L, l) => `<select class="ax-sel ${f[k] ? 'on' : ''}" data-axf="${k}"><option value="">${l}</option>${L.map(x => `<option ${f[k] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
   const dts = all.map(dDay).filter(Boolean).sort();
   const per = a.ini ? fmtD(a.ini) + (a.fim && a.fim !== a.ini ? ' a ' + fmtD(a.fim) : '') : dts.length ? fmtD(dts[0]) + (dts[dts.length - 1] !== dts[0] ? ' a ' + fmtD(dts[dts.length - 1]) : '') : 'sem data';
@@ -7771,6 +7772,10 @@ function renderAcMain(){
       <input class="ax-q" id="acQ" placeholder="Buscar OS, PDE, endereço, equipe, resultado…" value="${esc(f.q || '')}" autocomplete="off">
       ${opt('serv', servs, 'Todos os serviços')}${fams.length > 1 ? opt('fam', fams, 'Todas as famílias') : ''}${opt('eq', eqs, 'Todas as equipes')}${bairros.length > 1 ? opt('bairro', bairros, 'Todos os bairros') : ''}
       <select class="ax-sel ${f.st ? 'on' : ''}" data-axf="st"><option value="">Todos os resultados</option>${AORD.map(k => `<option value="${k}" ${f.st === k ? 'selected' : ''}>${AST[k].l}</option>`).join('')}</select>
+      ${(() => { const base = fRows('sub'), g = {}; base.forEach(r => { const k = norm(r.res) || '(SEM RESULTADO)'; (g[k] ||= {k, raw:clean(r.res), n:0, st:stOf(r)}).n++; });
+        const L = Object.values(g); if(f.sub && !g[f.sub]) L.push({k:f.sub, raw:f.sub, n:0, st:'pendente'}); if(L.length < 2 && !f.sub) return '';
+        const lbl = x => x.k === '(SEM RESULTADO)' ? 'Sem resultado' : titleCase(x.raw || x.k);
+        return `<select class="ax-sel ax-sub ${f.sub ? 'on' : ''}" data-axf="sub" title="Descrição do resultado (ex.: apresentou faturas, pagou via POS)"><option value="">${f.st ? 'Todos os tipos de ' + AST[f.st].l.toLowerCase() : 'Todas as descrições'}</option>${AORD.filter(st => L.some(x => x.st === st)).map(st => `<optgroup label="${AST[st].l}">${L.filter(x => x.st === st).sort((x, y) => y.n - x.n).map(x => `<option value="${esc(x.k)}" ${f.sub === x.k ? 'selected' : ''}>${esc(lbl(x))} (${intf(x.n)})</option>`).join('')}</optgroup>`).join('')}</select>`; })()}
       <span class="ax-per"><input type="date" data-axf="de" value="${f.de || ''}" title="De"><em>a</em><input type="date" data-axf="ate" value="${f.ate || ''}" title="Até"></span>
       ${locs(a).length ? `<select class="ax-sel ${f.local ? 'on' : ''}" data-axf="local"><option value="">Todos os locais</option>${locs(a).map(l => `<option value="${l.id}" ${f.local === l.id ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}<option value="__none" ${f.local === '__none' ? 'selected' : ''}>Sem local</option></select>` : ''}
       <button class="ax-chip ${f.rep ? 'on' : ''}" data-axrep>${ico('rep', 13)}Reprogramáveis <b>${intf(all.filter(isRep).length)}</b></button>
@@ -8608,7 +8613,7 @@ function arrHero(a){
 }
 // gráfico: arrecadação por local (barras) + por dia
 function arrChart(a){
-  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado. Use <b>Lançar valor por local</b>, no topo.</div>`;
+  const L = arrList(a); if(!L.length) return `<div class="ax-empty">Nenhum valor lançado. Use <b>Lançar valor (local ou OS)</b>, no topo.</div>`;
   const by = {}; L.forEach(x => { const k = x.local || ''; by[k] = (by[k] || 0) + (+x.valor || 0); });
   const G = Object.entries(by).sort((x, y) => y[1] - x[1]), mx = Math.max(...G.map(x => x[1]), 1), tot = G.reduce((t, x) => t + x[1], 0);
   return `<div class="ax-hb">${G.map(([k, v]) => { const lc = locs(a).find(l => l.id === k);
@@ -8831,7 +8836,7 @@ function undoDel(n){
 }
 /* ---------- eventos ---------- */
 const root = document.querySelector('section[data-view="acoes"]');
-const setF = (k, v) => { UI.acF[k] = v; if(!v) delete UI.acF[k]; UI.acShow = 150; renderAcMain(); };
+const setF = (k, v) => { UI.acF[k] = v; if(!v) delete UI.acF[k]; if(k === 'st') delete UI.acF.sub; UI.acShow = 150; renderAcMain(); };
 document.addEventListener('click', e => {
   if(UI.view !== 'acoes') return;
   const t = e.target; let b;
